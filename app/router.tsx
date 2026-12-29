@@ -7,6 +7,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { ToastProvider } from "./components";
+import { SupplierDirectoryPage } from "./features/suppliers/SupplierDirectoryPage";
 
 const root = createRootRoute({
   component: () => (
@@ -19,11 +20,17 @@ const root = createRootRoute({
 const home = createRoute({
   getParentRoute: () => root,
   path: "/",
-  component: () => <main>TenderMate</main>,
+  component: SupplierDirectoryPage,
+});
+
+const suppliers = createRoute({
+  getParentRoute: () => root,
+  path: "/suppliers",
+  component: SupplierDirectoryPage,
 });
 
 const router = createRouter({
-  routeTree: root.addChildren([home]),
+  routeTree: root.addChildren([home, suppliers]),
   history: createHashHistory(),
 });
 
