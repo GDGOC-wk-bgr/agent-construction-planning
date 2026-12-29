@@ -3,15 +3,23 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
+  Outlet,
   RouterProvider,
 } from "@tanstack/react-router";
+import { ToastProvider } from "./components";
 
-const root = createRootRoute();
+const root = createRootRoute({
+  component: () => (
+    <ToastProvider>
+      <Outlet />
+    </ToastProvider>
+  ),
+});
 
 const home = createRoute({
   getParentRoute: () => root,
   path: "/",
-  component: () => <main>Construction Planning</main>,
+  component: () => <main>TenderMate</main>,
 });
 
 const router = createRouter({

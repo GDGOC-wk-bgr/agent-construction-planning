@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "./globals.css";
 
-export const metadata: Metadata = { title: "Construction Planning" };
+export const metadata: Metadata = {
+  title: "TenderMate — Procurement & Material Intelligence",
+  description: "Platform procurement konstruksi dan material intelligence dengan Proactive AI Agent",
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
