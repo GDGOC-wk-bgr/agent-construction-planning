@@ -6,7 +6,6 @@ import {
   Card,
   DataTable,
   EmptyState,
-  FreshnessLabel,
   TrustLabel,
   type DataTableColumn,
 } from "../../../components";
@@ -24,20 +23,29 @@ const productColumns: DataTableColumn<SupplierProductOffer>[] = [
     header: "Harga Ref.",
     align: "right",
     tabular: true,
-    render: (row) => `${formatRupiah(row.unitPrice)}/${row.unit}`,
+    render: (row) => (
+      <span style={{ whiteSpace: "nowrap" }}>{`${formatRupiah(row.unitPrice)}/${row.unit}`}</span>
+    ),
   },
   {
     key: "evidence",
     header: "Bukti",
     render: (row) => (
-      <span style={{ fontSize: 12.5, fontWeight: 500, whiteSpace: "nowrap" }}>{row.evidence}</span>
+      <span
+        style={{
+          fontSize: 13,
+          fontWeight: 500,
+          color:
+            row.evidenceTrust === "verified"
+              ? "var(--tm-success-text)"
+              : row.evidenceTrust === "unknown"
+                ? "var(--tm-warning-text)"
+                : "var(--tm-text-secondary)",
+        }}
+      >
+        {row.evidence}
+      </span>
     ),
-  },
-  {
-    key: "evidenceTrust",
-    header: "Status",
-    align: "right",
-    render: (row) => <TrustLabel status={row.evidenceTrust} />,
   },
 ];
 
@@ -81,18 +89,13 @@ export function SupplierDetailPanel({
             gap: 12,
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             <h2 style={{ margin: 0, fontSize: 19, fontWeight: 600, color: "var(--tm-brand-900)" }}>
               {supplier.name}
             </h2>
             <p style={{ margin: 0, fontSize: 13, color: "var(--tm-text-secondary)" }}>
               {supplier.tagline}
             </p>
-            <FreshnessLabel
-              source={supplier.sourceLabel}
-              updatedAt={supplier.updatedAt}
-              isStale={supplier.isStale}
-            />
           </div>
           <TrustLabel status={supplier.trustStatus} />
         </div>
@@ -114,10 +117,7 @@ export function SupplierDetailPanel({
           </div>
           <div className="tm-meta-item">
             <dt className="tm-meta-label">Cakupan Pengiriman</dt>
-            <dd className="tm-meta-value" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
-              <span>{supplier.deliveryCoverage}</span>
-              <TrustLabel status={supplier.deliveryTrust} />
-            </dd>
+            <dd className="tm-meta-value">{supplier.deliveryCoverage}</dd>
           </div>
           <div className="tm-meta-item">
             <dt className="tm-meta-label">Dokumen Pendukung</dt>
@@ -197,41 +197,32 @@ export function SupplierDetailPanel({
               paddingTop: 16,
               display: "flex",
               flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 10,
+              gap: 8,
             }}
           >
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              <Button variant="primary" size="sm" onClick={() => onRequestQuotation(supplier)}>
-                Minta Penawaran
-              </Button>
-              {supplier.trustStatus !== "verified" && (
-                <Button variant="secondary" size="sm" onClick={() => onVerify(supplier)}>
-                  Verifikasi
-                </Button>
-              )}
-              <Button variant="secondary" size="sm" onClick={() => onToggleShortlist(supplier)}>
-                {supplier.shortlisted ? "Hapus Shortlist" : "Shortlist"}
-              </Button>
-              <Button variant="secondary" size="sm" onClick={() => onEdit(supplier)}>
-                Edit
-              </Button>
-            </div>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              <Button variant="ghost" size="sm" onClick={() => onArchive(supplier)}>
-                Arsipkan
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                style={{ color: "var(--tm-danger-text)" }}
-                onClick={() => onDelete(supplier)}
-              >
-                Hapus
-              </Button>
-            </div>
+            <Button variant="primary" size="sm" onClick={() => onRequestQuotation(supplier)}>
+              Minta Penawaran
+            </Button>
+            <Button variant="secondary" size="sm" onClick={() => onVerify(supplier)}>
+              Verifikasi
+            </Button>
+            <Button variant="secondary" size="sm" onClick={() => onToggleShortlist(supplier)}>
+              {supplier.shortlisted ? "Hapus Shortlist" : "Shortlist"}
+            </Button>
+            <Button variant="secondary" size="sm" onClick={() => onEdit(supplier)}>
+              Edit
+            </Button>
+            <Button variant="secondary" size="sm" onClick={() => onArchive(supplier)}>
+              Arsipkan
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              style={{ color: "var(--tm-danger-text)" }}
+              onClick={() => onDelete(supplier)}
+            >
+              Hapus
+            </Button>
           </div>
         ) : (
           <div

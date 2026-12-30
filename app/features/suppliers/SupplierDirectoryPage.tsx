@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Plus, Sparkles } from "lucide-react";
 import {
   AppShell,
   Button,
@@ -10,7 +10,6 @@ import {
   PageHeader,
   type TrustState,
 } from "../../components";
-import { USER_ROLE_LABELS, type UserRole } from "../../lib/suppliers/types";
 import { SupplierDetailPanel } from "./_components/SupplierDetailPanel";
 import { SupplierFormDrawer } from "./_components/SupplierFormDrawer";
 import { SupplierList } from "./_components/SupplierList";
@@ -19,8 +18,6 @@ import { useSuppliersDirectory } from "./_hooks/useSuppliersDirectory";
 
 export function SupplierDirectoryPage() {
   const {
-    role,
-    setRole,
     canEdit,
     search,
     setSearch,
@@ -65,42 +62,20 @@ export function SupplierDirectoryPage() {
       activeNavId="suppliers"
       topbarTitle="Direktori Supplier"
       isSimulation
-      unreadNotifications={2}
-      topbarRightSlot={
-        <select
-          className="tm-select"
-          aria-label="Simulasi peran pengguna"
-          value={role}
-          onChange={(e) => setRole(e.target.value as UserRole)}
-          style={{ width: "auto", minHeight: 32, padding: "4px 10px", fontSize: 12 }}
-        >
-          {(Object.keys(USER_ROLE_LABELS) as UserRole[]).map((key) => (
-            <option key={key} value={key}>
-              Peran: {USER_ROLE_LABELS[key]}
-            </option>
-          ))}
-        </select>
-      }
-      onNotificationsClick={() =>
-        showToast({
-          tone: "info",
-          title: "Notifikasi",
-          message: "Halaman notifikasi (FR-21) akan dihubungkan pada tahap berikutnya.",
-        })
-      }
     >
       <PageHeader
         title="Direktori & Penemuan Supplier"
         subtitle="Sumber data dan status verifikasi setiap supplier ditampilkan secara eksplisit tanpa peringkat palsu."
         actions={
           canEdit ? (
-            <>
+            <div className="tm-page-actions">
               <Button
                 variant="primary"
                 disabled
+                leftIcon={<Sparkles size={15} aria-hidden="true" />}
                 title="Pencarian eksternal otomatis (FR-23, P1) belum aktif pada tahap MVP ini"
               >
-                Cari Supplier Otomatis (P1)
+                Cari Supplier Otomatis (AI)
               </Button>
               <Button
                 variant="secondary"
@@ -109,7 +84,7 @@ export function SupplierDirectoryPage() {
               >
                 Tambah Manual
               </Button>
-            </>
+            </div>
           ) : undefined
         }
       />
@@ -120,11 +95,10 @@ export function SupplierDirectoryPage() {
         searchPlaceholder="Cari nama supplier, lokasi, atau kategori material..."
       >
         <select
-          className="tm-select"
+          className="tm-select tm-filter-select"
           aria-label="Filter area layanan"
           value={areaFilter}
           onChange={(e) => setAreaFilter(e.target.value)}
-          style={{ width: "auto", minWidth: 150, minHeight: 36 }}
         >
           <option value="all">Semua Area Layanan</option>
           {areaOptions.map((area) => (
@@ -135,11 +109,10 @@ export function SupplierDirectoryPage() {
         </select>
 
         <select
-          className="tm-select"
+          className="tm-select tm-filter-select"
           aria-label="Filter kategori"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          style={{ width: "auto", minWidth: 150, minHeight: 36 }}
         >
           <option value="all">Semua Kategori</option>
           {categoryOptions.map((cat) => (
@@ -150,11 +123,10 @@ export function SupplierDirectoryPage() {
         </select>
 
         <select
-          className="tm-select"
+          className="tm-select tm-filter-select"
           aria-label="Filter status verifikasi"
           value={trustFilter}
           onChange={(e) => setTrustFilter(e.target.value as "all" | TrustState)}
-          style={{ width: "auto", minWidth: 170, minHeight: 36 }}
         >
           <option value="all">Semua Status Verifikasi</option>
           <option value="verified">Terverifikasi</option>
