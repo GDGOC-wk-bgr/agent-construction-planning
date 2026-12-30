@@ -24,22 +24,9 @@ export function FilterBar({
   const value = searchValue ?? "";
 
   return (
-    <section
-      aria-label="Pencarian dan filter"
-      style={{
-        backgroundColor: "var(--tm-surface)",
-        border: "1px solid var(--tm-border)",
-        borderRadius: "var(--tm-radius-lg)",
-        padding: 16,
-        display: "flex",
-        flexWrap: "wrap",
-        alignItems: "center",
-        gap: 10,
-        width: "100%",
-      }}
-    >
+    <section aria-label="Pencarian dan filter" className="tm-filter-bar">
       {onSearchChange !== undefined && (
-        <div style={{ position: "relative", flex: "1 1 240px", minWidth: 200 }}>
+        <div style={{ position: "relative", flex: "1 1 240px", minWidth: 0, width: "100%" }}>
           <Search
             size={16}
             aria-hidden="true"
@@ -88,11 +75,7 @@ export function FilterBar({
         </div>
       )}
 
-      {children && (
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-          {children}
-        </div>
-      )}
+      {children && <div className="tm-filter-controls">{children}</div>}
     </section>
   );
 }
