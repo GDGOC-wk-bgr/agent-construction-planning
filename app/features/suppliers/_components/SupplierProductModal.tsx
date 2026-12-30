@@ -2,6 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import { Button, Modal, type TrustState } from "../../../components";
+import { formatRupiahInput, parseRupiahInput } from "../../../lib/format";
 import type { ProductFormState } from "../_hooks/useSuppliersDirectory";
 
 export interface SupplierProductModalProps {
@@ -76,15 +77,22 @@ export function SupplierProductModal({
             <label htmlFor="prod-price" style={{ fontSize: 13, fontWeight: 500 }}>
               Harga Referensi (Rp) <span style={{ color: "var(--tm-danger-text)" }}>*</span>
             </label>
-            <input
-              id="prod-price"
-              type="number"
-              min={1}
-              className="tm-input tm-tabular"
-              value={form.unitPrice}
-              onChange={(e) => setForm((f) => ({ ...f, unitPrice: e.target.value }))}
-              placeholder="59500"
-            />
+            <div className="tm-currency-wrap">
+              <span className="tm-currency-prefix" aria-hidden="true">
+                Rp
+              </span>
+              <input
+                id="prod-price"
+                type="text"
+                inputMode="numeric"
+                className="tm-input tm-tabular tm-currency-input"
+                value={formatRupiahInput(form.unitPrice)}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, unitPrice: parseRupiahInput(e.target.value) }))
+                }
+                placeholder="59.500"
+              />
+            </div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>

@@ -54,7 +54,6 @@ export function SupplierDirectoryPage() {
     verifySupplier,
     confirmDestructive,
     resetFilters,
-    showToast,
   } = useSuppliersDirectory();
 
   return (
@@ -161,13 +160,9 @@ export function SupplierDirectoryPage() {
               supplier={activeSupplier}
               canEdit={canEdit}
               onAddProduct={openProductModal}
-              onRequestQuotation={() =>
-                showToast({
-                  tone: "info",
-                  title: "Permintaan Penawaran",
-                  message: "Alur penawaran (FR-08 / FR-24) akan dihubungkan pada tahap berikutnya.",
-                })
-              }
+              onRequestQuotation={() => {
+                window.location.hash = "#/quotations";
+              }}
               onVerify={verifySupplier}
               onToggleShortlist={toggleShortlist}
               onEdit={openEditDrawer}

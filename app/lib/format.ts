@@ -41,6 +41,22 @@ export function formatNumber(value: number | null | undefined): string {
   return numberFormatter.format(value);
 }
 
+/**
+ * Formats a numeric string with Indonesian dot thousand separators (e.g. "59500" -> "59.500").
+ */
+export function formatRupiahInput(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (!digits) return "";
+  return numberFormatter.format(Number(digits));
+}
+
+/**
+ * Extracts raw digits from a dot-formatted currency input string (e.g. "59.500" -> "59500").
+ */
+export function parseRupiahInput(formatted: string): string {
+  return formatted.replace(/\D/g, "");
+}
+
 export function formatDate(value: string | Date | null | undefined): string {
   if (!value) return "Data belum tersedia";
   const date = typeof value === "string" ? new Date(value) : value;
