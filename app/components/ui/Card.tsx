@@ -35,8 +35,16 @@ export function CardHeader({
   rightSlot?: ReactNode;
 }) {
   return (
-    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "flex-start",
+        justifyContent: "space-between",
+        gap: "8px 12px",
+      }}
+    >
+      <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 160, flex: "1 1 180px" }}>
         <div style={{ color: "var(--tm-brand-900)", fontSize: 16, fontWeight: 600, lineHeight: "22px" }}>
           {title}
         </div>
@@ -46,7 +54,11 @@ export function CardHeader({
           </div>
         )}
       </div>
-      {rightSlot && <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>{rightSlot}</div>}
+      {rightSlot && (
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, flexShrink: 0 }}>
+          {rightSlot}
+        </div>
+      )}
     </div>
   );
 }
