@@ -7,6 +7,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { ToastProvider } from "./components";
+import { QuotationUploadPage } from "./features/quotations/QuotationUploadPage";
 import { SupplierDirectoryPage } from "./features/suppliers/SupplierDirectoryPage";
 
 const root = createRootRoute({
@@ -29,8 +30,14 @@ const suppliers = createRoute({
   component: SupplierDirectoryPage,
 });
 
+const quotations = createRoute({
+  getParentRoute: () => root,
+  path: "/quotations",
+  component: QuotationUploadPage,
+});
+
 const router = createRouter({
-  routeTree: root.addChildren([home, suppliers]),
+  routeTree: root.addChildren([home, suppliers, quotations]),
   history: createHashHistory(),
 });
 
