@@ -566,6 +566,12 @@ textarea:focus-visible {
   border-color: var(--tm-primary-600);
 }
 
+.tm-input[type="search"]::-webkit-search-cancel-button,
+.tm-input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .tm-input-uncertain {
   background-color: var(--tm-warning-bg);
   border: 2px solid var(--tm-warning-text);

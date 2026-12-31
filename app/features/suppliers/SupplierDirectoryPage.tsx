@@ -154,7 +154,7 @@ export function SupplierDirectoryPage() {
       </FilterBar>
 
       {viewState === "loading" ? (
-        <LoadingState message="Memuat direktori supplier..." />
+        <LoadingState message="Memuat direktori supplier..." variant="split" />
       ) : viewState === "error" ? (
         <ErrorState
           title="Gagal memuat daftar supplier"

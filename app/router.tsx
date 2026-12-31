@@ -7,6 +7,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { ToastProvider } from "./components";
+import { BackendSessionProvider } from "./lib/api/BackendSessionContext";
 import { SupplierComparisonPage } from "./features/comparison/SupplierComparisonPage";
 import { MonitoringSettingsPage } from "./features/monitoring/MonitoringSettingsPage";
 import { QuotationUploadPage } from "./features/quotations/QuotationUploadPage";
@@ -15,7 +16,9 @@ import { SupplierDirectoryPage } from "./features/suppliers/SupplierDirectoryPag
 const root = createRootRoute({
   component: () => (
     <ToastProvider>
-      <Outlet />
+      <BackendSessionProvider>
+        <Outlet />
+      </BackendSessionProvider>
     </ToastProvider>
   ),
 });
