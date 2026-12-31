@@ -65,7 +65,7 @@ export function FormDrawer({
           </div>
           <button
             type="button"
-            className="tm-btn tm-btn-ghost tm-btn-sm"
+            className="tm-btn tm-btn-ghost tm-btn-icon"
             onClick={onClose}
             aria-label="Tutup panel"
           >

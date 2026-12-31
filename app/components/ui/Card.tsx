@@ -1,27 +1,55 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   selected?: boolean;
-  interactive?: boolean;
+  focal?: boolean;
   children: ReactNode;
 }
 
 export function Card({
   selected = false,
-  interactive = false,
+  focal = false,
   className = "",
   children,
   ...props
 }: CardProps) {
   return (
     <div
-      className={`tm-card ${className}`.trim()}
+      className={`tm-card ${focal ? "tm-card-focal" : ""} ${className}`.trim()}
       data-selected={selected ? "true" : "false"}
-      data-interactive={interactive ? "true" : "false"}
       {...props}
     >
       {children}
     </div>
+  );
+}
+
+export interface CardButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  selected?: boolean;
+  children: ReactNode;
+}
+
+/**
+ * Semantic native button card for selectable list items (keyboard & screen-reader accessible per R-26/R-32/R-39).
+ */
+export function CardButton({
+  selected = false,
+  className = "",
+  children,
+  type = "button",
+  ...props
+}: CardButtonProps) {
+  return (
+    <button
+      type={type}
+      aria-pressed={selected}
+      className={`tm-card tm-card-button ${className}`.trim()}
+      data-interactive="true"
+      data-selected={selected ? "true" : "false"}
+      {...props}
+    >
+      {children}
+    </button>
   );
 }
 

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TenderMate — Procurement & Material Intelligence",
+  title: "TenderMate: Procurement & Material Intelligence",
   description: "Platform procurement konstruksi dan material intelligence dengan Proactive AI Agent",
 };
 

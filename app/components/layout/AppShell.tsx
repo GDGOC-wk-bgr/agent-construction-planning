@@ -1,14 +1,19 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { AppSidebar, DEFAULT_SIDEBAR_ITEMS, type NavItem } from "./AppSidebar";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  AppSidebar,
+  DEFAULT_SIDEBAR_GROUPS,
+  type NavGroup,
+  type NavItem,
+} from "./AppSidebar";
 import { AppTopbar, type BreadcrumbItem } from "./AppTopbar";
 
 export interface AppShellProps {
   activeNavId: string;
   topbarTitle: string;
   breadcrumbs?: BreadcrumbItem[];
-  navItems?: NavItem[];
+  navGroups?: NavGroup[];
   onNavigate?: (item: NavItem) => void;
   isSimulation?: boolean;
   unreadNotifications?: number;
@@ -18,13 +23,14 @@ export interface AppShellProps {
 }
 
 /**
- * Main application shell combining responsive sidebar, topbar, and content container.
+ * Main application shell combining responsive collapsible sidebar, topbar,
+ * keyboard Escape handling, skip link, and independent scrollable content.
  */
 export function AppShell({
   activeNavId,
   topbarTitle,
   breadcrumbs,
-  navItems = DEFAULT_SIDEBAR_ITEMS,
+  navGroups = DEFAULT_SIDEBAR_GROUPS,
   onNavigate,
   isSimulation = false,
   unreadNotifications = 0,
@@ -33,15 +39,41 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const closeMobileMenu = useCallback(() => {
+    setMobileMenuOpen(false);
+    requestAnimationFrame(() => {
+      menuTriggerRef.current?.focus();
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMobileMenu();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen, closeMobileMenu]);
 
   return (
     <div className="tm-shell">
+      <a href="#tm-main-content" className="tm-skip-link">
+        Loncat ke konten utama
+      </a>
+
       <AppSidebar
-        items={navItems}
+        groups={navGroups}
         activeId={activeNavId}
         onNavigate={onNavigate}
         isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
+        onClose={closeMobileMenu}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
       />
 
       <div className="tm-shell-main">
@@ -52,11 +84,15 @@ export function AppShell({
           unreadNotifications={unreadNotifications}
           onNotificationsClick={onNotificationsClick}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          mobileMenuOpen={mobileMenuOpen}
+          menuTriggerRef={menuTriggerRef}
           rightSlot={topbarRightSlot}
         />
 
         <div className="tm-content-scroll tm-scroll-pane">
-          <main className="tm-content tm-animate-fade">{children}</main>
+          <main id="tm-main-content" className="tm-content">
+            {children}
+          </main>
         </div>
       </div>
     </div>

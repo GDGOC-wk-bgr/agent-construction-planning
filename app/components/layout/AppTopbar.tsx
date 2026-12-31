@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import { Bell, Menu } from "lucide-react";
 
 export interface BreadcrumbItem {
@@ -15,6 +15,8 @@ export interface AppTopbarProps {
   unreadNotifications?: number;
   onNotificationsClick?: () => void;
   onOpenMobileMenu?: () => void;
+  mobileMenuOpen?: boolean;
+  menuTriggerRef?: RefObject<HTMLButtonElement | null>;
   rightSlot?: ReactNode;
 }
 
@@ -25,6 +27,8 @@ export function AppTopbar({
   unreadNotifications = 0,
   onNotificationsClick,
   onOpenMobileMenu,
+  mobileMenuOpen = false,
+  menuTriggerRef,
   rightSlot,
 }: AppTopbarProps) {
   return (
@@ -32,12 +36,15 @@ export function AppTopbar({
       <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
         {onOpenMobileMenu && (
           <button
+            ref={menuTriggerRef}
             type="button"
             className="tm-btn tm-btn-secondary tm-btn-sm tm-mobile-menu-btn"
             onClick={onOpenMobileMenu}
+            aria-expanded={mobileMenuOpen}
             aria-label="Buka menu navigasi"
           >
             <Menu size={16} aria-hidden="true" />
+            <span>Menu</span>
           </button>
         )}
 
@@ -67,7 +74,7 @@ export function AppTopbar({
             <span
               style={{
                 color: "var(--tm-brand-900)",
-                fontSize: 13,
+                fontSize: 13.5,
                 fontWeight: 500,
                 whiteSpace: "nowrap",
                 overflow: "hidden",

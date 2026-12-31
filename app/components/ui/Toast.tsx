@@ -104,19 +104,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               </div>
               <button
                 type="button"
+                className="tm-btn tm-btn-ghost tm-btn-icon"
                 onClick={() => dismissToast(item.id)}
                 aria-label="Tutup notifikasi"
-                style={{
-                  background: "transparent",
-                  border: "none",
-                  cursor: "pointer",
-                  color: "var(--tm-text-secondary)",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  padding: 2,
-                }}
               >
-                <X size={14} aria-hidden="true" />
+                <X size={15} aria-hidden="true" />
               </button>
             </div>
           );
