@@ -1,8 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useToast } from "../../../components";
-import { AI_EXTRACTION_PRESET, MOCK_QUOTATIONS } from "../../../lib/quotations/mockQuotations";
+import { ApiError } from "../../../lib/api/client";
+import { useBackendSession } from "../../../lib/api/BackendSessionContext";
+import {
+  confirmQuotationApi,
+  createAndConfirmQuotationApi,
+  listQuotationsApi,
+  rejectQuotationApi,
+} from "../../../lib/quotations/api";
+import { createSupplierApi, listSuppliersApi } from "../../../lib/suppliers/api";
 import {
   calculateLandedCost,
   type QuotationFormValues,
@@ -29,18 +37,68 @@ const EMPTY_FORM: QuotationFormValues = {
 
 export function useQuotations() {
   const { showToast } = useToast();
+  const { isConnected, isConnecting, activeProjectId } = useBackendSession();
+  const canUseBackend = isConnected && Boolean(activeProjectId);
 
-  const [viewState, setViewState] = useState<"ready" | "loading" | "error">("ready");
-  const [quotations, setQuotations] = useState<QuotationRecord[]>(MOCK_QUOTATIONS);
-  const [form, setForm] = useState<QuotationFormValues>(AI_EXTRACTION_PRESET.values);
-  const [sourceMode, setSourceMode] = useState<QuotationInputMode>("ai_extraction");
-  const [sourceFileName, setSourceFileName] = useState<string>(AI_EXTRACTION_PRESET.fileName);
-  const [extractionConfidence, setExtractionConfidence] = useState<number>(
-    AI_EXTRACTION_PRESET.confidence
-  );
+  const [viewState, setViewState] = useState<"ready" | "loading" | "error">("loading");
+  const [quotations, setQuotations] = useState<QuotationRecord[]>([]);
+
+  const loadFromBackend = useCallback(async () => {
+    if (!activeProjectId) return;
+    setViewState("loading");
+    try {
+      const rows = await listQuotationsApi(activeProjectId);
+      setQuotations(rows);
+      setViewState("ready");
+    } catch (err) {
+      setViewState("error");
+      showToast({
+        tone: "error",
+        title: "Gagal memuat penawaran",
+        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+      });
+    }
+  }, [activeProjectId, showToast]);
+
+  useEffect(() => {
+    if (isConnecting) return;
+    let cancelled = false;
+    if (!canUseBackend || !activeProjectId) {
+      Promise.resolve().then(() => {
+        if (cancelled) return;
+        setQuotations([]);
+        setViewState("ready");
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+    listQuotationsApi(activeProjectId)
+      .then((rows) => {
+        if (cancelled) return;
+        setQuotations(rows);
+        setViewState("ready");
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setViewState("error");
+        showToast({
+          tone: "error",
+          title: "Gagal memuat penawaran",
+          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [canUseBackend, isConnecting, activeProjectId, showToast]);
+  const [form, setForm] = useState<QuotationFormValues>(EMPTY_FORM);
+  const [sourceMode, setSourceMode] = useState<QuotationInputMode>("manual");
+  const [sourceFileName, setSourceFileName] = useState<string>("Input Manual");
+  const [extractionConfidence, setExtractionConfidence] = useState<number>(100);
   const [uncertainFields, setUncertainFields] = useState<
     Partial<Record<QuotationUncertainField, number>>
-  >(AI_EXTRACTION_PRESET.uncertainFields);
+  >({});
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -61,21 +119,30 @@ export function useQuotations() {
     setTimeout(() => {
       setEditingId(null);
       setSourceMode("ai_extraction");
-      setSourceFileName(fileName ?? AI_EXTRACTION_PRESET.fileName);
-      setExtractionConfidence(AI_EXTRACTION_PRESET.confidence);
-      setUncertainFields(AI_EXTRACTION_PRESET.uncertainFields);
-      setForm(AI_EXTRACTION_PRESET.values);
+      setSourceFileName(fileName ?? "Dokumen Penawaran.pdf");
+      setExtractionConfidence(86);
+      setUncertainFields({ shippingCost: 72, validUntil: 74 });
+      setForm((prev) => ({
+        ...EMPTY_FORM,
+        supplierName: prev.supplierName,
+        quotationNumber: prev.quotationNumber,
+        materialName: prev.materialName,
+      }));
       setFormError(null);
       setViewState("ready");
       showToast({
         tone: "info",
-        title: "Ekstraksi AI selesai (simulasi)",
-        message: `${Object.keys(AI_EXTRACTION_PRESET.uncertainFields).length} field ditandai ragu untuk konfirmasi Anda.`,
+        title: "Siap ditinjau",
+        message: "Lengkapi rincian penawaran dari dokumen sebelum konfirmasi & simpan ke Backend.",
       });
     }, 220);
   };
 
   const retryLoad = () => {
+    if (canUseBackend) {
+      void loadFromBackend();
+      return;
+    }
     setViewState("ready");
   };
 
@@ -113,7 +180,7 @@ export function useQuotations() {
     setFormError(null);
   };
 
-  const confirmAndSave = () => {
+  const confirmAndSave = async () => {
     const qty = Number(form.quantity);
     const price = Number(form.unitPrice);
     const shipping = Number(form.shippingCost || "0");
@@ -132,6 +199,69 @@ export function useQuotations() {
       setFormError(
         "Supplier, nomor penawaran, item material, jumlah (> 0), harga satuan (> 0), dan biaya kirim wajib valid."
       );
+      return;
+    }
+
+    if (canUseBackend && activeProjectId) {
+      try {
+        const suppliers = await listSuppliersApi();
+        const supplierMap = new Map(suppliers.map((s) => [s.id, s.name]));
+        const trimmedName = form.supplierName.trim();
+        let matched = suppliers.find(
+          (s) => s.name.toLowerCase() === trimmedName.toLowerCase()
+        );
+        if (!matched) {
+          matched = await createSupplierApi({
+            name: trimmedName,
+            coverage_areas: [],
+          });
+          supplierMap.set(matched.id, matched.name);
+        }
+
+        let saved: QuotationRecord;
+        if (editingId && quotations.some((q) => q.id === editingId)) {
+          saved = await confirmQuotationApi(activeProjectId, editingId, supplierMap);
+        } else {
+          const validDate =
+            /^\d{4}-\d{2}-\d{2}$/.test(form.validUntil.trim()) ? form.validUntil.trim() : null;
+          saved = await createAndConfirmQuotationApi(activeProjectId, {
+            supplier_id: matched.id,
+            supplier_name: matched.name,
+            quotation_number: form.quotationNumber.trim(),
+            quotation_date: form.quotationDate,
+            material_name: form.materialName.trim(),
+            quantity: qty,
+            unit: form.unit.trim() || "unit",
+            unit_price: price,
+            shipping_cost: shipping,
+            tax_note: form.taxNote.trim() || "Belum dicantumkan",
+            payment_terms: form.paymentTerms.trim() || "Belum dicantumkan",
+            warranty: form.warranty.trim() || "Belum dicantumkan",
+            delivery_estimate: form.deliveryEstimate.trim() || "Belum dicantumkan",
+            valid_until: validDate,
+            source_mode: sourceMode,
+            source_ref: sourceFileName || "Input Manual",
+            confidence: extractionConfidence,
+          });
+        }
+
+        setQuotations((prev) => {
+          const exists = prev.some((q) => q.id === saved.id);
+          return exists ? prev.map((q) => (q.id === saved.id ? saved : q)) : [saved, ...prev];
+        });
+        setUncertainFields({});
+        setEditingId(null);
+        setFormError(null);
+        showToast({
+          tone: "success",
+          title: "Penawaran dikonfirmasi & disimpan",
+          message: `${saved.quotationNumber} tersimpan ke Backend.`,
+        });
+      } catch (err) {
+        setFormError(
+          err instanceof ApiError ? err.detail : "Gagal menyimpan penawaran ke Backend."
+        );
+      }
       return;
     }
 
@@ -215,8 +345,34 @@ export function useQuotations() {
     setFormError(null);
   };
 
-  const confirmWithdraw = (reason?: string) => {
+  const confirmWithdraw = async (reason?: string) => {
     if (!withdrawTarget) return;
+    if (canUseBackend && activeProjectId) {
+      try {
+        const suppliers = await listSuppliersApi();
+        const supplierMap = new Map(suppliers.map((s) => [s.id, s.name]));
+        const updated = await rejectQuotationApi(
+          activeProjectId,
+          withdrawTarget.id,
+          reason?.trim() || "Ditarik oleh pengguna",
+          supplierMap
+        );
+        setQuotations((prev) => prev.map((q) => (q.id === updated.id ? updated : q)));
+        showToast({
+          tone: "warning",
+          title: "Penawaran ditarik",
+          message: `${updated.quotationNumber} ditandai ditolak/ditarik di Backend.`,
+        });
+        setWithdrawTarget(null);
+      } catch (err) {
+        showToast({
+          tone: "error",
+          title: "Gagal menarik penawaran",
+          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        });
+      }
+      return;
+    }
     setQuotations((prev) =>
       prev.map((q) =>
         q.id === withdrawTarget.id
@@ -238,7 +394,7 @@ export function useQuotations() {
   };
 
   return {
-    viewState,
+    viewState: isConnecting ? "loading" : viewState,
     retryLoad,
     quotations,
     form,

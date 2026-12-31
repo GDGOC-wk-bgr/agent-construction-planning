@@ -73,7 +73,7 @@ export function QuotationUploadPage() {
       />
 
       {viewState === "loading" ? (
-        <LoadingState message="Mengekstrak rincian penawaran dari dokumen..." />
+        <LoadingState message="Memuat daftar penawaran..." variant="table" />
       ) : viewState === "error" ? (
         <ErrorState
           title="Ekstraksi penawaran gagal"
