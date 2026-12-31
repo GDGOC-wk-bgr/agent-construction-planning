@@ -4,6 +4,7 @@ import { Plus, RefreshCw } from "lucide-react";
 import {
   AppShell,
   Button,
+  EmptyState,
   ErrorState,
   LoadingState,
   Modal,
@@ -69,6 +70,7 @@ export function SupplierComparisonPage() {
             <Button
               variant="primary"
               size="md"
+              disabled={!recommended}
               onClick={() => setDraftPlanOpen(true)}
             >
               Buat Rencana Pengadaan
@@ -78,12 +80,31 @@ export function SupplierComparisonPage() {
       />
 
       {viewState === "loading" ? (
-        <LoadingState message="Menghitung ulang kelayakan teknis dan Total Landed Cost..." />
+        <LoadingState
+          message="Menghitung kelayakan teknis dan Total Landed Cost..."
+          variant="table"
+        />
       ) : viewState === "error" ? (
         <ErrorState
           title="Gagal memuat perbandingan supplier"
           message="Evaluasi perbandingan belum dapat ditampilkan. Silakan muat ulang atau periksa kembali daftar penawaran."
           onRetry={retryLoad}
+        />
+      ) : !recommended ? (
+        <EmptyState
+          title="Belum ada penawaran yang dapat dibandingkan"
+          description="Tambahkan dan konfirmasi minimal dua penawaran pada halaman Penawaran Masuk agar matriks perbandingan dapat dihitung."
+          action={
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                window.location.hash = "#/quotations";
+              }}
+            >
+              Buka Penawaran Masuk
+            </Button>
+          }
         />
       ) : (
         <>
@@ -108,8 +129,9 @@ export function SupplierComparisonPage() {
         onClose={() => setEvidenceTarget(null)}
       />
 
-      <Modal
-        open={draftPlanOpen}
+      {recommended && (
+        <Modal
+          open={draftPlanOpen}
         onClose={() => setDraftPlanOpen(false)}
         title="Pratinjau Draf Rencana Pengadaan"
         description="Draf ini bersifat internal dan bukan komitmen pembelian atau pembayaran."
@@ -169,6 +191,7 @@ export function SupplierComparisonPage() {
           </p>
         </div>
       </Modal>
+      )}
     </AppShell>
   );
 }

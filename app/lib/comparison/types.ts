@@ -30,3 +30,11 @@ export interface ComparisonProjectContext {
   rabBaseline: number;
   weightsLabel: string;
 }
+
+export const DEFAULT_COMPARISON_CONTEXT: ComparisonProjectContext = {
+  materialTitle: "Semen Portland PCC 50kg",
+  quantity: 200,
+  unit: "sak",
+  rabBaseline: 12000000,
+  weightsLabel: "Mutu 35% · Lokasi 25% · Biaya 20% · Ketersediaan 10% · Garansi 10%",
+};
