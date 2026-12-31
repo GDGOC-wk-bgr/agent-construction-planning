@@ -45,7 +45,6 @@ export function QuotationUploadPage() {
     <AppShell
       activeNavId="quotations"
       topbarTitle="Unggah & Tinjau Penawaran Supplier"
-      isSimulation
     >
       <PageHeader
         title="Manajemen & Ekstraksi Penawaran"

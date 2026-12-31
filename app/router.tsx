@@ -9,6 +9,7 @@ import {
 import { ToastProvider } from "./components";
 import { BackendSessionProvider } from "./lib/api/BackendSessionContext";
 import { SupplierComparisonPage } from "./features/comparison/SupplierComparisonPage";
+import { MonitoringAlertsPage } from "./features/monitoring/MonitoringAlertsPage";
 import { MonitoringEventsPage } from "./features/monitoring/MonitoringEventsPage";
 import { MonitoringSettingsPage } from "./features/monitoring/MonitoringSettingsPage";
 import { QuotationUploadPage } from "./features/quotations/QuotationUploadPage";
@@ -60,6 +61,12 @@ const monitoringEvents = createRoute({
   component: MonitoringEventsPage,
 });
 
+const monitoringAlerts = createRoute({
+  getParentRoute: () => root,
+  path: "/monitoring/alerts",
+  component: MonitoringAlertsPage,
+});
+
 const monitoringSettings = createRoute({
   getParentRoute: () => root,
   path: "/monitoring/settings",
@@ -73,8 +80,9 @@ const router = createRouter({
     quotations,
     comparison,
     monitoring,
-    monitoringEvents,
     monitoringSettings,
+    monitoringEvents,
+    monitoringAlerts,
   ]),
   history: createHashHistory(),
 });

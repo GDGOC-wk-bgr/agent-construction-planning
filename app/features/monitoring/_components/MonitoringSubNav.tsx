@@ -3,21 +3,22 @@
 import { Activity, BellRing, Settings2 } from "lucide-react";
 
 export interface MonitoringSubNavProps {
-  activeId: "events" | "alerts" | "settings";
-  alertsComingSoon?: boolean;
+  activeId: "settings" | "events" | "alerts";
 }
 
-export function MonitoringSubNav({
-  activeId,
-  alertsComingSoon = true,
-}: MonitoringSubNavProps) {
+export function MonitoringSubNav({ activeId }: MonitoringSubNavProps) {
   const tabs: Array<{
-    id: "events" | "alerts" | "settings";
+    id: "settings" | "events" | "alerts";
     label: string;
     href: string;
     icon: React.ReactNode;
-    disabled?: boolean;
   }> = [
+    {
+      id: "settings",
+      label: "Jadwal & Izin (FR-13)",
+      href: "#/monitoring/settings",
+      icon: <Settings2 size={14} aria-hidden="true" />,
+    },
     {
       id: "events",
       label: "Peristiwa Otomatis (FR-14)",
@@ -26,16 +27,9 @@ export function MonitoringSubNav({
     },
     {
       id: "alerts",
-      label: alertsComingSoon ? "Peringatan Risiko (Segera)" : "Peringatan Risiko (FR-15)",
+      label: "Peringatan Risiko (FR-15)",
       href: "#/monitoring/alerts",
       icon: <BellRing size={14} aria-hidden="true" />,
-      disabled: alertsComingSoon,
-    },
-    {
-      id: "settings",
-      label: "Jadwal & Izin (FR-13)",
-      href: "#/monitoring/settings",
-      icon: <Settings2 size={14} aria-hidden="true" />,
     },
   ];
 
@@ -43,19 +37,6 @@ export function MonitoringSubNav({
     <nav aria-label="Navigasi modul pemantauan" className="tm-subnav">
       {tabs.map((tab) => {
         const isActive = tab.id === activeId;
-        if (tab.disabled) {
-          return (
-            <span
-              key={tab.id}
-              className="tm-subnav-link"
-              aria-disabled="true"
-              style={{ opacity: 0.6, cursor: "not-allowed" }}
-            >
-              {tab.icon}
-              <span>{tab.label}</span>
-            </span>
-          );
-        }
         return (
           <a
             key={tab.id}

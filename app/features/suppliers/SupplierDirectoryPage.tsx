@@ -62,7 +62,7 @@ export function SupplierDirectoryPage() {
   } = useSuppliersDirectory();
 
   return (
-    <AppShell activeNavId="suppliers" topbarTitle="Direktori Supplier" isSimulation>
+    <AppShell activeNavId="suppliers" topbarTitle="Direktori Supplier">
       <PageHeader
         title="Direktori & Penemuan Supplier"
         subtitle="Sumber data dan status verifikasi setiap supplier ditampilkan secara eksplisit tanpa peringkat palsu."

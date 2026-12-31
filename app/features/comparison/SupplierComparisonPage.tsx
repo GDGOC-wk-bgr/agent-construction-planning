@@ -40,7 +40,6 @@ export function SupplierComparisonPage() {
     <AppShell
       activeNavId="comparison"
       topbarTitle={`Perbandingan Penawaran Supplier: ${context.materialTitle}`}
-      isSimulation
     >
       <ProjectSubNav activeId="comparison" />
 

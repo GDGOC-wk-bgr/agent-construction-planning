@@ -16,6 +16,31 @@ import {
   type ScheduledMonitoringConfig,
 } from "../../../lib/monitoring/types";
 
+function getRunsStorageKey(projectId: string): string {
+  return `tm_monitoring_runs_${projectId}`;
+}
+
+function readStoredRuns(projectId: string): MonitoringRunRecord[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(getRunsStorageKey(projectId));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as MonitoringRunRecord[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredRuns(projectId: string, runs: MonitoringRunRecord[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(getRunsStorageKey(projectId), JSON.stringify(runs));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 export function useScheduledMonitoring() {
   const { showToast } = useToast();
   const { isConnected, isConnecting, activeProjectId } = useBackendSession();
@@ -76,7 +101,7 @@ export function useScheduledMonitoring() {
         } else {
           setActiveRuleId(null);
         }
-        setRuns([]);
+        setRuns(readStoredRuns(activeProjectId));
         setViewState("ready");
       })
       .catch((err) => {
@@ -156,7 +181,11 @@ export function useScheduledMonitoring() {
           setActiveRuleId(created.id);
         }
         const runRecord = await runMonitoringRuleApi(activeProjectId, ruleId);
-        setRuns((prev) => [runRecord, ...prev]);
+        setRuns((prev) => {
+          const next = [runRecord, ...prev];
+          writeStoredRuns(activeProjectId, next);
+          return next;
+        });
         setConfig((prev) => ({
           ...prev,
           lastRunAt: runRecord.runAt,
@@ -208,7 +237,11 @@ export function useScheduledMonitoring() {
     if (canUseBackend && activeProjectId && activeRuleId) {
       try {
         const retried = await runMonitoringRuleApi(activeProjectId, activeRuleId);
-        setRuns((prev) => prev.map((run) => (run.id === runId ? retried : run)));
+        setRuns((prev) => {
+          const next = prev.map((run) => (run.id === runId ? retried : run));
+          writeStoredRuns(activeProjectId, next);
+          return next;
+        });
         setConfig((prev) => ({
           ...prev,
           lastRunAt: retried.runAt,
