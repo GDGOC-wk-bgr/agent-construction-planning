@@ -73,17 +73,17 @@ export function QuotationListSection({
       header: "Aksi",
       align: "right",
       render: (row) => (
-        <div style={{ display: "inline-flex", gap: 6, justifyContent: "flex-end" }}>
-          <Button variant="secondary" size="sm" onClick={() => onViewDetail(row)}>
+        <div style={{ display: "inline-flex", gap: 4, justifyContent: "flex-end" }}>
+          <Button variant="ghost" size="sm" onClick={() => onViewDetail(row)}>
             Detail
           </Button>
           {row.status !== "withdrawn" && (
             <>
-              <Button variant="secondary" size="sm" onClick={() => onEdit(row)}>
+              <Button variant="ghost" size="sm" onClick={() => onEdit(row)}>
                 Edit
               </Button>
               <Button
-                variant="secondary"
+                variant="ghost"
                 size="sm"
                 style={{ color: "var(--tm-danger-text)" }}
                 onClick={() => onWithdraw(row)}
@@ -110,29 +110,25 @@ export function QuotationListSection({
           gap: 8,
         }}
       >
-        <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: "var(--tm-brand-900)" }}>
-          Daftar Penawaran Masuk
-        </h2>
-        <span style={{ fontSize: 12, fontWeight: 500, color: "var(--tm-text-secondary)" }}>
+        <h2 className="tm-section-title">Daftar Penawaran Masuk</h2>
+        <span style={{ fontSize: 12.5, fontWeight: 500, color: "var(--tm-text-secondary)" }}>
           Terhubung ke Perbandingan &amp; Pengadaan
         </span>
       </div>
 
-      <div style={{ padding: 0 }}>
-        <DataTable
-          columns={columns}
-          data={quotations}
-          getRowKey={(row) => row.id}
-          emptyState={
-            <div style={{ padding: 20 }}>
-              <EmptyState
-                title="Belum ada penawaran masuk"
-                description="Unggah dokumen penawaran atau gunakan input manual di atas untuk memulai."
-              />
-            </div>
-          }
-        />
-      </div>
+      <DataTable
+        columns={columns}
+        data={quotations}
+        getRowKey={(row) => row.id}
+        emptyState={
+          <div style={{ padding: 20 }}>
+            <EmptyState
+              title="Belum ada penawaran masuk"
+              description="Unggah dokumen penawaran atau gunakan input manual di atas untuk memulai."
+            />
+          </div>
+        }
+      />
     </Card>
   );
 }

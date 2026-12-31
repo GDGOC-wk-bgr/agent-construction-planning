@@ -30,6 +30,7 @@ const EMPTY_FORM: QuotationFormValues = {
 export function useQuotations() {
   const { showToast } = useToast();
 
+  const [viewState, setViewState] = useState<"ready" | "loading" | "error">("ready");
   const [quotations, setQuotations] = useState<QuotationRecord[]>(MOCK_QUOTATIONS);
   const [form, setForm] = useState<QuotationFormValues>(AI_EXTRACTION_PRESET.values);
   const [sourceMode, setSourceMode] = useState<QuotationInputMode>("ai_extraction");
@@ -56,18 +57,26 @@ export function useQuotations() {
   const uncertainCount = Object.keys(uncertainFields).length;
 
   const simulateAiExtraction = (fileName?: string) => {
-    setEditingId(null);
-    setSourceMode("ai_extraction");
-    setSourceFileName(fileName ?? AI_EXTRACTION_PRESET.fileName);
-    setExtractionConfidence(AI_EXTRACTION_PRESET.confidence);
-    setUncertainFields(AI_EXTRACTION_PRESET.uncertainFields);
-    setForm(AI_EXTRACTION_PRESET.values);
-    setFormError(null);
-    showToast({
-      tone: "info",
-      title: "Ekstraksi AI selesai (simulasi)",
-      message: `${Object.keys(AI_EXTRACTION_PRESET.uncertainFields).length} field ditandai ragu untuk konfirmasi Anda.`,
-    });
+    setViewState("loading");
+    setTimeout(() => {
+      setEditingId(null);
+      setSourceMode("ai_extraction");
+      setSourceFileName(fileName ?? AI_EXTRACTION_PRESET.fileName);
+      setExtractionConfidence(AI_EXTRACTION_PRESET.confidence);
+      setUncertainFields(AI_EXTRACTION_PRESET.uncertainFields);
+      setForm(AI_EXTRACTION_PRESET.values);
+      setFormError(null);
+      setViewState("ready");
+      showToast({
+        tone: "info",
+        title: "Ekstraksi AI selesai (simulasi)",
+        message: `${Object.keys(AI_EXTRACTION_PRESET.uncertainFields).length} field ditandai ragu untuk konfirmasi Anda.`,
+      });
+    }, 220);
+  };
+
+  const retryLoad = () => {
+    setViewState("ready");
   };
 
   const switchToManualMode = () => {
@@ -229,6 +238,8 @@ export function useQuotations() {
   };
 
   return {
+    viewState,
+    retryLoad,
     quotations,
     form,
     setForm,
