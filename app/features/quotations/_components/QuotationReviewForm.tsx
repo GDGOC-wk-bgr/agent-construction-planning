@@ -1,8 +1,8 @@
 "use client";
 
 import type { Dispatch, SetStateAction } from "react";
-import { Button, Card, StatusBadge } from "../../../components";
-import { formatRupiah, formatRupiahInput, parseRupiahInput } from "../../../lib/format";
+import { Button, Card, CurrencyInput, DatePicker, StatusBadge } from "../../../components";
+import { formatRupiah } from "../../../lib/format";
 import type {
   QuotationFormValues,
   QuotationInputMode,
@@ -133,12 +133,10 @@ export function QuotationReviewForm({
             <label htmlFor="qt-date" className="tm-label">
               Tanggal Penawaran
             </label>
-            <input
+            <DatePicker
               id="qt-date"
-              type="date"
-              className="tm-input tm-tabular"
               value={form.quotationDate}
-              onChange={(e) => setForm((f) => ({ ...f, quotationDate: e.target.value }))}
+              onChange={(iso) => setForm((f) => ({ ...f, quotationDate: iso }))}
             />
           </div>
         </div>
@@ -179,21 +177,12 @@ export function QuotationReviewForm({
             <label htmlFor="qt-price" className="tm-label">
               Harga Satuan (Rp)
             </label>
-            <div className="tm-currency-wrap">
-              <span className="tm-currency-prefix" aria-hidden="true">
-                Rp
-              </span>
-              <input
-                id="qt-price"
-                type="text"
-                inputMode="numeric"
-                className="tm-input tm-tabular tm-currency-input"
-                value={formatRupiahInput(form.unitPrice)}
-                onChange={(e) =>
-                  setForm((f) => ({ ...f, unitPrice: parseRupiahInput(e.target.value) }))
-                }
-              />
-            </div>
+            <CurrencyInput
+              id="qt-price"
+              value={form.unitPrice}
+              onChange={(raw) => setForm((f) => ({ ...f, unitPrice: raw }))}
+              placeholder="59.500"
+            />
           </div>
 
           <div className="tm-field">
@@ -208,21 +197,13 @@ export function QuotationReviewForm({
                 ? `Biaya Pengiriman (Rp · ${shippingConfidence}% yakin)`
                 : "Biaya Pengiriman (Rp)"}
             </label>
-            <div className="tm-currency-wrap">
-              <span className="tm-currency-prefix" aria-hidden="true">
-                Rp
-              </span>
-              <input
-                id="qt-shipping"
-                type="text"
-                inputMode="numeric"
-                className={`tm-input tm-tabular tm-currency-input ${shippingConfidence ? "tm-input-uncertain" : ""}`}
-                value={formatRupiahInput(form.shippingCost)}
-                onChange={(e) =>
-                  setForm((f) => ({ ...f, shippingCost: parseRupiahInput(e.target.value) }))
-                }
-              />
-            </div>
+            <CurrencyInput
+              id="qt-shipping"
+              value={form.shippingCost}
+              onChange={(raw) => setForm((f) => ({ ...f, shippingCost: raw }))}
+              uncertain={Boolean(shippingConfidence)}
+              placeholder="500.000"
+            />
           </div>
 
           <div className="tm-field">
@@ -291,12 +272,11 @@ export function QuotationReviewForm({
                 ? `Berlaku Hingga (${validUntilConfidence}% yakin)`
                 : "Berlaku Hingga"}
             </label>
-            <input
+            <DatePicker
               id="qt-valid"
-              type="date"
-              className={`tm-input tm-tabular ${validUntilConfidence ? "tm-input-uncertain" : ""}`}
               value={form.validUntil}
-              onChange={(e) => setForm((f) => ({ ...f, validUntil: e.target.value }))}
+              onChange={(iso) => setForm((f) => ({ ...f, validUntil: iso }))}
+              uncertain={Boolean(validUntilConfidence)}
             />
           </div>
         </div>
