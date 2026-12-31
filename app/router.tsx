@@ -7,6 +7,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { ToastProvider } from "./components";
+import { SupplierComparisonPage } from "./features/comparison/SupplierComparisonPage";
 import { QuotationUploadPage } from "./features/quotations/QuotationUploadPage";
 import { SupplierDirectoryPage } from "./features/suppliers/SupplierDirectoryPage";
 
@@ -36,8 +37,14 @@ const quotations = createRoute({
   component: QuotationUploadPage,
 });
 
+const comparison = createRoute({
+  getParentRoute: () => root,
+  path: "/comparison",
+  component: SupplierComparisonPage,
+});
+
 const router = createRouter({
-  routeTree: root.addChildren([home, suppliers, quotations]),
+  routeTree: root.addChildren([home, suppliers, quotations, comparison]),
   history: createHashHistory(),
 });
 
