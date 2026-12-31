@@ -74,25 +74,20 @@ export function SupplierDetailPanel({
 }: SupplierDetailPanelProps) {
   return (
     <div className="tm-two-col-right tm-scroll-pane" aria-label="Detail supplier">
-      <Card
-        key={supplier.id}
-        className="tm-animate-fade"
-        style={{ display: "flex", flexDirection: "column", gap: 20 }}
-      >
+      <Card focal style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div
           style={{
             borderBottom: "1px solid var(--tm-border)",
             paddingBottom: 16,
             display: "flex",
+            flexWrap: "wrap",
             alignItems: "flex-start",
             justifyContent: "space-between",
             gap: 12,
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <h2 style={{ margin: 0, fontSize: 19, fontWeight: 600, color: "var(--tm-brand-900)" }}>
-              {supplier.name}
-            </h2>
+            <h2 className="tm-section-title">{supplier.name}</h2>
             <p style={{ margin: 0, fontSize: 13, color: "var(--tm-text-secondary)" }}>
               {supplier.tagline}
             </p>
@@ -154,10 +149,8 @@ export function SupplierDetailPanel({
             gap: 12,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-            <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: "var(--tm-brand-900)" }}>
-              Katalog Produk Supplier
-            </h3>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+            <h3 className="tm-subsection-title">Katalog Produk Supplier</h3>
             {canEdit && (
               <Button
                 variant="secondary"
@@ -181,7 +174,7 @@ export function SupplierDetailPanel({
                 action={
                   canEdit ? (
                     <Button variant="secondary" size="sm" onClick={onAddProduct}>
-                      + Tambah Produk Pertama
+                      Tambah Produk Pertama
                     </Button>
                   ) : undefined
                 }
@@ -197,32 +190,38 @@ export function SupplierDetailPanel({
               paddingTop: 16,
               display: "flex",
               flexWrap: "wrap",
-              gap: 8,
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
             }}
           >
-            <Button variant="primary" size="sm" onClick={() => onRequestQuotation(supplier)}>
-              Minta Penawaran
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => onVerify(supplier)}>
-              Verifikasi
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => onToggleShortlist(supplier)}>
-              {supplier.shortlisted ? "Hapus Shortlist" : "Shortlist"}
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => onEdit(supplier)}>
-              Edit
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => onArchive(supplier)}>
-              Arsipkan
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              style={{ color: "var(--tm-danger-text)" }}
-              onClick={() => onDelete(supplier)}
-            >
-              Hapus
-            </Button>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <Button variant="primary" size="sm" onClick={() => onRequestQuotation(supplier)}>
+                Minta Penawaran
+              </Button>
+              <Button variant="secondary" size="sm" onClick={() => onVerify(supplier)}>
+                Verifikasi
+              </Button>
+              <Button variant="secondary" size="sm" onClick={() => onToggleShortlist(supplier)}>
+                {supplier.shortlisted ? "Hapus Shortlist" : "Shortlist"}
+              </Button>
+              <Button variant="secondary" size="sm" onClick={() => onEdit(supplier)}>
+                Edit
+              </Button>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              <Button variant="ghost" size="sm" onClick={() => onArchive(supplier)}>
+                Arsipkan
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                style={{ color: "var(--tm-danger-text)" }}
+                onClick={() => onDelete(supplier)}
+              >
+                Hapus
+              </Button>
+            </div>
           </div>
         ) : (
           <div

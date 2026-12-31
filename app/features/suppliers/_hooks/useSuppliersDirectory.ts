@@ -56,6 +56,7 @@ export function useSuppliersDirectory() {
   const [role, setRole] = useState<UserRole>("procurement_staff");
   const canEdit = canManageSuppliers(role);
 
+  const [viewState, setViewState] = useState<"ready" | "loading" | "error">("ready");
   const [suppliers, setSuppliers] = useState<SupplierRecord[]>(MOCK_SUPPLIERS);
   const [selectedId, setSelectedId] = useState<string>(MOCK_SUPPLIERS[0]?.id ?? "");
 
@@ -332,10 +333,19 @@ export function useSuppliersDirectory() {
     setTrustFilter("all");
   };
 
+  const retryLoad = () => {
+    setViewState("loading");
+    setTimeout(() => {
+      setViewState("ready");
+    }, 250);
+  };
+
   return {
     role,
     setRole,
     canEdit,
+    viewState,
+    retryLoad,
     search,
     setSearch,
     areaFilter,

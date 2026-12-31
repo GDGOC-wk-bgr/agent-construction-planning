@@ -1,12 +1,14 @@
 "use client";
 
-import { Plus, Sparkles } from "lucide-react";
+import { Globe, Plus } from "lucide-react";
 import {
   AppShell,
   Button,
   ConfirmDialog,
   EmptyState,
+  ErrorState,
   FilterBar,
+  LoadingState,
   PageHeader,
   type TrustState,
 } from "../../components";
@@ -19,6 +21,8 @@ import { useSuppliersDirectory } from "./_hooks/useSuppliersDirectory";
 export function SupplierDirectoryPage() {
   const {
     canEdit,
+    viewState,
+    retryLoad,
     search,
     setSearch,
     areaFilter,
@@ -57,32 +61,32 @@ export function SupplierDirectoryPage() {
   } = useSuppliersDirectory();
 
   return (
-    <AppShell
-      activeNavId="suppliers"
-      topbarTitle="Direktori Supplier"
-      isSimulation
-    >
+    <AppShell activeNavId="suppliers" topbarTitle="Direktori Supplier" isSimulation>
       <PageHeader
         title="Direktori & Penemuan Supplier"
         subtitle="Sumber data dan status verifikasi setiap supplier ditampilkan secara eksplisit tanpa peringkat palsu."
         actions={
           canEdit ? (
             <div className="tm-page-actions">
-              <Button
-                variant="primary"
-                disabled
-                leftIcon={<Sparkles size={15} aria-hidden="true" />}
-                title="Pencarian eksternal otomatis (FR-23, P1) belum aktif pada tahap MVP ini"
-              >
-                Cari Supplier Otomatis (AI)
-              </Button>
-              <Button
-                variant="secondary"
-                leftIcon={<Plus size={15} aria-hidden="true" />}
-                onClick={openCreateDrawer}
-              >
-                Tambah Manual
-              </Button>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                <Button
+                  variant="primary"
+                  leftIcon={<Plus size={15} aria-hidden="true" />}
+                  onClick={openCreateDrawer}
+                >
+                  Tambah Manual
+                </Button>
+                <Button
+                  variant="secondary"
+                  disabled
+                  leftIcon={<Globe size={15} aria-hidden="true" />}
+                >
+                  Pencarian Eksternal (Segera)
+                </Button>
+              </div>
+              <p className="tm-action-note">
+                Pencarian supplier eksternal otomatis (FR-23) belum aktif pada tahap MVP ini.
+              </p>
             </div>
           ) : undefined
         }
@@ -91,53 +95,77 @@ export function SupplierDirectoryPage() {
       <FilterBar
         searchValue={search}
         onSearchChange={setSearch}
-        searchPlaceholder="Cari nama supplier, lokasi, atau kategori material..."
+        searchLabel="Cari Supplier"
+        searchPlaceholder="Nama supplier, lokasi, atau kategori material..."
       >
-        <select
-          className="tm-select tm-filter-select"
-          aria-label="Filter area layanan"
-          value={areaFilter}
-          onChange={(e) => setAreaFilter(e.target.value)}
-        >
-          <option value="all">Semua Area Layanan</option>
-          {areaOptions.map((area) => (
-            <option key={area} value={area}>
-              {area}
-            </option>
-          ))}
-        </select>
+        <div className="tm-field">
+          <label htmlFor="filter-area" className="tm-label">
+            Area Layanan
+          </label>
+          <select
+            id="filter-area"
+            className="tm-select tm-filter-select"
+            value={areaFilter}
+            onChange={(e) => setAreaFilter(e.target.value)}
+          >
+            <option value="all">Semua Area</option>
+            {areaOptions.map((area) => (
+              <option key={area} value={area}>
+                {area}
+              </option>
+            ))}
+          </select>
+        </div>
 
-        <select
-          className="tm-select tm-filter-select"
-          aria-label="Filter kategori"
-          value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
-        >
-          <option value="all">Semua Kategori</option>
-          {categoryOptions.map((cat) => (
-            <option key={cat} value={cat}>
-              {cat}
-            </option>
-          ))}
-        </select>
+        <div className="tm-field">
+          <label htmlFor="filter-category" className="tm-label">
+            Kategori
+          </label>
+          <select
+            id="filter-category"
+            className="tm-select tm-filter-select"
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+          >
+            <option value="all">Semua Kategori</option>
+            {categoryOptions.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+        </div>
 
-        <select
-          className="tm-select tm-filter-select"
-          aria-label="Filter status verifikasi"
-          value={trustFilter}
-          onChange={(e) => setTrustFilter(e.target.value as "all" | TrustState)}
-        >
-          <option value="all">Semua Status Verifikasi</option>
-          <option value="verified">Terverifikasi</option>
-          <option value="supplier_claim">Klaim Supplier</option>
-          <option value="user_provided">Data dari Pengguna</option>
-          <option value="estimated">Estimasi Sistem</option>
-          <option value="unknown">Belum Tersedia</option>
-          <option value="stale">Data Lama</option>
-        </select>
+        <div className="tm-field">
+          <label htmlFor="filter-trust" className="tm-label">
+            Status Verifikasi
+          </label>
+          <select
+            id="filter-trust"
+            className="tm-select tm-filter-select"
+            value={trustFilter}
+            onChange={(e) => setTrustFilter(e.target.value as "all" | TrustState)}
+          >
+            <option value="all">Semua Status</option>
+            <option value="verified">Terverifikasi</option>
+            <option value="supplier_claim">Klaim Supplier</option>
+            <option value="user_provided">Data dari Pengguna</option>
+            <option value="estimated">Estimasi Sistem</option>
+            <option value="unknown">Belum Tersedia</option>
+            <option value="stale">Data Lama</option>
+          </select>
+        </div>
       </FilterBar>
 
-      {filteredSuppliers.length === 0 ? (
+      {viewState === "loading" ? (
+        <LoadingState message="Memuat direktori supplier..." />
+      ) : viewState === "error" ? (
+        <ErrorState
+          title="Gagal memuat daftar supplier"
+          message="Terjadi gangguan saat mengambil data supplier. Anda dapat mencoba memuat ulang atau tetap menambah supplier secara manual."
+          onRetry={retryLoad}
+        />
+      ) : filteredSuppliers.length === 0 ? (
         <EmptyState
           title="Supplier tidak ditemukan"
           description="Tidak ada supplier yang sesuai dengan kata kunci atau filter yang dipilih."
