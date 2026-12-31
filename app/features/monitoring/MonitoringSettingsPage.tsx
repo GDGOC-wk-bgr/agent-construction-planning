@@ -47,7 +47,7 @@ export function MonitoringSettingsPage() {
       />
 
       {viewState === "loading" ? (
-        <LoadingState message="Menjalankan pemeriksaan terjadwal..." />
+        <LoadingState message="Memuat pengaturan pemantauan..." variant="cards" />
       ) : viewState === "error" ? (
         <ErrorState
           title="Gagal memuat jadwal monitoring"

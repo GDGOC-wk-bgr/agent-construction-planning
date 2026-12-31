@@ -39,3 +39,21 @@ export interface MonitoringRunRecord {
   errorReason?: string;
   retryable?: boolean;
 }
+
+export const DEFAULT_MONITORING_CONFIG: ScheduledMonitoringConfig = {
+  enabled: true,
+  cadence: "daily_twice",
+  budgetWarningPct: 80,
+  budgetCriticalPct: 100,
+  quotationExpiryLeadDays: 3,
+  checkDeliveryRisk: true,
+  notifyInAppCritical: true,
+  notifyOnRunFailure: true,
+  aiPermissions: {
+    allowAutoDraft: true,
+    allowAutoAlternativeSearch: true,
+    allowAutoInfoRequest: false,
+  },
+  lastRunAt: "",
+  nextRunAt: "",
+};
