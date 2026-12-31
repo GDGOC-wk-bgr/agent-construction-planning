@@ -5,6 +5,7 @@ import {
   AppShell,
   Button,
   ConfirmDialog,
+  CustomSelect,
   EmptyState,
   ErrorState,
   FilterBar,
@@ -102,58 +103,53 @@ export function SupplierDirectoryPage() {
           <label htmlFor="filter-area" className="tm-label">
             Area Layanan
           </label>
-          <select
+          <CustomSelect
             id="filter-area"
-            className="tm-select tm-filter-select"
+            className="tm-filter-select"
             value={areaFilter}
-            onChange={(e) => setAreaFilter(e.target.value)}
-          >
-            <option value="all">Semua Area</option>
-            {areaOptions.map((area) => (
-              <option key={area} value={area}>
-                {area}
-              </option>
-            ))}
-          </select>
+            onChange={setAreaFilter}
+            options={[
+              { value: "all", label: "Semua Area" },
+              ...areaOptions.map((area) => ({ value: area, label: area })),
+            ]}
+          />
         </div>
 
         <div className="tm-field">
           <label htmlFor="filter-category" className="tm-label">
             Kategori
           </label>
-          <select
+          <CustomSelect
             id="filter-category"
-            className="tm-select tm-filter-select"
+            className="tm-filter-select"
             value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-          >
-            <option value="all">Semua Kategori</option>
-            {categoryOptions.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
+            onChange={setCategoryFilter}
+            options={[
+              { value: "all", label: "Semua Kategori" },
+              ...categoryOptions.map((cat) => ({ value: cat, label: cat })),
+            ]}
+          />
         </div>
 
         <div className="tm-field">
           <label htmlFor="filter-trust" className="tm-label">
             Status Verifikasi
           </label>
-          <select
+          <CustomSelect
             id="filter-trust"
-            className="tm-select tm-filter-select"
+            className="tm-filter-select"
             value={trustFilter}
-            onChange={(e) => setTrustFilter(e.target.value as "all" | TrustState)}
-          >
-            <option value="all">Semua Status</option>
-            <option value="verified">Terverifikasi</option>
-            <option value="supplier_claim">Klaim Supplier</option>
-            <option value="user_provided">Data dari Pengguna</option>
-            <option value="estimated">Estimasi Sistem</option>
-            <option value="unknown">Belum Tersedia</option>
-            <option value="stale">Data Lama</option>
-          </select>
+            onChange={(val) => setTrustFilter(val as "all" | TrustState)}
+            options={[
+              { value: "all", label: "Semua Status" },
+              { value: "verified", label: "Terverifikasi" },
+              { value: "supplier_claim", label: "Klaim Supplier" },
+              { value: "user_provided", label: "Data dari Pengguna" },
+              { value: "estimated", label: "Estimasi Sistem" },
+              { value: "unknown", label: "Belum Tersedia" },
+              { value: "stale", label: "Data Lama" },
+            ]}
+          />
         </div>
       </FilterBar>
 

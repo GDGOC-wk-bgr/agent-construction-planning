@@ -1,8 +1,7 @@
 "use client";
 
 import type { Dispatch, SetStateAction } from "react";
-import { Button, Modal, type TrustState } from "../../../components";
-import { formatRupiahInput, parseRupiahInput } from "../../../lib/format";
+import { Button, CurrencyInput, CustomSelect, Modal, type TrustState } from "../../../components";
 import type { ProductFormState } from "../_hooks/useSuppliersDirectory";
 
 export interface SupplierProductModalProps {
@@ -59,8 +58,8 @@ export function SupplierProductModal({
           </div>
         )}
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <label htmlFor="prod-name" style={{ fontSize: 13, fontWeight: 500 }}>
+        <div className="tm-field">
+          <label htmlFor="prod-name" className="tm-label">
             Nama Produk <span style={{ color: "var(--tm-danger-text)" }}>*</span>
           </label>
           <input
@@ -73,30 +72,20 @@ export function SupplierProductModal({
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 10 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <label htmlFor="prod-price" style={{ fontSize: 13, fontWeight: 500 }}>
+          <div className="tm-field">
+            <label htmlFor="prod-price" className="tm-label">
               Harga Referensi (Rp) <span style={{ color: "var(--tm-danger-text)" }}>*</span>
             </label>
-            <div className="tm-currency-wrap">
-              <span className="tm-currency-prefix" aria-hidden="true">
-                Rp
-              </span>
-              <input
-                id="prod-price"
-                type="text"
-                inputMode="numeric"
-                className="tm-input tm-tabular tm-currency-input"
-                value={formatRupiahInput(form.unitPrice)}
-                onChange={(e) =>
-                  setForm((f) => ({ ...f, unitPrice: parseRupiahInput(e.target.value) }))
-                }
-                placeholder="59.500"
-              />
-            </div>
+            <CurrencyInput
+              id="prod-price"
+              value={form.unitPrice}
+              onChange={(raw) => setForm((f) => ({ ...f, unitPrice: raw }))}
+              placeholder="59.500"
+            />
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <label htmlFor="prod-unit" style={{ fontSize: 13, fontWeight: 500 }}>
+          <div className="tm-field">
+            <label htmlFor="prod-unit" className="tm-label">
               Satuan <span style={{ color: "var(--tm-danger-text)" }}>*</span>
             </label>
             <input
@@ -109,8 +98,8 @@ export function SupplierProductModal({
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <label htmlFor="prod-evidence" style={{ fontSize: 13, fontWeight: 500 }}>
+        <div className="tm-field">
+          <label htmlFor="prod-evidence" className="tm-label">
             Referensi Bukti / Standar
           </label>
           <input
@@ -122,22 +111,22 @@ export function SupplierProductModal({
           />
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <label htmlFor="prod-trust" style={{ fontSize: 13, fontWeight: 500 }}>
+        <div className="tm-field">
+          <label htmlFor="prod-trust" className="tm-label">
             Status Sumber Data
           </label>
-          <select
+          <CustomSelect
             id="prod-trust"
-            className="tm-select"
             value={form.evidenceTrust}
-            onChange={(e) => setForm((f) => ({ ...f, evidenceTrust: e.target.value as TrustState }))}
-          >
-            <option value="user_provided">Data dari Pengguna</option>
-            <option value="supplier_claim">Klaim Supplier</option>
-            <option value="verified">Terverifikasi</option>
-            <option value="estimated">Estimasi Sistem</option>
-            <option value="unknown">Belum Tersedia</option>
-          </select>
+            onChange={(val) => setForm((f) => ({ ...f, evidenceTrust: val as TrustState }))}
+            options={[
+              { value: "user_provided", label: "Data dari Pengguna" },
+              { value: "supplier_claim", label: "Klaim Supplier" },
+              { value: "verified", label: "Terverifikasi" },
+              { value: "estimated", label: "Estimasi Sistem" },
+              { value: "unknown", label: "Belum Tersedia" },
+            ]}
+          />
         </div>
       </div>
     </Modal>
