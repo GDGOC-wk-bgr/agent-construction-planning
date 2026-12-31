@@ -96,7 +96,7 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
       {
         id: "monitoring",
         label: "Monitoring",
-        href: "#/monitoring/settings",
+        href: "#/monitoring/events",
         icon: <Activity size={16} strokeWidth={1.75} aria-hidden="true" />,
       },
       {

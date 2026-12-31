@@ -8,6 +8,7 @@ import {
   LoadingState,
   PageHeader,
 } from "../../components";
+import { MonitoringSubNav } from "./_components/MonitoringSubNav";
 import { ScheduledConfigCard } from "./_components/ScheduledConfigCard";
 import { ScheduledRunHistorySection } from "./_components/ScheduledRunHistorySection";
 import { useScheduledMonitoring } from "./_hooks/useScheduledMonitoring";
@@ -29,8 +30,8 @@ export function MonitoringSettingsPage() {
     <AppShell
       activeNavId="monitoring"
       topbarTitle="Pengaturan Monitoring & Izin Agent"
-      isSimulation
     >
+      <MonitoringSubNav activeId="settings" />
       <PageHeader
         title="Pengaturan Monitoring Proyek"
         subtitle="Atur jadwal pemantauan, masa berlaku penawaran, risiko kirim, ambang anggaran, dan preferensi notifikasi."
