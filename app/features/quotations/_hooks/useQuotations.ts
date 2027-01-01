@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import {
   confirmQuotationApi,
@@ -55,7 +55,7 @@ export function useQuotations() {
       showToast({
         tone: "error",
         title: "Gagal memuat penawaran",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [activeProjectId, showToast]);
@@ -85,7 +85,7 @@ export function useQuotations() {
         showToast({
           tone: "error",
           title: "Gagal memuat penawaran",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
     return () => {
@@ -115,27 +115,23 @@ export function useQuotations() {
   const uncertainCount = Object.keys(uncertainFields).length;
 
   const simulateAiExtraction = (fileName?: string) => {
-    setViewState("loading");
-    setTimeout(() => {
-      setEditingId(null);
-      setSourceMode("ai_extraction");
-      setSourceFileName(fileName ?? "Dokumen Penawaran.pdf");
-      setExtractionConfidence(86);
-      setUncertainFields({ shippingCost: 72, validUntil: 74 });
-      setForm((prev) => ({
-        ...EMPTY_FORM,
-        supplierName: prev.supplierName,
-        quotationNumber: prev.quotationNumber,
-        materialName: prev.materialName,
-      }));
-      setFormError(null);
-      setViewState("ready");
-      showToast({
-        tone: "info",
-        title: "Siap ditinjau",
-        message: "Lengkapi rincian penawaran dari dokumen sebelum konfirmasi & simpan ke Backend.",
-      });
-    }, 220);
+    setEditingId(null);
+    setSourceMode("ai_extraction");
+    setSourceFileName(fileName ?? "Dokumen Penawaran.pdf");
+    setExtractionConfidence(86);
+    setUncertainFields({ shippingCost: 72, validUntil: 74 });
+    setForm((prev) => ({
+      ...EMPTY_FORM,
+      supplierName: prev.supplierName,
+      quotationNumber: prev.quotationNumber,
+      materialName: prev.materialName,
+    }));
+    setFormError(null);
+    showToast({
+      tone: "info",
+      title: "Siap ditinjau",
+      message: "Lengkapi rincian penawaran dari dokumen sebelum konfirmasi & simpan.",
+    });
   };
 
   const retryLoad = () => {
@@ -202,195 +198,96 @@ export function useQuotations() {
       return;
     }
 
-    if (canUseBackend && activeProjectId) {
-      try {
-        const suppliers = await listSuppliersApi();
-        const supplierMap = new Map(suppliers.map((s) => [s.id, s.name]));
-        const trimmedName = form.supplierName.trim();
-        let matched = suppliers.find(
-          (s) => s.name.toLowerCase() === trimmedName.toLowerCase()
-        );
-        if (!matched) {
-          matched = await createSupplierApi({
-            name: trimmedName,
-            coverage_areas: [],
-          });
-          supplierMap.set(matched.id, matched.name);
-        }
-
-        let saved: QuotationRecord;
-        if (editingId && quotations.some((q) => q.id === editingId)) {
-          saved = await confirmQuotationApi(activeProjectId, editingId, supplierMap);
-        } else {
-          const validDate =
-            /^\d{4}-\d{2}-\d{2}$/.test(form.validUntil.trim()) ? form.validUntil.trim() : null;
-          saved = await createAndConfirmQuotationApi(activeProjectId, {
-            supplier_id: matched.id,
-            supplier_name: matched.name,
-            quotation_number: form.quotationNumber.trim(),
-            quotation_date: form.quotationDate,
-            material_name: form.materialName.trim(),
-            quantity: qty,
-            unit: form.unit.trim() || "unit",
-            unit_price: price,
-            shipping_cost: shipping,
-            tax_note: form.taxNote.trim() || "Belum dicantumkan",
-            payment_terms: form.paymentTerms.trim() || "Belum dicantumkan",
-            warranty: form.warranty.trim() || "Belum dicantumkan",
-            delivery_estimate: form.deliveryEstimate.trim() || "Belum dicantumkan",
-            valid_until: validDate,
-            source_mode: sourceMode,
-            source_ref: sourceFileName || "Input Manual",
-            confidence: extractionConfidence,
-          });
-        }
-
-        setQuotations((prev) => {
-          const exists = prev.some((q) => q.id === saved.id);
-          return exists ? prev.map((q) => (q.id === saved.id ? saved : q)) : [saved, ...prev];
-        });
-        setUncertainFields({});
-        setEditingId(null);
-        setFormError(null);
-        showToast({
-          tone: "success",
-          title: "Penawaran dikonfirmasi & disimpan",
-          message: `${saved.quotationNumber} tersimpan ke Backend.`,
-        });
-      } catch (err) {
-        setFormError(
-          err instanceof ApiError ? err.detail : "Gagal menyimpan penawaran ke Backend."
-        );
-      }
+    if (!canUseBackend || !activeProjectId) {
+      setFormError("Koneksi Backend atau proyek aktif belum tersedia.");
       return;
     }
 
-    const totalLandedCost = calculateLandedCost(qty, price, shipping);
-    const now = new Date().toISOString();
-
-    if (editingId) {
-      setQuotations((prev) =>
-        prev.map((q) =>
-          q.id === editingId
-            ? {
-                ...q,
-                supplierName: form.supplierName.trim(),
-                quotationNumber: form.quotationNumber.trim(),
-                quotationDate: form.quotationDate,
-                materialName: form.materialName.trim(),
-                quantity: qty,
-                unit: form.unit.trim() || "unit",
-                unitPrice: price,
-                shippingCost: shipping,
-                totalLandedCost,
-                taxNote: form.taxNote.trim() || "Belum dicantumkan",
-                paymentTerms: form.paymentTerms.trim() || "Belum dicantumkan",
-                warranty: form.warranty.trim() || "Belum dicantumkan",
-                deliveryEstimate: form.deliveryEstimate.trim() || "Belum dicantumkan",
-                validUntil: form.validUntil || "Belum dicantumkan",
-                status: "confirmed",
-                uncertainFields: {},
-                updatedAt: now,
-              }
-            : q
-        )
+    try {
+      const suppliers = await listSuppliersApi();
+      const supplierMap = new Map(suppliers.map((s) => [s.id, s.name]));
+      const trimmedName = form.supplierName.trim();
+      let matched = suppliers.find(
+        (s) => s.name.toLowerCase() === trimmedName.toLowerCase()
       );
-      showToast({
-        tone: "success",
-        title: "Penawaran diperbarui & dikonfirmasi",
-        message: `${form.quotationNumber.trim()} (${form.supplierName.trim()}) tersimpan.`,
+      if (!matched) {
+        matched = await createSupplierApi({
+          name: trimmedName,
+          coverage_areas: [],
+        });
+        supplierMap.set(matched.id, matched.name);
+      }
+
+      let saved: QuotationRecord;
+      if (editingId && quotations.some((q) => q.id === editingId)) {
+        saved = await confirmQuotationApi(activeProjectId, editingId, supplierMap);
+      } else {
+        const validDate = /^\d{4}-\d{2}-\d{2}$/.test(form.validUntil.trim())
+          ? form.validUntil.trim()
+          : null;
+        saved = await createAndConfirmQuotationApi(activeProjectId, {
+          supplier_id: matched.id,
+          supplier_name: matched.name,
+          quotation_number: form.quotationNumber.trim(),
+          quotation_date: form.quotationDate,
+          material_name: form.materialName.trim(),
+          quantity: qty,
+          unit: form.unit.trim() || "unit",
+          unit_price: price,
+          shipping_cost: shipping,
+          tax_note: form.taxNote.trim() || "Belum dicantumkan",
+          payment_terms: form.paymentTerms.trim() || "Belum dicantumkan",
+          warranty: form.warranty.trim() || "Belum dicantumkan",
+          delivery_estimate: form.deliveryEstimate.trim() || "Belum dicantumkan",
+          valid_until: validDate,
+          source_mode: sourceMode,
+          source_ref: sourceFileName || "Input Manual",
+          confidence: extractionConfidence,
+        });
+      }
+
+      setQuotations((prev) => {
+        const exists = prev.some((q) => q.id === saved.id);
+        return exists ? prev.map((q) => (q.id === saved.id ? saved : q)) : [saved, ...prev];
       });
-    } else {
-      const existingIndex = quotations.findIndex(
-        (q) => q.quotationNumber.toLowerCase() === form.quotationNumber.trim().toLowerCase()
-      );
-      const nextRecord: QuotationRecord = {
-        id: existingIndex >= 0 ? quotations[existingIndex].id : `qt-${Date.now()}`,
-        quotationNumber: form.quotationNumber.trim(),
-        supplierName: form.supplierName.trim(),
-        quotationDate: form.quotationDate,
-        materialName: form.materialName.trim(),
-        quantity: qty,
-        unit: form.unit.trim() || "unit",
-        unitPrice: price,
-        shippingCost: shipping,
-        totalLandedCost,
-        taxNote: form.taxNote.trim() || "Belum dicantumkan",
-        paymentTerms: form.paymentTerms.trim() || "Belum dicantumkan",
-        warranty: form.warranty.trim() || "Belum dicantumkan",
-        deliveryEstimate: form.deliveryEstimate.trim() || "Belum dicantumkan",
-        validUntil: form.validUntil || "Belum dicantumkan",
-        status: "confirmed",
-        sourceMode,
-        sourceFileName,
-        extractionConfidence,
-        uncertainFields: {},
-        updatedAt: now,
-      };
-
-      setQuotations((prev) =>
-        existingIndex >= 0
-          ? prev.map((q, idx) => (idx === existingIndex ? nextRecord : q))
-          : [nextRecord, ...prev]
-      );
+      setUncertainFields({});
+      setEditingId(null);
+      setFormError(null);
       showToast({
         tone: "success",
         title: "Penawaran dikonfirmasi & disimpan",
-        message: `${nextRecord.quotationNumber} siap digunakan untuk perbandingan supplier.`,
+        message: `${saved.quotationNumber} tersimpan ke Backend.`,
       });
+    } catch (err) {
+      setFormError(getApiErrorMessage(err, "Gagal menyimpan penawaran."));
     }
-
-    setUncertainFields({});
-    setEditingId(null);
-    setFormError(null);
   };
 
   const confirmWithdraw = async (reason?: string) => {
-    if (!withdrawTarget) return;
-    if (canUseBackend && activeProjectId) {
-      try {
-        const suppliers = await listSuppliersApi();
-        const supplierMap = new Map(suppliers.map((s) => [s.id, s.name]));
-        const updated = await rejectQuotationApi(
-          activeProjectId,
-          withdrawTarget.id,
-          reason?.trim() || "Ditarik oleh pengguna",
-          supplierMap
-        );
-        setQuotations((prev) => prev.map((q) => (q.id === updated.id ? updated : q)));
-        showToast({
-          tone: "warning",
-          title: "Penawaran ditarik",
-          message: `${updated.quotationNumber} ditandai ditolak/ditarik di Backend.`,
-        });
-        setWithdrawTarget(null);
-      } catch (err) {
-        showToast({
-          tone: "error",
-          title: "Gagal menarik penawaran",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
-        });
-      }
-      return;
+    if (!withdrawTarget || !canUseBackend || !activeProjectId) return;
+    try {
+      const suppliers = await listSuppliersApi();
+      const supplierMap = new Map(suppliers.map((s) => [s.id, s.name]));
+      const updated = await rejectQuotationApi(
+        activeProjectId,
+        withdrawTarget.id,
+        reason?.trim() || "Ditarik oleh pengguna",
+        supplierMap
+      );
+      setQuotations((prev) => prev.map((q) => (q.id === updated.id ? updated : q)));
+      showToast({
+        tone: "warning",
+        title: "Penawaran ditarik",
+        message: `${updated.quotationNumber} ditandai ditolak/ditarik.`,
+      });
+      setWithdrawTarget(null);
+    } catch (err) {
+      showToast({
+        tone: "error",
+        title: "Gagal menarik penawaran",
+        message: getApiErrorMessage(err),
+      });
     }
-    setQuotations((prev) =>
-      prev.map((q) =>
-        q.id === withdrawTarget.id
-          ? {
-              ...q,
-              status: "withdrawn",
-              withdrawnReason: reason,
-              updatedAt: new Date().toISOString(),
-            }
-          : q
-      )
-    );
-    showToast({
-      tone: "warning",
-      title: "Penawaran ditarik",
-      message: `${withdrawTarget.quotationNumber} ditandai ditarik. Alasan: ${reason ?? "-"}`,
-    });
-    setWithdrawTarget(null);
   };
 
   return {
