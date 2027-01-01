@@ -11,7 +11,6 @@ export interface BreadcrumbItem {
 export interface AppTopbarProps {
   title: string;
   breadcrumbs?: BreadcrumbItem[];
-  isSimulation?: boolean;
   unreadNotifications?: number;
   onNotificationsClick?: () => void;
   onOpenMobileMenu?: () => void;
@@ -23,7 +22,6 @@ export interface AppTopbarProps {
 export function AppTopbar({
   title,
   breadcrumbs,
-  isSimulation = false,
   unreadNotifications = 0,
   onNotificationsClick,
   onOpenMobileMenu,
@@ -88,11 +86,6 @@ export function AppTopbar({
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
-        {isSimulation && (
-          <span className="tm-badge tm-badge-info" title="Menampilkan data simulasi terpisah dari data produksi">
-            Data simulasi
-          </span>
-        )}
         {onNotificationsClick && (
           <button
             type="button"

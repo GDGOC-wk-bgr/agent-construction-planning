@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useToast, type TrustState } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import {
   addSupplierProductApi,
@@ -14,7 +14,6 @@ import {
 } from "../../../lib/suppliers/api";
 import {
   canManageSuppliers,
-  type SupplierProductOffer,
   type SupplierRecord,
   type UserRole,
 } from "../../../lib/suppliers/types";
@@ -82,7 +81,7 @@ export function useSuppliersDirectory() {
       showToast({
         tone: "error",
         title: "Gagal memuat direktori pemasok",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [showToast]);
@@ -114,7 +113,7 @@ export function useSuppliersDirectory() {
         showToast({
           tone: "error",
           title: "Gagal memuat direktori pemasok",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
     return () => {
@@ -210,119 +209,47 @@ export function useSuppliersDirectory() {
       setFormError("Nama supplier, area layanan, dan kategori wajib diisi.");
       return;
     }
+    if (!isConnected) {
+      setFormError("Koneksi Backend belum aktif. Pastikan server Backend berjalan.");
+      return;
+    }
 
     const areas = form.serviceAreas
       .split(",")
       .map((item) => item.trim())
       .filter(Boolean);
-    const cats = form.categories
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean);
 
-    if (isConnected) {
-      try {
-        if (editingId) {
-          const updated = await updateSupplierApi(editingId, {
-            name: form.name.trim(),
-            contact_name: form.contactPerson.trim() || null,
-            contact_phone: form.phone.trim() || null,
-            contact_email: form.email.trim() || null,
-            coverage_areas: areas,
-          });
-          setSuppliers((prev) => prev.map((item) => (item.id === editingId ? updated : item)));
-          showToast({
-            tone: "success",
-            title: "Supplier diperbarui",
-            message: `${updated.name} berhasil diperbarui di Backend.`,
-          });
-        } else {
-          const created = await createSupplierApi({
-            name: form.name.trim(),
-            contact_name: form.contactPerson.trim() || null,
-            contact_phone: form.phone.trim() || null,
-            contact_email: form.email.trim() || null,
-            coverage_areas: areas,
-          });
-          setSuppliers((prev) => [created, ...prev]);
-          setSelectedId(created.id);
-          showToast({
-            tone: "success",
-            title: "Supplier ditambahkan",
-            message: `${created.name} tersimpan ke Backend dengan label Data dari Pengguna.`,
-          });
-        }
-        setFormError(null);
-        setDrawerOpen(false);
-      } catch (err) {
-        setFormError(
-          err instanceof ApiError ? err.detail : "Gagal menyimpan data supplier ke Backend."
-        );
-      }
-      return;
-    }
-
-    if (editingId) {
-      setSuppliers((prev) =>
-        prev.map((item) =>
-          item.id === editingId
-            ? {
-                ...item,
-                name: form.name.trim(),
-                tagline: form.tagline.trim() || item.tagline,
-                serviceAreas: areas,
-                categories: cats,
-                contactPerson: form.contactPerson.trim() || "Data belum tersedia",
-                phone: form.phone.trim() || "Data belum tersedia",
-                email: form.email.trim() || "Data belum tersedia",
-                address: form.address.trim() || "Data belum tersedia",
-                deliveryCoverage: form.deliveryCoverage.trim() || "Data belum tersedia",
-                deliveryTrust: form.deliveryCoverage.trim() ? "user_provided" : "unknown",
-                isStale: false,
-                updatedAt: new Date().toISOString(),
-              }
-            : item
-        )
-      );
-      showToast({
-        tone: "success",
-        title: "Supplier diperbarui",
-        message: `${form.name.trim()} berhasil diperbarui pada data simulasi.`,
-      });
-    } else {
-      const now = new Date().toISOString();
-      const newSupplier: SupplierRecord = {
-        id: `sup-${Date.now()}`,
+    try {
+      const payload = {
         name: form.name.trim(),
-        tagline: form.tagline.trim() || "Pemasok material konstruksi (input manual)",
-        serviceAreas: areas,
-        categories: cats,
-        trustStatus: "user_provided",
-        shortlisted: false,
-        archived: false,
-        sourceLabel: "Diinput oleh Pengguna Aktif",
-        contributorName: "Pengguna Aktif",
-        updatedAt: now,
-        contactPerson: form.contactPerson.trim() || "Data belum tersedia",
-        phone: form.phone.trim() || "Data belum tersedia",
-        email: form.email.trim() || "Data belum tersedia",
-        address: form.address.trim() || "Data belum tersedia",
-        deliveryCoverage: form.deliveryCoverage.trim() || "Data belum tersedia",
-        deliveryTrust: form.deliveryCoverage.trim() ? "user_provided" : "unknown",
-        supportingDocs: ["Belum ada dokumen pendukung"],
-        performanceSummary: "Belum ada riwayat transaksi tercatat",
-        products: [],
+        contact_name: form.contactPerson.trim() || null,
+        contact_phone: form.phone.trim() || null,
+        contact_email: form.email.trim() || null,
+        coverage_areas: areas,
       };
-      setSuppliers((prev) => [newSupplier, ...prev]);
-      setSelectedId(newSupplier.id);
-      showToast({
-        tone: "success",
-        title: "Supplier ditambahkan",
-        message: `${newSupplier.name} ditambahkan dengan label Data dari Pengguna.`,
-      });
+      if (editingId) {
+        const updated = await updateSupplierApi(editingId, payload);
+        setSuppliers((prev) => prev.map((item) => (item.id === editingId ? updated : item)));
+        showToast({
+          tone: "success",
+          title: "Supplier diperbarui",
+          message: `${updated.name} berhasil diperbarui.`,
+        });
+      } else {
+        const created = await createSupplierApi(payload);
+        setSuppliers((prev) => [created, ...prev]);
+        setSelectedId(created.id);
+        showToast({
+          tone: "success",
+          title: "Supplier ditambahkan",
+          message: `${created.name} tersimpan dengan label Data dari Pengguna.`,
+        });
+      }
+      setFormError(null);
+      setDrawerOpen(false);
+    } catch (err) {
+      setFormError(getApiErrorMessage(err, "Gagal menyimpan data supplier."));
     }
-
-    setDrawerOpen(false);
   };
 
   const openProductModal = () => {
@@ -339,79 +266,51 @@ export function useSuppliersDirectory() {
       setProductError("Nama produk, satuan, dan harga referensi (> 0) wajib diisi.");
       return;
     }
-
-    if (isConnected) {
-      try {
-        const materials = await listCatalogMaterialsApi(productForm.name.trim());
-        const fallbackMaterials =
-          materials.length > 0 ? materials : await listCatalogMaterialsApi();
-        const targetMaterial = fallbackMaterials[0];
-        if (!targetMaterial) {
-          setProductError(
-            "Belum ada material di katalog Backend. Tambahkan material katalog terlebih dahulu sebelum menautkan produk supplier."
-          );
-          return;
-        }
-        const createdOffer = await addSupplierProductApi(activeSupplier.id, {
-          material_id: targetMaterial.id,
-          sku: productForm.name.trim(),
-          unit_price: price,
-          unit: productForm.unit.trim(),
-          source_ref: productForm.evidence.trim() || "Input pengguna",
-          trust_label: productForm.evidenceTrust,
-        });
-        setSuppliers((prev) =>
-          prev.map((s) =>
-            s.id === activeSupplier.id
-              ? {
-                  ...s,
-                  products: [...s.products, createdOffer],
-                  updatedAt: new Date().toISOString(),
-                }
-              : s
-          )
-        );
-        showToast({
-          tone: "success",
-          title: "Produk ditambahkan",
-          message: `${createdOffer.name} tersimpan ke katalog ${activeSupplier.name} di Backend.`,
-        });
-        setProductError(null);
-        setProductModalOpen(false);
-      } catch (err) {
-        setProductError(
-          err instanceof ApiError ? err.detail : "Gagal menyimpan produk supplier ke Backend."
-        );
-      }
+    if (!isConnected) {
+      setProductError("Koneksi Backend belum aktif. Pastikan server Backend berjalan.");
       return;
     }
 
-    const newProduct: SupplierProductOffer = {
-      id: `prod-${Date.now()}`,
-      name: productForm.name.trim(),
-      unitPrice: price,
-      unit: productForm.unit.trim(),
-      evidence: productForm.evidence.trim() || "Input pengguna",
-      evidenceTrust: productForm.evidenceTrust,
-    };
-
-    setSuppliers((prev) =>
-      prev.map((s) =>
-        s.id === activeSupplier.id
-          ? {
-              ...s,
-              products: [...s.products, newProduct],
-              updatedAt: new Date().toISOString(),
-            }
-          : s
-      )
-    );
-    showToast({
-      tone: "success",
-      title: "Produk ditambahkan",
-      message: `${newProduct.name} ditambahkan ke katalog ${activeSupplier.name}.`,
-    });
-    setProductModalOpen(false);
+    try {
+      const materials = await listCatalogMaterialsApi(productForm.name.trim());
+      const fallbackMaterials =
+        materials.length > 0 ? materials : await listCatalogMaterialsApi();
+      const targetMaterial = fallbackMaterials[0];
+      if (!targetMaterial) {
+        setProductError(
+          "Belum ada material di katalog Backend. Tambahkan material katalog terlebih dahulu sebelum menautkan produk supplier."
+        );
+        return;
+      }
+      const createdOffer = await addSupplierProductApi(activeSupplier.id, {
+        material_id: targetMaterial.id,
+        sku: productForm.name.trim(),
+        unit_price: price,
+        unit: productForm.unit.trim(),
+        source_ref: productForm.evidence.trim() || "Input pengguna",
+        trust_label: productForm.evidenceTrust,
+      });
+      setSuppliers((prev) =>
+        prev.map((s) =>
+          s.id === activeSupplier.id
+            ? {
+                ...s,
+                products: [...s.products, createdOffer],
+                updatedAt: new Date().toISOString(),
+              }
+            : s
+        )
+      );
+      showToast({
+        tone: "success",
+        title: "Produk ditambahkan",
+        message: `${createdOffer.name} tersimpan ke katalog ${activeSupplier.name}.`,
+      });
+      setProductError(null);
+      setProductModalOpen(false);
+    } catch (err) {
+      setProductError(getApiErrorMessage(err, "Gagal menyimpan produk supplier."));
+    }
   };
 
   const toggleShortlist = (supplier: SupplierRecord) => {
@@ -428,45 +327,22 @@ export function useSuppliersDirectory() {
   };
 
   const verifySupplier = async (supplier: SupplierRecord) => {
-    if (!canEdit) return;
-    if (isConnected) {
-      try {
-        const updated = await verifySupplierApi(supplier.id);
-        setSuppliers((prev) => prev.map((s) => (s.id === supplier.id ? updated : s)));
-        showToast({
-          tone: "success",
-          title: "Status diperbarui",
-          message: `${updated.name} ditandai Terverifikasi di Backend.`,
-        });
-      } catch (err) {
-        showToast({
-          tone: "error",
-          title: "Gagal memverifikasi pemasok",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
-        });
-      }
-      return;
+    if (!canEdit || !isConnected) return;
+    try {
+      const updated = await verifySupplierApi(supplier.id);
+      setSuppliers((prev) => prev.map((s) => (s.id === supplier.id ? updated : s)));
+      showToast({
+        tone: "success",
+        title: "Status diperbarui",
+        message: `${updated.name} ditandai Terverifikasi.`,
+      });
+    } catch (err) {
+      showToast({
+        tone: "error",
+        title: "Gagal memverifikasi pemasok",
+        message: getApiErrorMessage(err),
+      });
     }
-    const now = new Date().toISOString();
-    setSuppliers((prev) =>
-      prev.map((s) =>
-        s.id === supplier.id
-          ? {
-              ...s,
-              trustStatus: "verified",
-              isStale: false,
-              sourceLabel: "Verifikasi dokumen legalitas internal",
-              verifiedAt: now,
-              updatedAt: now,
-            }
-          : s
-      )
-    );
-    showToast({
-      tone: "success",
-      title: "Status diperbarui",
-      message: `${supplier.name} ditandai Terverifikasi (simulasi).`,
-    });
   };
 
   const confirmDestructive = (reason?: string) => {
@@ -502,14 +378,8 @@ export function useSuppliersDirectory() {
   };
 
   const retryLoad = () => {
-    if (isConnected) {
-      void loadFromBackend();
-      return;
-    }
-    setViewState("loading");
-    setTimeout(() => {
-      setViewState("ready");
-    }, 250);
+    if (!isConnected) return;
+    void loadFromBackend();
   };
 
   return {

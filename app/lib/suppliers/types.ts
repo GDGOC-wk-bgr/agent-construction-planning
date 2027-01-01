@@ -7,14 +7,6 @@ export type UserRole =
   | "procurement_staff"
   | "viewer";
 
-export const USER_ROLE_LABELS: Record<UserRole, string> = {
-  homeowner: "Homeowner",
-  contractor_admin: "Contractor Admin",
-  project_manager: "Project Manager",
-  procurement_staff: "Procurement Staff",
-  viewer: "Viewer (Read-only)",
-};
-
 export function canManageSuppliers(role: UserRole): boolean {
   return role !== "viewer";
 }
