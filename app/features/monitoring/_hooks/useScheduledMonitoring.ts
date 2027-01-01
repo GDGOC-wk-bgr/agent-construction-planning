@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import {
   listMonitoringRulesApi,
@@ -71,7 +71,7 @@ export function useScheduledMonitoring() {
       showToast({
         tone: "error",
         title: "Gagal memuat aturan pemantauan",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [activeProjectId, showToast]);
@@ -110,7 +110,7 @@ export function useScheduledMonitoring() {
         showToast({
           tone: "error",
           title: "Gagal memuat aturan pemantauan",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
     return () => {
@@ -132,33 +132,24 @@ export function useScheduledMonitoring() {
     }
 
     setConfigError(null);
-    if (canUseBackend && activeProjectId) {
-      try {
-        const saved = await saveMonitoringRuleApi(activeProjectId, config);
-        setActiveRuleId(saved.id);
-        setConfig(mapRuleToConfig(saved));
-        showToast({
-          tone: "success",
-          title: "Pengaturan monitoring disimpan",
-          message: saved.is_enabled
-            ? "Aturan pemantauan tersimpan ke Backend untuk proyek ACTIVE."
-            : "Aturan pemantauan dijeda di Backend.",
-        });
-      } catch (err) {
-        setConfigError(
-          err instanceof ApiError ? err.detail : "Gagal menyimpan aturan pemantauan ke Backend."
-        );
-      }
+    if (!canUseBackend || !activeProjectId) {
+      setConfigError("Koneksi Backend atau proyek aktif belum tersedia.");
       return;
     }
-
-    showToast({
-      tone: "success",
-      title: "Pengaturan monitoring disimpan",
-      message: config.enabled
-        ? "Pemantauan terjadwal aktif untuk proyek berstatus ACTIVE."
-        : "Pemantauan terjadwal dijeda; pemicu peristiwa tetap tercatat.",
-    });
+    try {
+      const saved = await saveMonitoringRuleApi(activeProjectId, config);
+      setActiveRuleId(saved.id);
+      setConfig(mapRuleToConfig(saved));
+      showToast({
+        tone: "success",
+        title: "Pengaturan monitoring disimpan",
+        message: saved.is_enabled
+          ? "Aturan pemantauan tersimpan untuk proyek ACTIVE."
+          : "Aturan pemantauan dijeda.",
+      });
+    } catch (err) {
+      setConfigError(getApiErrorMessage(err, "Gagal menyimpan aturan pemantauan."));
+    }
   };
 
   const triggerManualCheck = async () => {
@@ -170,118 +161,72 @@ export function useScheduledMonitoring() {
       });
       return;
     }
-
-    if (canUseBackend && activeProjectId) {
-      setViewState("loading");
-      try {
-        let ruleId = activeRuleId;
-        if (!ruleId) {
-          const created = await saveMonitoringRuleApi(activeProjectId, config);
-          ruleId = created.id;
-          setActiveRuleId(created.id);
-        }
-        const runRecord = await runMonitoringRuleApi(activeProjectId, ruleId);
-        setRuns((prev) => {
-          const next = [runRecord, ...prev];
-          writeStoredRuns(activeProjectId, next);
-          return next;
-        });
-        setConfig((prev) => ({
-          ...prev,
-          lastRunAt: runRecord.runAt,
-          nextRunAt: runRecord.raw.next_run_at ?? prev.nextRunAt,
-        }));
-        setViewState("ready");
-        showToast({
-          tone: runRecord.status === "succeeded" ? "success" : "warning",
-          title:
-            runRecord.status === "succeeded"
-              ? "Pemeriksaan terjadwal selesai"
-              : "Pemeriksaan terjadwal dilewati / gagal",
-          message: runRecord.raw.message,
-        });
-      } catch (err) {
-        setViewState("ready");
-        showToast({
-          tone: "error",
-          title: "Gagal menjalankan pemeriksaan",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
-        });
-      }
-      return;
-    }
+    if (!canUseBackend || !activeProjectId) return;
 
     setViewState("loading");
-    setTimeout(() => {
-      const nowIso = new Date().toISOString();
-      const nextRun: MonitoringRunRecord = {
-        id: `run-${Date.now()}`,
-        runAt: nowIso,
-        scope: "Pemeriksaan manual: masa berlaku penawaran, anggaran & risiko kirim",
-        checkedCount: 6,
-        findingsCount: 0,
-        status: "succeeded",
-      };
-      setRuns((prev) => [nextRun, ...prev]);
-      setConfig((prev) => ({ ...prev, lastRunAt: nowIso }));
+    try {
+      let ruleId = activeRuleId;
+      if (!ruleId) {
+        const created = await saveMonitoringRuleApi(activeProjectId, config);
+        ruleId = created.id;
+        setActiveRuleId(created.id);
+      }
+      const runRecord = await runMonitoringRuleApi(activeProjectId, ruleId);
+      setRuns((prev) => {
+        const next = [runRecord, ...prev];
+        writeStoredRuns(activeProjectId, next);
+        return next;
+      });
+      setConfig((prev) => ({
+        ...prev,
+        lastRunAt: runRecord.runAt,
+        nextRunAt: runRecord.raw.next_run_at ?? prev.nextRunAt,
+      }));
       setViewState("ready");
       showToast({
-        tone: "success",
-        title: "Pemeriksaan terjadwal selesai",
-        message: "6 item diperiksa, tidak ditemukan pelanggaran baru (simulasi).",
+        tone: runRecord.status === "succeeded" ? "success" : "warning",
+        title:
+          runRecord.status === "succeeded"
+            ? "Pemeriksaan terjadwal selesai"
+            : "Pemeriksaan terjadwal dilewati / gagal",
+        message: runRecord.raw.message,
       });
-    }, 250);
+    } catch (err) {
+      setViewState("ready");
+      showToast({
+        tone: "error",
+        title: "Gagal menjalankan pemeriksaan",
+        message: getApiErrorMessage(err),
+      });
+    }
   };
 
   const retryFailedRun = async (runId: string) => {
-    if (canUseBackend && activeProjectId && activeRuleId) {
-      try {
-        const retried = await runMonitoringRuleApi(activeProjectId, activeRuleId);
-        setRuns((prev) => {
-          const next = prev.map((run) => (run.id === runId ? retried : run));
-          writeStoredRuns(activeProjectId, next);
-          return next;
-        });
-        setConfig((prev) => ({
-          ...prev,
-          lastRunAt: retried.runAt,
-          nextRunAt: retried.raw.next_run_at ?? prev.nextRunAt,
-        }));
-        showToast({
-          tone: retried.status === "succeeded" ? "success" : "warning",
-          title: "Pemeriksaan ulang dijalankan",
-          message: retried.raw.message,
-        });
-      } catch (err) {
-        showToast({
-          tone: "error",
-          title: "Gagal menjalankan ulang pemeriksaan",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
-        });
-      }
-      return;
+    if (!canUseBackend || !activeProjectId || !activeRuleId) return;
+    try {
+      const retried = await runMonitoringRuleApi(activeProjectId, activeRuleId);
+      setRuns((prev) => {
+        const next = prev.map((run) => (run.id === runId ? retried : run));
+        writeStoredRuns(activeProjectId, next);
+        return next;
+      });
+      setConfig((prev) => ({
+        ...prev,
+        lastRunAt: retried.runAt,
+        nextRunAt: retried.raw.next_run_at ?? prev.nextRunAt,
+      }));
+      showToast({
+        tone: retried.status === "succeeded" ? "success" : "warning",
+        title: "Pemeriksaan ulang dijalankan",
+        message: retried.raw.message,
+      });
+    } catch (err) {
+      showToast({
+        tone: "error",
+        title: "Gagal menjalankan ulang pemeriksaan",
+        message: getApiErrorMessage(err),
+      });
     }
-    const nowIso = new Date().toISOString();
-    setRuns((prev) =>
-      prev.map((run) =>
-        run.id === runId
-          ? {
-              ...run,
-              status: "succeeded",
-              runAt: nowIso,
-              checkedCount: 4,
-              errorReason: undefined,
-              retryable: false,
-            }
-          : run
-      )
-    );
-    setConfig((prev) => ({ ...prev, lastRunAt: nowIso }));
-    showToast({
-      tone: "success",
-      title: "Pemeriksaan ulang berhasil",
-      message: "Status run yang gagal telah dijalankan ulang dan selesai.",
-    });
   };
 
   const retryLoad = () => {
