@@ -11,6 +11,7 @@ import { BackendSessionProvider } from "./lib/api/BackendSessionContext";
 import { SupplierComparisonPage } from "./features/comparison/SupplierComparisonPage";
 import { MonitoringAlertsPage } from "./features/monitoring/MonitoringAlertsPage";
 import { MonitoringEventsPage } from "./features/monitoring/MonitoringEventsPage";
+import { MonitoringInvestigationsPage } from "./features/monitoring/MonitoringInvestigationsPage";
 import { MonitoringSettingsPage } from "./features/monitoring/MonitoringSettingsPage";
 import { QuotationUploadPage } from "./features/quotations/QuotationUploadPage";
 import { SupplierDirectoryPage } from "./features/suppliers/SupplierDirectoryPage";
@@ -73,6 +74,12 @@ const monitoringSettings = createRoute({
   component: MonitoringSettingsPage,
 });
 
+const monitoringInvestigations = createRoute({
+  getParentRoute: () => root,
+  path: "/monitoring/investigations",
+  component: MonitoringInvestigationsPage,
+});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
@@ -83,6 +90,7 @@ const router = createRouter({
     monitoringSettings,
     monitoringEvents,
     monitoringAlerts,
+    monitoringInvestigations,
   ]),
   history: createHashHistory(),
 });

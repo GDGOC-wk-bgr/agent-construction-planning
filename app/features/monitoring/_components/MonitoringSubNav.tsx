@@ -1,14 +1,14 @@
 "use client";
 
-import { Activity, BellRing, Settings2 } from "lucide-react";
+import { Activity, BellRing, SearchCheck, Settings2 } from "lucide-react";
 
 export interface MonitoringSubNavProps {
-  activeId: "settings" | "events" | "alerts";
+  activeId: "settings" | "events" | "alerts" | "investigations";
 }
 
 export function MonitoringSubNav({ activeId }: MonitoringSubNavProps) {
   const tabs: Array<{
-    id: "settings" | "events" | "alerts";
+    id: "settings" | "events" | "alerts" | "investigations";
     label: string;
     href: string;
     icon: React.ReactNode;
@@ -30,6 +30,12 @@ export function MonitoringSubNav({ activeId }: MonitoringSubNavProps) {
       label: "Peringatan Risiko (FR-15)",
       href: "#/monitoring/alerts",
       icon: <BellRing size={14} aria-hidden="true" />,
+    },
+    {
+      id: "investigations",
+      label: "Investigasi Agen (FR-16)",
+      href: "#/monitoring/investigations",
+      icon: <SearchCheck size={14} aria-hidden="true" />,
     },
   ];
 
