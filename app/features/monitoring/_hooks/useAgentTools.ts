@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import { listAgentRunsApi, type AgentRunRecord } from "../../../lib/monitoring/agentApi";
 import {
@@ -41,7 +41,7 @@ export function useAgentTools() {
       showToast({
         tone: "error",
         title: "Gagal memuat draf & alat agen",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [activeProjectId, showToast]);
@@ -74,7 +74,7 @@ export function useAgentTools() {
         showToast({
           tone: "error",
           title: "Gagal memuat draf & alat agen",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
 
@@ -133,8 +133,7 @@ export function useAgentTools() {
       });
       return true;
     } catch (err) {
-      const detail =
-        err instanceof ApiError ? err.detail : "Gagal menjalankan alat agen di Backend.";
+      const detail = getApiErrorMessage(err, "Gagal menjalankan alat agen di Backend.");
       setToolError(detail);
       const toolMeta = AGENT_TOOL_OPTIONS.find((t) => t.value === input.toolName);
       const failedRecord: AgentActionRecord = {
