@@ -107,7 +107,7 @@ export function MonitoringToolsPage() {
       render: (row) => {
         const meta = ACTION_STATUS_META[row.status];
         return (
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 4 }}>
             <StatusBadge label={meta.label} tone={meta.tone} />
             {row.errorMessage && (
               <span style={{ fontSize: 12, color: "var(--tm-danger-text)" }}>
@@ -240,17 +240,7 @@ export function MonitoringToolsPage() {
       >
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {toolError && (
-            <div
-              role="alert"
-              style={{
-                padding: "10px 12px",
-                borderRadius: 8,
-                border: "1px solid var(--tm-danger-border)",
-                backgroundColor: "var(--tm-danger-bg)",
-                color: "var(--tm-danger-text)",
-                fontSize: 13,
-              }}
-            >
+            <div role="alert" className="tm-inline-alert tm-inline-alert-danger">
               {toolError}
             </div>
           )}

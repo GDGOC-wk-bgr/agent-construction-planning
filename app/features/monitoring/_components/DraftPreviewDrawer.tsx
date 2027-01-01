@@ -45,17 +45,7 @@ export function DraftPreviewDrawer({ action, onClose }: DraftPreviewDrawerProps)
           </div>
 
           {action.errorMessage && (
-            <div
-              role="alert"
-              style={{
-                padding: 12,
-                borderRadius: 8,
-                border: "1px solid var(--tm-danger-border)",
-                backgroundColor: "var(--tm-danger-bg)",
-                color: "var(--tm-danger-text)",
-                fontSize: 13,
-              }}
-            >
+            <div role="alert" className="tm-inline-alert tm-inline-alert-danger">
               <strong>Kegagalan Alat:</strong> {action.errorMessage}
             </div>
           )}
