@@ -38,7 +38,7 @@ export const RISK_SEVERITY_META: Record<
   CRITICAL: {
     label: "Kritis",
     tone: "danger",
-    definition: "Berpotensi memblokir proyek; dilarang eksekusi otonom.",
+    definition: "Berpotensi memblokir proyek; wajib ditinjau manusia.",
   },
 };
 

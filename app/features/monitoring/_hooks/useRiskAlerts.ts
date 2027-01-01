@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import {
   acknowledgeRiskAlertApi,
@@ -56,7 +56,7 @@ export function useRiskAlerts() {
       showToast({
         tone: "error",
         title: "Gagal memuat peringatan risiko",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [canUseBackend, projectFilter, projects, projectNameMap, showToast]);
@@ -95,7 +95,7 @@ export function useRiskAlerts() {
         showToast({
           tone: "error",
           title: "Gagal memuat peringatan risiko",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
 
@@ -139,7 +139,7 @@ export function useRiskAlerts() {
       showToast({
         tone: "error",
         title: "Gagal memperbarui peringatan",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   };
@@ -175,7 +175,7 @@ export function useRiskAlerts() {
       showToast({
         tone: "error",
         title: "Gagal menutup peringatan",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   };
