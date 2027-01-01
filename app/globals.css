@@ -182,10 +182,19 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+@media (min-width: 1024px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overflow: clip;
+  }
+}
+
 /* App Shell Layout — Independent Scroll Architecture */
 .tm-shell {
   display: flex;
-  height: 100dvh;
+  height: 100%;
   overflow: hidden;
   background-color: var(--tm-app-bg);
 }
@@ -847,12 +856,18 @@ textarea:focus-visible {
 
 /* Signature Architectural Checkbox */
 .tm-checkbox-label {
+  position: relative;
   display: inline-flex;
   align-items: flex-start;
   gap: 10px;
   min-height: 36px;
   padding: 4px 0;
   user-select: none;
+}
+
+.tm-checkbox-input {
+  top: 4px;
+  left: 0;
 }
 
 .tm-checkbox-box {

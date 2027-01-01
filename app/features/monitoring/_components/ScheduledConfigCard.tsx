@@ -30,7 +30,7 @@ export function ScheduledConfigCard({
   onSave,
 }: ScheduledConfigCardProps) {
   return (
-    <Card focal style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+    <Card style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <div
         style={{
           borderBottom: "1px solid var(--tm-border)",
