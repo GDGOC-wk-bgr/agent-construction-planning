@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import { listSuppliersApi } from "../../../lib/suppliers/api";
 import type { SupplierRecord } from "../../../lib/suppliers/types";
@@ -50,7 +50,7 @@ export function useRfqSender() {
         showToast({
           tone: "error",
           title: "Gagal memuat daftar supplier",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
 
@@ -116,9 +116,7 @@ export function useRfqSender() {
       });
       return record;
     } catch (err) {
-      setFormError(
-        err instanceof ApiError ? err.detail : "Gagal memproses pengiriman RFQ di Backend."
-      );
+      setFormError(getApiErrorMessage(err, "Gagal memproses pengiriman RFQ di Backend."));
       return null;
     } finally {
       setSubmitting(false);
