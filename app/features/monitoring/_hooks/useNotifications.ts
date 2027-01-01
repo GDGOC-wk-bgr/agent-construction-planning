@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import type { RiskSeverity } from "../../../lib/monitoring/alertsApi";
 import {
@@ -43,7 +43,7 @@ export function useNotifications() {
       showToast({
         tone: "error",
         title: "Gagal memuat notifikasi",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [activeProjectId, showToast]);
@@ -78,7 +78,7 @@ export function useNotifications() {
         showToast({
           tone: "error",
           title: "Gagal memuat notifikasi",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
 
@@ -151,9 +151,7 @@ export function useNotifications() {
       });
       return true;
     } catch (err) {
-      setDispatchError(
-        err instanceof ApiError ? err.detail : "Gagal mengirim notifikasi ke Backend."
-      );
+      setDispatchError(getApiErrorMessage(err, "Gagal mengirim notifikasi ke Backend."));
       return false;
     } finally {
       setSubmitting(false);
