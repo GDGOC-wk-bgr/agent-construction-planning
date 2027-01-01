@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import {
   investigateAndPlanApi,
@@ -35,7 +35,7 @@ export function useAgentInvestigations() {
       showToast({
         tone: "error",
         title: "Gagal memuat investigasi agen",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [activeProjectId, showToast]);
@@ -68,7 +68,7 @@ export function useAgentInvestigations() {
         showToast({
           tone: "error",
           title: "Gagal memuat investigasi agen",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
 
@@ -125,9 +125,7 @@ export function useAgentInvestigations() {
       });
       return true;
     } catch (err) {
-      setFormError(
-        err instanceof ApiError ? err.detail : "Gagal menjalankan investigasi di Backend."
-      );
+      setFormError(getApiErrorMessage(err, "Gagal menjalankan investigasi di Backend."));
       return false;
     } finally {
       setSubmitting(false);
