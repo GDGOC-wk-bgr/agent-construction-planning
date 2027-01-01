@@ -15,7 +15,6 @@ export interface AppShellProps {
   breadcrumbs?: BreadcrumbItem[];
   navGroups?: NavGroup[];
   onNavigate?: (item: NavItem) => void;
-  isSimulation?: boolean;
   unreadNotifications?: number;
   onNotificationsClick?: () => void;
   topbarRightSlot?: ReactNode;
@@ -32,7 +31,6 @@ export function AppShell({
   breadcrumbs,
   navGroups = DEFAULT_SIDEBAR_GROUPS,
   onNavigate,
-  isSimulation = false,
   unreadNotifications = 0,
   onNotificationsClick,
   topbarRightSlot,
@@ -80,7 +78,6 @@ export function AppShell({
         <AppTopbar
           title={topbarTitle}
           breadcrumbs={breadcrumbs}
-          isSimulation={isSimulation}
           unreadNotifications={unreadNotifications}
           onNotificationsClick={onNotificationsClick}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}

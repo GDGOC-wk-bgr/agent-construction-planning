@@ -43,17 +43,7 @@ export function SupplierProductModal({
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {error && (
-          <div
-            role="alert"
-            style={{
-              padding: "10px 12px",
-              borderRadius: 8,
-              backgroundColor: "var(--tm-danger-bg)",
-              border: "1px solid var(--tm-danger-border)",
-              color: "var(--tm-danger-text)",
-              fontSize: 13,
-            }}
-          >
+          <div role="alert" className="tm-inline-alert tm-inline-alert-danger">
             {error}
           </div>
         )}

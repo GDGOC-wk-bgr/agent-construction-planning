@@ -64,6 +64,13 @@ export class ApiError extends Error {
   }
 }
 
+export function getApiErrorMessage(
+  err: unknown,
+  fallback = "Terjadi kesalahan saat menghubungi Backend."
+): string {
+  return err instanceof ApiError ? err.detail : fallback;
+}
+
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
   return window.localStorage.getItem(TOKEN_STORAGE_KEY);

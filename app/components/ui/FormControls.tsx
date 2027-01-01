@@ -21,6 +21,7 @@ export interface CustomSelectProps {
   placeholder?: string;
   ariaLabel?: string;
   className?: string;
+  dropUp?: boolean;
 }
 
 export function CustomSelect({
@@ -31,6 +32,7 @@ export function CustomSelect({
   placeholder = "Pilih opsi",
   ariaLabel,
   className = "",
+  dropUp = false,
 }: CustomSelectProps) {
   const [open, setOpen] = useState(false);
   const [focusedIndex, setFocusedIndex] = useState(-1);
@@ -127,7 +129,7 @@ export function CustomSelect({
       </button>
 
       {open && (
-        <div className="tm-popover-panel">
+        <div className="tm-popover-panel" data-drop-up={dropUp ? "true" : undefined}>
           <ul id={listboxId} role="listbox" className="tm-select-list tm-scroll-pane">
             {options.map((opt, idx) => {
               const isSelected = opt.value === value;

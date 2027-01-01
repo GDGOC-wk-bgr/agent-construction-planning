@@ -191,6 +191,19 @@ textarea:focus-visible {
   }
 }
 
+/* Split Pane Layout (FR-07, FR-16, LoadingState) */
+.tm-split-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+  gap: var(--tm-space-4);
+  align-items: start;
+}
+
+.tm-popover-panel[data-drop-up="true"] {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
 /* App Shell Layout — Independent Scroll Architecture */
 .tm-shell {
   display: flex;
@@ -1286,6 +1299,28 @@ textarea:focus-visible {
   margin: 0;
 }
 
+.tm-inline-alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+
+.tm-inline-alert-danger {
+  background-color: var(--tm-danger-bg);
+  border-color: var(--tm-danger-border);
+  color: var(--tm-danger-text);
+}
+
+.tm-inline-alert-warning {
+  background-color: var(--tm-warning-bg);
+  border-color: var(--tm-warning-border);
+  color: var(--tm-text-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 /* Split-pane independent scroll layout (desktop >= 1024px) */
 .tm-two-col-grid {
   display: grid;
@@ -1315,6 +1350,10 @@ textarea:focus-visible {
    Intermediate Tablet State (640px – 1023px) — R-03
    ===================================================== */
 @media (max-width: 1023px) {
+  .tm-split-layout {
+    grid-template-columns: 1fr;
+  }
+
   .tm-shell {
     height: auto;
     min-height: 100dvh;
