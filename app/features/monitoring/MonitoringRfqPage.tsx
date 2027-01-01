@@ -26,7 +26,7 @@ export function MonitoringRfqPage() {
     useRfqSender();
 
   const [selectedSupplierId, setSelectedSupplierId] = useState("");
-  const [recipientEmail, setRecipientEmail] = useState("sales@karyasemen.id");
+  const [recipientEmail, setRecipientEmail] = useState("");
   const [subject, setSubject] = useState("Permintaan Penawaran (RFQ): Semen Portland PCC 50kg");
   const [body, setBody] = useState(
     "Mohon kirimkan penawaran terbaru untuk 200 sak Semen Portland PCC 50kg lengkap dengan ongkos kirim ke Bogor, masa berlaku, dan garansi."
@@ -36,20 +36,26 @@ export function MonitoringRfqPage() {
   const [simulateMissingReceipt, setSimulateMissingReceipt] = useState(false);
 
   const effectiveSupplierId = selectedSupplierId || suppliers[0]?.id || "";
+  const effectiveSupplier = suppliers.find((s) => s.id === effectiveSupplierId);
+  const effectiveEmail =
+    recipientEmail ||
+    (effectiveSupplier && effectiveSupplier.email !== "Data belum tersedia"
+      ? effectiveSupplier.email
+      : "");
 
   const handleSupplierChange = (supId: string) => {
     setSelectedSupplierId(supId);
     const found = suppliers.find((s) => s.id === supId);
-    if (found && found.email && found.email !== "Data belum tersedia") {
-      setRecipientEmail(found.email);
-    }
+    setRecipientEmail(
+      found && found.email && found.email !== "Data belum tersedia" ? found.email : ""
+    );
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     await sendRfq({
       supplierId: effectiveSupplierId,
-      recipientEmail,
+      recipientEmail: effectiveEmail,
       subject,
       body,
       approved,
@@ -79,7 +85,7 @@ export function MonitoringRfqPage() {
       render: (row) => {
         const meta = RFQ_STATUS_META[row.status];
         return (
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 4 }}>
             <StatusBadge label={meta.label} tone={meta.tone} />
             <span style={{ fontSize: 12, color: "var(--tm-text-secondary)" }}>{row.detail}</span>
             {row.providerMessageId && (
@@ -141,17 +147,7 @@ export function MonitoringRfqPage() {
           <h2 className="tm-section-title">Formulir Konfirmasi &amp; Kirim RFQ</h2>
 
           {formError && (
-            <div
-              role="alert"
-              style={{
-                padding: "10px 12px",
-                borderRadius: 8,
-                border: "1px solid var(--tm-danger-border)",
-                backgroundColor: "var(--tm-danger-bg)",
-                color: "var(--tm-danger-text)",
-                fontSize: 13,
-              }}
-            >
+            <div role="alert" className="tm-inline-alert tm-inline-alert-danger">
               {formError}
             </div>
           )}
@@ -177,8 +173,9 @@ export function MonitoringRfqPage() {
                   id="tm-rfq-email"
                   type="email"
                   className="tm-input"
-                  value={recipientEmail}
+                  value={effectiveEmail}
                   onChange={(e) => setRecipientEmail(e.target.value)}
+                  placeholder="Contoh: sales@pemasok.id"
                   required
                 />
               </div>
