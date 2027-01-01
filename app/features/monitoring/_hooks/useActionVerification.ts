@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import { listRiskAlertsApi, type RiskAlertRecord } from "../../../lib/monitoring/alertsApi";
 import {
@@ -47,7 +47,7 @@ export function useActionVerification() {
       showToast({
         tone: "error",
         title: "Gagal memuat verifikasi hasil",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [activeProjectId, projectNameMap, showToast]);
@@ -83,7 +83,7 @@ export function useActionVerification() {
         showToast({
           tone: "error",
           title: "Gagal memuat verifikasi hasil",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
 
@@ -166,9 +166,7 @@ export function useActionVerification() {
       });
       return true;
     } catch (err) {
-      setVerifyError(
-        err instanceof ApiError ? err.detail : "Gagal memverifikasi tindakan di Backend."
-      );
+      setVerifyError(getApiErrorMessage(err, "Gagal memverifikasi tindakan di Backend."));
       return false;
     } finally {
       setSubmitting(false);

@@ -255,17 +255,7 @@ export function MonitoringVerificationPage() {
       >
         <form onSubmit={handleSubmitVerify} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {verifyError && (
-            <div
-              role="alert"
-              style={{
-                padding: "10px 12px",
-                borderRadius: 8,
-                border: "1px solid var(--tm-danger-border)",
-                backgroundColor: "var(--tm-danger-bg)",
-                color: "var(--tm-danger-text)",
-                fontSize: 13,
-              }}
-            >
+            <div role="alert" className="tm-inline-alert tm-inline-alert-danger">
               {verifyError}
             </div>
           )}
@@ -285,7 +275,7 @@ export function MonitoringVerificationPage() {
 
           <div className="tm-field">
             <label htmlFor="tm-ver-observed" className="tm-label">
-              Hasil Teramati (opsional — kosong = Menunggu Bukti)
+              Hasil Teramati (opsional: kosong = Menunggu Bukti)
             </label>
             <input
               id="tm-ver-observed"
@@ -317,6 +307,7 @@ export function MonitoringVerificationPage() {
               id="tm-ver-alert"
               value={riskAlertId}
               onChange={setRiskAlertId}
+              dropUp
               options={[
                 { value: "", label: "Tidak menautkan peringatan risiko" },
                 ...openAlerts.map((al) => ({
