@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import { compareSuppliersApi } from "../../../lib/comparison/api";
 import {
@@ -39,7 +39,7 @@ export function useSupplierComparison() {
       showToast({
         tone: "error",
         title: "Gagal memuat perbandingan",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [activeProjectId, showToast]);
@@ -76,7 +76,7 @@ export function useSupplierComparison() {
         showToast({
           tone: "error",
           title: "Gagal memuat perbandingan",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
     return () => {
@@ -112,26 +112,14 @@ export function useSupplierComparison() {
   };
 
   const recalculateEvaluation = () => {
-    if (canUseBackend) {
-      void loadComparisonFromBackend().then(() => {
-        showToast({
-          tone: "info",
-          title: "Evaluasi dihitung ulang",
-          message: "Perbandingan Total Landed Cost diperbarui dari Backend.",
-        });
-      });
-      return;
-    }
-    setViewState("loading");
-    setTimeout(() => {
-      setViewState("ready");
+    if (!canUseBackend) return;
+    void loadComparisonFromBackend().then(() => {
       showToast({
         tone: "info",
         title: "Evaluasi dihitung ulang",
-        message:
-          "Gate kelayakan teknis & Total Landed Cost diperiksa ulang terhadap baseline RAB (simulasi).",
+        message: "Perbandingan Total Landed Cost diperbarui dari Backend.",
       });
-    }, 220);
+    });
   };
 
   const retryLoad = () => {
