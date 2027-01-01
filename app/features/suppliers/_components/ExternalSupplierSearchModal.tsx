@@ -10,7 +10,7 @@ import {
   StatusBadge,
   TrustLabel,
 } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { formatDateTimeWIB } from "../../../lib/format";
 import {
   searchExternalSuppliersApi,
@@ -72,9 +72,10 @@ export function ExternalSupplierSearchModal({
       setRetrievedAt(res.retrievedAt);
     } catch (err) {
       setError(
-        err instanceof ApiError
-          ? err.detail
-          : "Gagal menghubungi layanan pencarian. Pencarian internal & input manual tetap tersedia."
+        getApiErrorMessage(
+          err,
+          "Gagal menghubungi layanan pencarian. Pencarian internal & input manual tetap tersedia."
+        )
       );
     } finally {
       setLoading(false);
@@ -171,36 +172,13 @@ export function ExternalSupplierSearchModal({
         </form>
 
         {error && (
-          <div
-            role="alert"
-            style={{
-              padding: "10px 12px",
-              borderRadius: 8,
-              border: "1px solid var(--tm-danger-border)",
-              backgroundColor: "var(--tm-danger-bg)",
-              color: "var(--tm-danger-text)",
-              fontSize: 13,
-            }}
-          >
+          <div role="alert" className="tm-inline-alert tm-inline-alert-danger">
             {error}
           </div>
         )}
 
         {warning && (
-          <div
-            role="status"
-            style={{
-              padding: "10px 12px",
-              borderRadius: 8,
-              border: "1px solid var(--tm-warning-border)",
-              backgroundColor: "var(--tm-warning-bg)",
-              color: "var(--tm-text-primary)",
-              fontSize: 13,
-              display: "flex",
-              alignItems: "flex-start",
-              gap: 8,
-            }}
-          >
+          <div role="status" className="tm-inline-alert tm-inline-alert-warning">
             <AlertTriangle
               size={16}
               aria-hidden="true"
