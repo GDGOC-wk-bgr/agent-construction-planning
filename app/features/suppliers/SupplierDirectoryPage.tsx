@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Globe, Plus } from "lucide-react";
 import {
   AppShell,
@@ -13,6 +14,7 @@ import {
   PageHeader,
   type TrustState,
 } from "../../components";
+import { ExternalSupplierSearchModal } from "./_components/ExternalSupplierSearchModal";
 import { SupplierDetailPanel } from "./_components/SupplierDetailPanel";
 import { SupplierFormDrawer } from "./_components/SupplierFormDrawer";
 import { SupplierList } from "./_components/SupplierList";
@@ -20,6 +22,7 @@ import { SupplierProductModal } from "./_components/SupplierProductModal";
 import { useSuppliersDirectory } from "./_hooks/useSuppliersDirectory";
 
 export function SupplierDirectoryPage() {
+  const [externalSearchOpen, setExternalSearchOpen] = useState(false);
   const {
     canEdit,
     viewState,
@@ -79,14 +82,14 @@ export function SupplierDirectoryPage() {
                 </Button>
                 <Button
                   variant="secondary"
-                  disabled
                   leftIcon={<Globe size={15} aria-hidden="true" />}
+                  onClick={() => setExternalSearchOpen(true)}
                 >
-                  Pencarian Eksternal (Segera)
+                  Pencarian Eksternal
                 </Button>
               </div>
               <p className="tm-action-note">
-                Pencarian supplier eksternal otomatis (FR-23) belum aktif pada tahap MVP ini.
+                Menampilkan tautan sumber &amp; waktu ambil (FR-23), dengan fallback otomatis ke direktori internal bila penyedia gagal.
               </p>
             </div>
           ) : undefined
@@ -235,6 +238,11 @@ export function SupplierDirectoryPage() {
         }
         confirmLabel={confirmAction?.type === "delete" ? "Ya, Hapus" : "Arsipkan"}
         reasonLabel="Alasan tindakan"
+      />
+      <ExternalSupplierSearchModal
+        open={externalSearchOpen}
+        onClose={() => setExternalSearchOpen(false)}
+        onOpenManualAdd={openCreateDrawer}
       />
     </AppShell>
   );
