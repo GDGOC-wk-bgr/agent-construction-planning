@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useToast } from "../../../components";
-import { ApiError } from "../../../lib/api/client";
+import { getApiErrorMessage } from "../../../lib/api/client";
 import { useBackendSession } from "../../../lib/api/BackendSessionContext";
 import {
   ingestEventApi,
@@ -36,7 +36,7 @@ export function useEventMonitoring() {
       showToast({
         tone: "error",
         title: "Gagal memuat kotak masuk peristiwa",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
     }
   }, [activeProjectId, showToast]);
@@ -67,7 +67,7 @@ export function useEventMonitoring() {
         showToast({
           tone: "error",
           title: "Gagal memuat kotak masuk peristiwa",
-          message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+          message: getApiErrorMessage(err),
         });
       });
 
@@ -143,7 +143,7 @@ export function useEventMonitoring() {
       showToast({
         tone: "error",
         title: "Gagal mencatat peristiwa",
-        message: err instanceof ApiError ? err.detail : "Terjadi kesalahan saat menghubungi Backend.",
+        message: getApiErrorMessage(err),
       });
       return false;
     } finally {
