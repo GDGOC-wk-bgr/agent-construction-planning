@@ -42,6 +42,7 @@ export function MonitoringSubNav({ activeId }: MonitoringSubNavProps) {
             key={tab.id}
             href={tab.href}
             className="tm-subnav-link"
+            data-active={isActive ? "true" : undefined}
             aria-current={isActive ? "page" : undefined}
           >
             {tab.icon}
