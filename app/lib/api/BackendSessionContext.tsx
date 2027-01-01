@@ -100,26 +100,46 @@ export function BackendSessionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
+    const loginDemo = async () => {
+      const demoEmail =
+        process.env.NEXT_PUBLIC_API_DEMO_EMAIL || "daffa@tendermate.id";
+      const demoPassword =
+        process.env.NEXT_PUBLIC_API_DEMO_PASSWORD || "TenderMate123!";
+      const loginRes = await apiRequest<{ access_token: string }>("/auth/login", {
+        method: "POST",
+        token: null,
+        body: { email: demoEmail, password: demoPassword },
+      });
+      setStoredToken(loginRes.access_token);
+      return loginRes.access_token;
+    };
+
+    const fetchSession = async (authToken: string) => {
+      return Promise.all([
+        apiRequest<BackendUser>("/auth/me", { token: authToken }),
+        apiRequest<BackendProject[]>("/projects", { token: authToken }),
+      ]);
+    };
+
     (async () => {
       try {
         let authToken = getStoredToken();
         if (!authToken) {
-          const demoEmail =
-            process.env.NEXT_PUBLIC_API_DEMO_EMAIL || "daffa@tendermate.id";
-          const demoPassword =
-            process.env.NEXT_PUBLIC_API_DEMO_PASSWORD || "TenderMate123!";
-          const loginRes = await apiRequest<{ access_token: string }>("/auth/login", {
-            method: "POST",
-            token: null,
-            body: { email: demoEmail, password: demoPassword },
-          });
-          authToken = loginRes.access_token;
-          setStoredToken(authToken);
+          authToken = await loginDemo();
         }
-        const [me, projectList] = await Promise.all([
-          apiRequest<BackendUser>("/auth/me", { token: authToken }),
-          apiRequest<BackendProject[]>("/projects", { token: authToken }),
-        ]);
+        let me: BackendUser;
+        let projectList: BackendProject[];
+        try {
+          [me, projectList] = await fetchSession(authToken);
+        } catch (err) {
+          if (err instanceof ApiError && err.status === 401) {
+            setStoredToken(null);
+            authToken = await loginDemo();
+            [me, projectList] = await fetchSession(authToken);
+          } else {
+            throw err;
+          }
+        }
         if (cancelled) return;
         setUser(me);
         setProjects(projectList);
