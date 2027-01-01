@@ -132,7 +132,7 @@ export function MonitoringAlertsPage() {
       key: "updatedAt",
       header: "Diperbarui (WIB)",
       render: (row) => (
-        <span className="tm-tabular" style={{ fontSize: 12.5 }}>
+        <span className="tm-tabular" style={{ fontSize: 12.5, whiteSpace: "nowrap" }}>
           {formatDateTimeWIB(row.updatedAt)}
         </span>
       ),
@@ -144,7 +144,15 @@ export function MonitoringAlertsPage() {
       render: (row) => {
         const canMutate = row.status !== "RESOLVED" && row.status !== "DISMISSED";
         return (
-          <div style={{ display: "inline-flex", gap: 4 }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              gap: 4,
+              whiteSpace: "nowrap",
+            }}
+          >
             <Button
               variant="ghost"
               size="sm"
