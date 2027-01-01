@@ -1,14 +1,14 @@
 "use client";
 
-import { Activity, BellRing, SearchCheck, Settings2, Wrench } from "lucide-react";
+import { Activity, BellRing, SearchCheck, Settings2, ShieldCheck, Wrench } from "lucide-react";
 
 export interface MonitoringSubNavProps {
-  activeId: "settings" | "events" | "alerts" | "investigations" | "tools";
+  activeId: "settings" | "events" | "alerts" | "investigations" | "tools" | "verification";
 }
 
 export function MonitoringSubNav({ activeId }: MonitoringSubNavProps) {
   const tabs: Array<{
-    id: "settings" | "events" | "alerts" | "investigations" | "tools";
+    id: "settings" | "events" | "alerts" | "investigations" | "tools" | "verification";
     label: string;
     href: string;
     icon: React.ReactNode;
@@ -42,6 +42,12 @@ export function MonitoringSubNav({ activeId }: MonitoringSubNavProps) {
       label: "Draf & Alat Agen (FR-17)",
       href: "#/monitoring/tools",
       icon: <Wrench size={14} aria-hidden="true" />,
+    },
+    {
+      id: "verification",
+      label: "Verifikasi Hasil (FR-19)",
+      href: "#/monitoring/verification",
+      icon: <ShieldCheck size={14} aria-hidden="true" />,
     },
   ];
 
