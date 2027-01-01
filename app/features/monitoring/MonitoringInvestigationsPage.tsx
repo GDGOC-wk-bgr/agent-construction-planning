@@ -153,17 +153,7 @@ export function MonitoringInvestigationsPage() {
       >
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {formError && (
-            <div
-              role="alert"
-              style={{
-                padding: "10px 12px",
-                borderRadius: 8,
-                border: "1px solid var(--tm-danger-border)",
-                backgroundColor: "var(--tm-danger-bg)",
-                color: "var(--tm-danger-text)",
-                fontSize: 13,
-              }}
-            >
+            <div role="alert" className="tm-inline-alert tm-inline-alert-danger">
               {formError}
             </div>
           )}
