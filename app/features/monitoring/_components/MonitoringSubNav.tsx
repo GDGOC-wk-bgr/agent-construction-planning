@@ -1,6 +1,15 @@
 "use client";
 
-import { Activity, Bell, BellRing, SearchCheck, Settings2, ShieldCheck, Wrench } from "lucide-react";
+import {
+  Activity,
+  Bell,
+  BellRing,
+  SearchCheck,
+  Send,
+  Settings2,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
 
 export interface MonitoringSubNavProps {
   activeId:
@@ -10,7 +19,8 @@ export interface MonitoringSubNavProps {
     | "investigations"
     | "tools"
     | "verification"
-    | "notifications";
+    | "notifications"
+    | "rfq";
 }
 
 export function MonitoringSubNav({ activeId }: MonitoringSubNavProps) {
@@ -61,6 +71,12 @@ export function MonitoringSubNav({ activeId }: MonitoringSubNavProps) {
       label: "Notifikasi (FR-21)",
       href: "#/monitoring/notifications",
       icon: <Bell size={14} aria-hidden="true" />,
+    },
+    {
+      id: "rfq",
+      label: "Pengiriman RFQ (FR-24)",
+      href: "#/monitoring/rfq",
+      icon: <Send size={14} aria-hidden="true" />,
     },
   ];
 

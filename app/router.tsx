@@ -13,6 +13,7 @@ import { MonitoringAlertsPage } from "./features/monitoring/MonitoringAlertsPage
 import { MonitoringEventsPage } from "./features/monitoring/MonitoringEventsPage";
 import { MonitoringInvestigationsPage } from "./features/monitoring/MonitoringInvestigationsPage";
 import { MonitoringNotificationsPage } from "./features/monitoring/MonitoringNotificationsPage";
+import { MonitoringRfqPage } from "./features/monitoring/MonitoringRfqPage";
 import { MonitoringSettingsPage } from "./features/monitoring/MonitoringSettingsPage";
 import { MonitoringToolsPage } from "./features/monitoring/MonitoringToolsPage";
 import { MonitoringVerificationPage } from "./features/monitoring/MonitoringVerificationPage";
@@ -101,6 +102,12 @@ const monitoringNotifications = createRoute({
   component: MonitoringNotificationsPage,
 });
 
+const monitoringRfq = createRoute({
+  getParentRoute: () => root,
+  path: "/monitoring/rfq",
+  component: MonitoringRfqPage,
+});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
@@ -115,6 +122,7 @@ const router = createRouter({
     monitoringTools,
     monitoringVerification,
     monitoringNotifications,
+    monitoringRfq,
   ]),
   history: createHashHistory(),
 });
