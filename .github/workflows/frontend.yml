@@ -30,24 +30,3 @@ jobs:
           trap 'kill $! 2>/dev/null || true' EXIT
           curl -fs --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o /dev/null
           node tests/planning.mjs
-  review-format:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-      - name: Preview formatting changes to the new frontend modules
-        run: |
-          npm install --prefix "$RUNNER_TEMP/format" --ignore-scripts --no-audit --no-fund prettier@3.6.2
-          for f in app/features/planning/*.tsx app/lib/api/BackendSessionContext.tsx app/router.tsx app/components/layout/AppSidebar.tsx app/planning.css tests/planning.mjs; do
-            echo "--- Preview $f"
-            "$RUNNER_TEMP/format/node_modules/.bin/prettier" --print-width 100 "$f"
-            echo "--- End $f"
-          done

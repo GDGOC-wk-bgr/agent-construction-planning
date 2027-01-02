@@ -121,28 +121,72 @@ const monitoringRfq = createRoute({
   component: MonitoringRfqPage,
 });
 
-const routeProjects = createRoute({getParentRoute:()=>root,path:"/projects",component:Projects});
-const routeOverview = createRoute({getParentRoute:()=>root,path:"/project",component:Overview});
+const routeProjects = createRoute({
+  getParentRoute: () => root,
+  path: "/projects",
+  component: Projects,
+});
+const routeOverview = createRoute({
+  getParentRoute: () => root,
+  path: "/project",
+  component: Overview,
+});
 
-const routeGeography = createRoute({getParentRoute:()=>root,path:"/geo",component:Geography});
+const routeGeography = createRoute({
+  getParentRoute: () => root,
+  path: "/geo",
+  component: Geography,
+});
 
-const routeMaterials = createRoute({getParentRoute:()=>root,path:"/materials",component:Materials});
+const routeMaterials = createRoute({
+  getParentRoute: () => root,
+  path: "/materials",
+  component: Materials,
+});
 
-const routeImportRab = createRoute({getParentRoute:()=>root,path:"/rab",component:ImportRab});
+const routeImportRab = createRoute({
+  getParentRoute: () => root,
+  path: "/rab",
+  component: ImportRab,
+});
 
-const routeCatalog = createRoute({getParentRoute:()=>root,path:"/catalog",component:Catalog});
+const routeCatalog = createRoute({
+  getParentRoute: () => root,
+  path: "/catalog",
+  component: Catalog,
+});
 
-const routeEligibility = createRoute({getParentRoute:()=>root,path:"/eligibility",component:Eligibility});
+const routeEligibility = createRoute({
+  getParentRoute: () => root,
+  path: "/eligibility",
+  component: Eligibility,
+});
 
-const routeRecommendations = createRoute({getParentRoute:()=>root,path:"/recommendations",component:Recommendations});
+const routeRecommendations = createRoute({
+  getParentRoute: () => root,
+  path: "/recommendations",
+  component: Recommendations,
+});
 
-const routeBudget = createRoute({getParentRoute:()=>root,path:"/budget",component:Budget});
+const routeBudget = createRoute({ getParentRoute: () => root, path: "/budget", component: Budget });
 
-const routeApprovals = createRoute({getParentRoute:()=>root,path:"/approvals",component:Approvals});
+const routeApprovals = createRoute({
+  getParentRoute: () => root,
+  path: "/approvals",
+  component: Approvals,
+});
 
-const routeActivityLog = createRoute({getParentRoute:()=>root,path:"/activity",component:ActivityLog});
+const routeActivityLog = createRoute({
+  getParentRoute: () => root,
+  path: "/activity",
+  component: ActivityLog,
+});
 
-const routeReports = createRoute({getParentRoute:()=>root,path:"/reports",component:Reports});
+const routeReports = createRoute({
+  getParentRoute: () => root,
+  path: "/reports",
+  component: Reports,
+});
 
 const router = createRouter({
   routeTree: root.addChildren([

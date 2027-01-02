@@ -95,13 +95,48 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         icon: <Package size={16} strokeWidth={1.75} aria-hidden="true" />,
         href: "#/materials",
       },
-      {id:"geo",label:"Profil geografis",href:"#/geo",icon:<MapPin size={16} strokeWidth={1.75} aria-hidden="true"/>},
-      {id:"rab",label:"Impor RAB",href:"#/rab",icon:<FileUp size={16} strokeWidth={1.75} aria-hidden="true"/>},
-      {id:"catalog",label:"Katalog & bukti",href:"#/catalog",icon:<Library size={16} strokeWidth={1.75} aria-hidden="true"/>},
-      {id:"eligibility",label:"Kelayakan teknis",href:"#/eligibility",icon:<ClipboardCheck size={16} strokeWidth={1.75} aria-hidden="true"/>},
-      {id:"recommendations",label:"Rekomendasi",href:"#/recommendations",icon:<Award size={16} strokeWidth={1.75} aria-hidden="true"/>},
-      {id:"budget",label:"Anggaran",href:"#/budget",icon:<Wallet size={16} strokeWidth={1.75} aria-hidden="true"/>},
-      {id:"reports",label:"Laporan",href:"#/reports",icon:<Download size={16} strokeWidth={1.75} aria-hidden="true"/>},
+      {
+        id: "geo",
+        label: "Profil geografis",
+        href: "#/geo",
+        icon: <MapPin size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "rab",
+        label: "Impor RAB",
+        href: "#/rab",
+        icon: <FileUp size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "catalog",
+        label: "Katalog & bukti",
+        href: "#/catalog",
+        icon: <Library size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "eligibility",
+        label: "Kelayakan teknis",
+        href: "#/eligibility",
+        icon: <ClipboardCheck size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "recommendations",
+        label: "Rekomendasi",
+        href: "#/recommendations",
+        icon: <Award size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "budget",
+        label: "Anggaran",
+        href: "#/budget",
+        icon: <Wallet size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "reports",
+        label: "Laporan",
+        href: "#/reports",
+        icon: <Download size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
     ],
   },
   {
@@ -230,7 +265,14 @@ export function AppSidebar({
         data-collapsed={collapsed ? "true" : "false"}
         aria-label="Navigasi utama"
       >
-        <div style={{ padding: collapsed ? "16px 12px" : 16, display: "flex", flexDirection: "column", gap: 20 }}>
+        <div
+          style={{
+            padding: collapsed ? "16px 12px" : 16,
+            display: "flex",
+            flexDirection: "column",
+            gap: 20,
+          }}
+        >
           <div
             style={{
               display: "flex",
@@ -332,7 +374,9 @@ export function AppSidebar({
         </div>
 
         {footerItems.length > 0 && (
-          <div style={{ borderTop: "1px solid var(--tm-border)", padding: collapsed ? "12px" : 16 }}>
+          <div
+            style={{ borderTop: "1px solid var(--tm-border)", padding: collapsed ? "12px" : 16 }}
+          >
             <div className="tm-nav-group">{footerItems.map(renderNavItem)}</div>
           </div>
         )}
