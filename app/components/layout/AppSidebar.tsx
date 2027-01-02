@@ -115,7 +115,7 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         id: "approvals",
         label: "Persetujuan",
         icon: <CheckCircle2 size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/approvals",
       },
       {
         id: "activity",
