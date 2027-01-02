@@ -132,6 +132,9 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
     );
   }
 
+  if (response.status === 401 && authToken && authToken === getStoredToken()) {
+    window.dispatchEvent(new Event("tm:expired"));
+  }
   if (!response.ok) {
     let detail = `Permintaan gagal (${response.status})`;
     try {

@@ -1,5 +1,6 @@
 "use client";
 
+import { SessionControls } from "../../lib/api/BackendSessionContext";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AppSidebar,
@@ -83,7 +84,7 @@ export function AppShell({
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           mobileMenuOpen={mobileMenuOpen}
           menuTriggerRef={menuTriggerRef}
-          rightSlot={topbarRightSlot}
+          rightSlot={<>{topbarRightSlot}<SessionControls /></>}
         />
 
         <div className="tm-content-scroll tm-scroll-pane">
