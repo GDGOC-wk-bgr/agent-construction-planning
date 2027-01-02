@@ -1,3 +1,4 @@
+import { Recommendations } from "./features/planning/Recommendations";
 import { Eligibility } from "./features/planning/Eligibility";
 import { Catalog } from "./features/planning/Catalog";
 import { ImportRab } from "./features/planning/ImportRab";
@@ -129,9 +130,12 @@ const routeCatalog = createRoute({getParentRoute:()=>root,path:"/catalog",compon
 
 const routeEligibility = createRoute({getParentRoute:()=>root,path:"/eligibility",component:Eligibility});
 
+const routeRecommendations = createRoute({getParentRoute:()=>root,path:"/recommendations",component:Recommendations});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
+    routeRecommendations,
     routeEligibility,
     routeCatalog,
     routeImportRab,

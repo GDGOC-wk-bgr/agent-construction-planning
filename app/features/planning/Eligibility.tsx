@@ -36,7 +36,7 @@ export function Eligibility(){
  {ids.includes(m.id)&&<><label>Harga satuan (Rp)<input type="number" name={m.id+'price'} min={0}/></label><label>Pengiriman (hari)<input type="number" min={0} name={m.id+'days'}/></label><label>Garansi (bulan)<input type="number" min={0} name={m.id+'months'}/></label></>}
  </section>})}</fieldset>
  <button className="tm-btn tm-btn-primary" disabled={action.busy||!ids.length}>{action.busy?'Memeriksa…':'Evaluasi '+ids.length+' kandidat'}</button>{action.feedback}</form>}
- {history.status}<h2>Hasil pemeriksaan</h2>
+ {history.status}<div className="plan-head"><h2>Hasil pemeriksaan</h2><a href="#/recommendations">Lihat rekomendasi</a></div>
  {history.data&&!current.length&&<p>Belum ada evaluasi untuk kebutuhan ini.</p>}
  {current.map(r=>{const v=r.evaluation,state=verdict(v);return <article key={r.id} className="plan-panel plan-stack"><div className="plan-head"><h3>{catalog.data?.find(m=>m.id===v?.material_id)?.name||'Kandidat '+r.evaluation_id.slice(0,8)}</h3><strong className={state==='Gagal'?'plan-error':state==='Lolos'?'plan-pill':'plan-warn'}>{state}</strong></div>
  {v?.eligibility_failures.map(f=><p key={f}>{f}</p>)}{v?.unknown_fields.length?<p>Perlu dilengkapi · {v.unknown_fields.map(k=>k.replaceAll('_',' ')).join(', ')}</p>:null}
