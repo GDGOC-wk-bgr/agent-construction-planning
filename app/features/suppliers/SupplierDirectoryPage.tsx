@@ -100,7 +100,7 @@ export function SupplierDirectoryPage() {
         searchValue={search}
         onSearchChange={setSearch}
         searchLabel="Cari Supplier"
-        searchPlaceholder="Nama supplier, lokasi, atau kategori material..."
+        searchPlaceholder="Nama, area, kategori"
       >
         <div className="tm-field">
           <label htmlFor="filter-area" className="tm-label">

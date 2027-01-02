@@ -146,7 +146,6 @@
   box-shadow: 0 2px 3px rgb(23 35 38 / 3%);
 }
 .plan-grid,
-.plan-metrics,
 .plan-two {
   display: grid;
   gap: 16px;
@@ -154,18 +153,53 @@
   align-items: start;
 }
 .plan-two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
+@media (min-width: 681px) {
+  .plan-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Start with a full row. Allow a long amount to claim more space before wrapping cards. */
 .plan-metrics {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
-  align-items: stretch;
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.plan-metrics .plan-panel {
+  flex: 1 0 100%;
+  min-width: min-content;
+  max-width: 100%;
+  padding: 14px;
+  overflow-wrap: normal;
 }
 .plan-metrics strong {
   display: block;
   font-variant-numeric: tabular-nums;
-  font-size: clamp(17px, 1.5vw, 24px);
+  font-size: 18px;
   color: var(--tm-brand-900);
   margin-top: 5px;
+  white-space: nowrap;
+}
+@container (min-width: 326px) {
+  .plan-metrics .plan-panel { flex-basis: calc((100% - 12px) / 2); }
+  .plan-metrics strong { font-size: clamp(14px, 4.25cqi, 19px); }
+}
+@container (min-width: 620px) {
+  .plan-metrics:has(> :nth-child(6)) .plan-panel {
+    flex-basis: calc((100% - 24px) / 3);
+  }
+}
+@container (min-width: 830px) {
+  .plan-metrics:not(:has(> :nth-child(5))) .plan-panel {
+    flex-basis: calc((100% - 36px) / 4);
+  }
+}
+@container (min-width: 1200px) {
+  .plan-metrics:has(> :nth-child(6)) .plan-panel {
+    flex-basis: calc((100% - 60px) / 6);
+  }
+  .plan-metrics strong { font-size: 18px; }
 }
 .plan a:not(.tm-btn) {
   color: var(--tm-brand-700);
@@ -240,17 +274,8 @@
   outline-offset: 2px;
 }
 @media (max-width: 680px) {
-  .plan-two {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .plan .tm-btn {
     min-height: 42px;
-  }
-  .plan-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .plan-metrics .plan-panel {
-    padding: 12px;
   }
   .tm-topbar:has(.plan-session) {
     gap: 4px;

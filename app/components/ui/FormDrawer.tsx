@@ -83,6 +83,7 @@ export function FormDrawer({
               backgroundColor: "var(--tm-surface-muted)",
               display: "flex",
               justifyContent: "flex-end",
+              flexWrap: "wrap",
               gap: 8,
             }}
           >

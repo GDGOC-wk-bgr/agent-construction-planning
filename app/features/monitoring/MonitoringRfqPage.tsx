@@ -153,7 +153,7 @@ export function MonitoringRfqPage() {
           )}
 
           <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            <div className="tm-form-pair">
               <div className="tm-field">
                 <label htmlFor="tm-rfq-supplier" className="tm-label">
                   Pemasok Penerima

@@ -1,5 +1,7 @@
 "use client";
 
+import { revealActiveTab } from "../../../components/ui/revealActiveTab";
+
 import {
   Activity,
   Bell,
@@ -87,6 +89,7 @@ export function MonitoringSubNav({ activeId }: MonitoringSubNavProps) {
         return (
           <a
             key={tab.id}
+            ref={isActive ? revealActiveTab : undefined}
             href={tab.href}
             className="tm-subnav-link"
             data-active={isActive ? "true" : undefined}

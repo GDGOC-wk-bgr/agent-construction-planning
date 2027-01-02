@@ -151,6 +151,7 @@ try {
       return ok(added);
     }
     if (path === "/projects") return ok(projects);
+    if (path === "/suppliers" && method === "GET") return ok([]);
     if (path === "/materials/catalog") return ok([candidate]);
     const resource = path.split("/").slice(3).join("/");
     if (resource === "summary")
@@ -193,12 +194,12 @@ try {
     }
     if (resource === "budget")
       return ok({
-        total_baseline: 1000000,
+        total_baseline: 225000000,
         total_actual: transaction ? 200000 : 0,
         total_committed: transaction ? 0 : 200000,
-        remaining_budget: 800000,
+        remaining_budget: 224800000,
         forecast_total: 200000,
-        variance_total: -800000,
+        variance_total: -224800000,
         items: [{ id: "b", item_name: "Semen", category: "Semen", committed_amount: transaction ? 0 : 200000 }],
       });
     if (resource === "approvals") return ok([approval]);
@@ -249,7 +250,7 @@ try {
       [
         document.documentElement,
         ...document.querySelectorAll(
-          ".tm-content, .tm-auth, .tm-topbar, .tm-content-scroll, .workspace-hero, .auth-body",
+          ".tm-content, .tm-auth, .tm-topbar, .tm-content-scroll, .workspace-hero, .auth-body, .tm-modal, .tm-drawer, [role=dialog] .tm-scroll-pane",
         ),
       ]
         .filter((el) => el.scrollWidth > el.clientWidth + 1)
@@ -346,8 +347,30 @@ try {
   assert.equal(await page.getByText("Penilaian Gagal").count(), 0);
   assert.equal(await page.getByText("88 / 100").count(), 0);
   console.log("UJI-02 bukti, koreksi, status dan skor OK");
+  await go("suppliers");
+  await button("Tambah Manual").waitFor();
+  for (const width of [320, 390, 768, 1024]) await checkLayout(width);
+  await checkLayout(320);
+  for (const action of ["Tambah Manual", "Pencarian Eksternal"]) {
+    await button(action).click();
+    const dialog = page.getByRole("dialog").first();
+    await dialog.waitFor();
+    await checkLayout(320);
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+  }
   await go("comparison");
   await visible("Simulasi Selatan");
+  for (const width of [320, 390, 768, 1440]) {
+    await checkLayout(width);
+    await page.waitForFunction(() => {
+      const link = document.querySelector('.tm-subnav [aria-current="page"]');
+      if (!link) return false;
+      const box = link.getBoundingClientRect();
+      const strip = link.parentElement.getBoundingClientRect();
+      return box.left >= strip.left - 1 && box.right <= strip.right + 1;
+    });
+  }
   await button("Buat Rencana Pengadaan").click();
   await page.getByRole("dialog").first().waitFor();
   await page.keyboard.press("Escape");
@@ -355,6 +378,22 @@ try {
   await visible("Riwayat transaksi");
   const metric = (label) =>
     page.locator(".plan-metrics > div").filter({ hasText: label }).locator("strong");
+  await metric("Rencana").filter({ hasText: /225\.000\.000/ }).waitFor();
+  for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
+    await checkLayout(width);
+    const measurements = await page.locator(".plan-metrics strong").evaluateAll((values) =>
+      values.map((el) => ({
+        top: el.parentElement.offsetTop,
+        fits: el.scrollWidth <= el.clientWidth + 1 &&
+          el.clientHeight <= parseFloat(getComputedStyle(el).lineHeight) + 1,
+      })),
+    );
+    assert.equal(measurements.length, 6);
+    assert.ok(measurements.every((m) => m.fits), "Nominal terpotong pada lebar " + width);
+    if (width === 1440) assert.equal(new Set(measurements.map((m) => m.top)).size, 2);
+  }
+  await checkLayout(1440);
+  console.log("UJI layout supplier, dialog, perbandingan dan nominal anggaran OK");
   await metric("Komitmen").filter({ hasText: /200\.000/ }).waitFor();
   await page.getByRole("combobox", { name: "Jenis" }).selectOption("ACTUAL");
   await label("Jumlah (Rp)").fill("200000");
@@ -365,7 +404,7 @@ try {
   assert.equal(transaction.budget_item_id, "b");
   await metric("Realisasi").filter({ hasText: /200\.000/ }).waitFor();
   assert.match(await metric("Komitmen").innerText(), /^Rp\s*0$/);
-  assert.match(await metric("Sisa").innerText(), /800\.000/);
+  assert.match(await metric("Sisa").innerText(), /224\.800\.000/);
   await go("reports");
   const download = page.waitForEvent("download");
   await button("Unduh laporan").click();

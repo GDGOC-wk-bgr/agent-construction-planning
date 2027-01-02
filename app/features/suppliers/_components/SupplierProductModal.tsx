@@ -61,7 +61,7 @@ export function SupplierProductModal({
           />
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 10 }}>
+        <div className="tm-form-pair">
           <div className="tm-field">
             <label htmlFor="prod-price" className="tm-label">
               Harga Referensi (Rp) <span style={{ color: "var(--tm-danger-text)" }}>*</span>
