@@ -25,10 +25,10 @@ export function BackendSessionProvider({children}:{children:ReactNode}){
  }catch(err){if(request!==serial.current)return;if(err instanceof ApiError&&err.status===401)logout();else setError(getApiErrorMessage(err))}
  finally{if(serial.current===request)setLoading(false)}
  },[logout])
- useEffect(()=>{const expired=()=>logout();window.addEventListener('tm:expired',expired)
+ useEffect(()=>{let live=true;const expired=()=>logout();window.addEventListener('tm:expired',expired)
  const changed=(e:StorageEvent)=>{if(e.key==='tm_access_token'||e.key===null)window.location.reload()}
- window.addEventListener('storage',changed);void Promise.resolve().then(()=>reload())
- return()=>{serial.current++;window.removeEventListener('tm:expired',expired);window.removeEventListener('storage',changed)}},[reload,logout])
+ window.addEventListener('storage',changed);void Promise.resolve().then(()=>{if(live)void reload()})
+ return()=>{live=false;window.removeEventListener('tm:expired',expired);window.removeEventListener('storage',changed)}},[reload,logout])
  if(loading)return <p className="plan-state" role="status">Membuka ruang kerja…</p>
  if(error)return <div className="plan-state"><p role="alert">{error}</p><button className="tm-btn tm-btn-primary" onClick={()=>reload()}>Coba lagi</button> <button className="tm-btn tm-btn-secondary" onClick={logout}>Keluar</button></div>
  if(!data)return <SignIn onSuccess={()=>{setLoading(true);void reload()}}/>

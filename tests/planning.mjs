@@ -145,10 +145,12 @@ await go('activity')
 await visible('SIMULASI')
 await button('Keluar').click()
 await visible('Masuk ke TenderMate')
+user.persona='HOMEOWNER'
 await label('Email').fill(user.email)
 await page.locator('input[name=password]').fill('simulasi123')
 await button('Masuk').click()
 await visible('Halo, Rani')
+await page.getByText(/Ruang kerja pribadi · Pemilik rumah/).waitFor()
 assert.deepEqual(errors,[])
 console.log('UJI-04 tampilan, keputusan dan login OK')
 } finally {await browser.close()}

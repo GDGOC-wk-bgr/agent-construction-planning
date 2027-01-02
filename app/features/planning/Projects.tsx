@@ -19,7 +19,7 @@ function Wizard({close}:{close:()=>void}){
  const {busy,feedback,run}=useAction()
  function update(patch:Record<string,string>){const next={...draft,...patch};localStorage.setItem(key,JSON.stringify(next));setDraft(next)}
  function input(name:string,label:string,type='text',required=false,min?:string){
- return <label>{label}<input type={type} value={draft[name]??''} onChange={e=>update({[name]:e.target.value})} required={required} min={min} minLength={type==='text'?(name==='address'?3:2):undefined} maxLength={255}/></label>
+ return <label>{label}<input type={type} value={draft[name]??''} pattern={type==='text'?' .*'.trim().replace('.*','.*\\\\S.*'):undefined} onChange={e=>update({[name]:e.target.value})} required={required} min={min} minLength={type==='text'?(name==='address'?3:2):undefined} maxLength={255}/></label>
  }
  function submit(e:FormEvent){e.preventDefault()
  if(step<3){update({step:String(step+1)});return}
