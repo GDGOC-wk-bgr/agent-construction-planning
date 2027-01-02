@@ -386,10 +386,13 @@ try {
   await page.setViewportSize({ width: 1366, height: 600 });
   const sidebar = page.locator("aside.tm-sidebar");
   const link = (path) => sidebar.locator('a[href="#/' + path + '"]');
-  const scrollDown = () => sidebar.evaluate((el) => {
-    el.scrollTop = el.scrollHeight - el.clientHeight - 24;
-    return el.scrollTop;
-  });
+  const scrollDown = () =>
+    sidebar.evaluate(async (el) => {
+      // Let the sidebar finish resizing or sliding in before positioning the menu.
+      await Promise.all(el.getAnimations().map((animation) => animation.finished));
+      el.scrollTop = el.scrollHeight - el.clientHeight - 24;
+      return el.scrollTop;
+    });
   const checkPosition = async (path, expected) => {
     await sidebar.locator('a[href="#/' + path + '"][aria-current="page"]').waitFor();
     const actual = await sidebar.evaluate(async (el) => {
@@ -412,13 +415,15 @@ try {
   assert.ok(compactPosition > 0);
   await link("activity").click();
   await checkPosition("activity", compactPosition);
+  assert.equal(await sidebar.getAttribute("data-collapsed"), "true");
   await button("Perluas sidebar").click();
   await page.setViewportSize({ width: 390, height: 600 });
   await button("Buka menu navigasi").click();
   const mobilePosition = await scrollDown();
   assert.ok(mobilePosition > 0);
   await link("approvals").click();
-  await page.locator('aside.tm-sidebar[data-open="false"] a[aria-current="page"][href="#/approvals"]').waitFor();
+  await sidebar.locator('a[href="#/approvals"][aria-current="page"]').waitFor();
+  assert.equal(await sidebar.getAttribute("data-open"), "false");
   await button("Buka menu navigasi").click();
   await checkPosition("approvals", mobilePosition);
   console.log("UJI sidebar desktop, kembali, mode ringkas dan seluler OK");
