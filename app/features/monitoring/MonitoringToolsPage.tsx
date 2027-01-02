@@ -145,7 +145,7 @@ export function MonitoringToolsPage() {
   ];
 
   return (
-    <AppShell activeNavId="monitoring" topbarTitle="Draf & Alat Agen (FR-17)">
+    <AppShell activeNavId="monitoring" topbarTitle="Draf & Alat Agen">
       <MonitoringSubNav activeId="tools" />
 
       <PageHeader
@@ -212,7 +212,7 @@ export function MonitoringToolsPage() {
       ) : actions.length === 0 ? (
         <EmptyState
           title="Belum ada draf atau eksekusi alat"
-          description="Jalankan alat agen (seperti create_draft_rfq, create_draft_po, atau create_comparison_report) dari hasil investigasi FR-16."
+          description="Jalankan alat agen (seperti create_draft_rfq, create_draft_po, atau create_comparison_report) dari hasil investigasi."
           action={
             <Button variant="primary" size="sm" onClick={openModal}>
               Buat Draf Pertama
@@ -234,7 +234,7 @@ export function MonitoringToolsPage() {
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title="Jalankan Alat Agen (FR-17)"
+        title="Jalankan Alat Agen"
         description="Hanya alat dalam allowlist MVP yang diizinkan. Alat di luar allowlist ditolak (403) dan dicatat sebagai gagal."
         maxWidth={540}
       >
@@ -259,7 +259,7 @@ export function MonitoringToolsPage() {
 
           <div className="tm-field">
             <label htmlFor="tm-tool-run" className="tm-label">
-              Rujukan Investigasi (FR-16)
+              Rujukan Investigasi
             </label>
             {runs.length > 0 ? (
               <CustomSelect
@@ -273,7 +273,7 @@ export function MonitoringToolsPage() {
               />
             ) : (
               <div style={{ fontSize: 12.5, color: "var(--tm-warning-text)" }}>
-                Belum ada investigasi (FR-16). Jalankan investigasi terlebih dahulu di tab
+                Belum ada investigasi. Jalankan investigasi terlebih dahulu di tab
                 Investigasi Agen.
               </div>
             )}

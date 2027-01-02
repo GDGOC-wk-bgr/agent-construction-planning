@@ -114,7 +114,7 @@ export function DraftPreviewDrawer({ action, onClose }: DraftPreviewDrawerProps)
 
           <p style={{ margin: 0, fontSize: 12.5, color: "var(--tm-text-secondary)" }}>
             Draf internal ini tidak mengirimkan RFQ/PO ke pihak eksternal dan tidak memicu
-            pembayaran. Pengiriman resmi wajib melalui Pusat Persetujuan (FR-18).
+            pembayaran. Pengiriman resmi wajib melalui Pusat Persetujuan.
           </p>
         </div>
       )}
