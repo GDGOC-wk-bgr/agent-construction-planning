@@ -295,6 +295,7 @@ try {
   await page.keyboard.press("Escape");
   await go("projects");
   await button("Buat proyek").click();
+  assert.equal(await page.getByPlaceholder("Contoh: Renovasi rumah").inputValue(), "");
   await label("Nama proyek").fill("Rumah data simulasi");
   await button("Lanjut").click();
   await label("Alamat").fill("Bogor");
@@ -458,6 +459,7 @@ try {
   await button("Simpan profil").click();
   await visible("Nama lengkap berhasil disimpan.");
   assert.equal(await page.locator(".plan-avatar").innerText(), "RP");
+  assert.equal(await label("Kata sandi baru").getAttribute("placeholder"), "Minimal 8 karakter");
   await label("Kata sandi saat ini").fill("salah123");
   await label("Kata sandi baru").fill("sandi baru 123");
   await label("Konfirmasi kata sandi").fill("tidak sama");

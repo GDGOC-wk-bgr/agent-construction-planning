@@ -265,6 +265,7 @@ export function MonitoringVerificationPage() {
               Hasil yang Diharapkan
             </label>
             <input
+              placeholder="Contoh: Pemasok menerima RFQ"
               id="tm-ver-expected"
               className="tm-input"
               value={expectedOutcome}

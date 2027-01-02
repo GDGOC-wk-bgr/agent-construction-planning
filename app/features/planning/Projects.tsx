@@ -33,6 +33,14 @@ const roles: Record<string, string> = {
 const types = ["Pembangunan rumah", "Renovasi", "Bangunan komersial", "Lainnya"];
 const steps = ["Informasi proyek", "Lokasi", "Anggaran dan jadwal", "Tinjau proyek"];
 
+const projectExamples: Record<string, string> = {
+  name: "Contoh: Renovasi rumah",
+  address: "Jl. Pajajaran No. 45",
+  city: "Bogor",
+  province: "Jawa Barat",
+  budget: "Contoh: 225000000",
+};
+
 function Wizard({ close }: { close: () => void }) {
   const { user, workspaces, reload } = useProject(),
     key = "tm.draft." + user.id;
@@ -57,6 +65,7 @@ function Wizard({ close }: { close: () => void }) {
         {label}
         <input
           type={type}
+          placeholder={projectExamples[name]}
           value={draft[name] ?? ""}
           pattern={type === "text" ? ".*\\S.*" : undefined}
           onChange={(e) => update({ [name]: e.target.value })}
@@ -341,11 +350,11 @@ export function Projects({ home = false }: { home?: boolean }) {
           >
             <label>
               Nama
-              <input name="name" required minLength={2} />
+              <input placeholder="Contoh: PT Karya Mandiri" name="name" required minLength={2} />
             </label>
             <label>
               Kode ruang kerja
-              <input name="slug" required minLength={2} pattern="[a-z0-9\-]+" />
+              <input placeholder="pt-karya-mandiri" name="slug" required minLength={2} pattern="[a-z0-9\-]+" />
             </label>
             <button className="tm-btn tm-btn-secondary" disabled={action.busy}>
               Simpan
@@ -384,11 +393,11 @@ export function Projects({ home = false }: { home?: boolean }) {
         </label>
         <label>
           Min. anggaran
-          <input type="number" min="0" placeholder="Rp" value={min} onChange={(e) => setMin(e.target.value)} />
+          <input type="number" min="0" placeholder="Rp min." value={min} onChange={(e) => setMin(e.target.value)} />
         </label>
         <label>
           Maks. anggaran
-          <input type="number" min="0" placeholder="Rp" value={max} onChange={(e) => setMax(e.target.value)} />
+          <input type="number" min="0" placeholder="Rp maks." value={max} onChange={(e) => setMax(e.target.value)} />
         </label>
       </div>
       <div className="plan-grid">
@@ -468,7 +477,10 @@ export function Overview() {
                 >
                   <label>
                     Nama proyek
-                    <input name="name" required minLength={2} defaultValue={p.name} />
+                    <input
+                      placeholder="Contoh: Renovasi rumah"
+                      name="name" required minLength={2} defaultValue={p.name}
+                    />
                   </label>
                   <label>
                     Status
@@ -483,6 +495,7 @@ export function Overview() {
                   <label>
                     Anggaran (Rp)
                     <input
+                      placeholder="Contoh: 225000000"
                       name="total_budget"
                       type="number"
                       min={0}
@@ -520,7 +533,7 @@ export function Overview() {
               >
                 <label>
                   Email pengguna
-                  <input type="email" name="email" required />
+                  <input placeholder="nama@contoh.com" type="email" name="email" required />
                 </label>
                 <label>
                   Peran

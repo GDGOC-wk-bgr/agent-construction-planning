@@ -45,7 +45,10 @@ export function Materials() {
         <a href="#/rab">Impor RAB / templat CSV</a>
         <label>
           Cari material atau kategori
-          <input type="search" value={q} onChange={(e) => search(e.target.value)} />
+          <input
+            placeholder="Cari nama atau kategori"
+            type="search" value={q} onChange={(e) => search(e.target.value)}
+          />
         </label>
       </div>
       {list.status}
@@ -143,23 +146,36 @@ export function Materials() {
             <fieldset disabled={a.busy} className="plan-two">
               <label>
                 Nama material
-                <input name="name" defaultValue={editing?.name} required maxLength={255} />
+                <input
+                  placeholder="Contoh: Semen PCC"
+                  name="name" defaultValue={editing?.name} required maxLength={255}
+                />
               </label>
               <label>
                 Kategori
-                <input name="category" required maxLength={120} defaultValue={editing?.category} />
+                <input
+                  placeholder="Contoh: Semen"
+                  name="category" required maxLength={120} defaultValue={editing?.category}
+                />
               </label>
               <label>
                 Fungsi
-                <input name="purpose" defaultValue={editing?.function_purpose ?? ""} />
+                <input
+                  placeholder="Contoh: Plester dinding"
+                  name="purpose" defaultValue={editing?.function_purpose ?? ""}
+                />
               </label>
               <label>
                 Spesifikasi
-                <input name="spec" defaultValue={String(editing?.required_specs.summary ?? "")} />
+                <input
+                  placeholder="Contoh: Kemasan 50 kg"
+                  name="spec" defaultValue={String(editing?.required_specs.summary ?? "")}
+                />
               </label>
               <label>
                 Standar wajib (pisahkan dengan koma)
                 <input
+                  placeholder="Contoh: SNI 7064"
                   name="standards"
                   defaultValue={String(
                     editing?.required_specs.required_standards ?? editing?.required_specs.sni ?? "",
@@ -168,11 +184,15 @@ export function Materials() {
               </label>
               <label>
                 Batasan
-                <input name="limits" defaultValue={String(editing?.constraints.batasan ?? "")} />
+                <input
+                  placeholder="Contoh: Kirim sebelum pukul 10"
+                  name="limits" defaultValue={String(editing?.constraints.batasan ?? "")}
+                />
               </label>
               <label>
                 Jumlah
                 <input
+                  placeholder="Contoh: 100"
                   type="number"
                   required
                   name="quantity"
@@ -183,11 +203,12 @@ export function Materials() {
               </label>
               <label>
                 Satuan
-                <input name="unit" required maxLength={40} defaultValue={editing?.unit} />
+                <input placeholder="Contoh: sak" name="unit" required maxLength={40} defaultValue={editing?.unit} />
               </label>
               <label>
                 Harga satuan (Rp)
                 <input
+                  placeholder="Contoh: 59500"
                   type="number"
                   name="price"
                   min={0}
@@ -205,13 +226,16 @@ export function Materials() {
                   type="url"
                   pattern="https?://.+"
                   name="url"
-                  placeholder="https://"
+                  placeholder="https://contoh.id/bukti.pdf"
                   defaultValue={String(editing?.constraints.lampiran ?? "")}
                 />
               </label>
               <label>
                 Catatan bukti
-                <input name="notes" defaultValue={editing?.evidence_notes ?? ""} />
+                <input
+                  placeholder="Contoh: Foto label kemasan"
+                  name="notes" defaultValue={editing?.evidence_notes ?? ""}
+                />
               </label>
               {!editing && (
                 <label className="plan-choice wide">

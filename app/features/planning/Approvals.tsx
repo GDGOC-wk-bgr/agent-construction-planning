@@ -159,7 +159,10 @@ export function Approvals() {
             )}
             <label>
               Alasan {pending.choice === "APPROVED" ? "(opsional)" : "(wajib)"}
-              <textarea required={pending.choice !== "APPROVED"} name="note" />
+              <textarea
+                placeholder="Jelaskan alasan keputusan ini"
+                required={pending.choice !== "APPROVED"} name="note"
+              />
             </label>
             <p>Keputusan ini tidak menjalankan pembayaran otomatis.</p>
             {a.feedback}

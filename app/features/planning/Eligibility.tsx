@@ -128,15 +128,15 @@ export function Eligibility() {
                     <>
                       <label>
                         Harga satuan (Rp)
-                        <input type="number" name={m.id + "price"} min={0} />
+                        <input placeholder="Contoh: 59500" type="number" name={m.id + "price"} min={0} />
                       </label>
                       <label>
                         Pengiriman (hari)
-                        <input type="number" min={0} name={m.id + "days"} />
+                        <input placeholder="Contoh: 3" type="number" min={0} name={m.id + "days"} />
                       </label>
                       <label>
                         Garansi (bulan)
-                        <input type="number" min={0} name={m.id + "months"} />
+                        <input placeholder="Contoh: 12" type="number" min={0} name={m.id + "months"} />
                       </label>
                     </>
                   )}

@@ -41,6 +41,7 @@ function ProfileForm() {
       <label>
         Nama lengkap
         <input
+          placeholder="Nama lengkap kamu"
           name="full_name"
           autoComplete="name"
           value={name}
@@ -109,17 +110,22 @@ function PasswordForm() {
       <fieldset disabled={action.busy} className="plan-stack">
         <label>
           Kata sandi saat ini
-          <input type="password" autoComplete="current-password" name="current_password" required maxLength={128} />
+          <input
+            placeholder="Masukkan kata sandi saat ini"
+            type="password" autoComplete="current-password" name="current_password" required maxLength={128}
+          />
         </label>
         <div className={styles.pair}>
           <label>
             Kata sandi baru
-            <input type="password" autoComplete="new-password" name="new_password"
+            <input placeholder="Minimal 8 karakter" type="password" autoComplete="new-password" name="new_password"
               required minLength={8} maxLength={128} aria-describedby="password-length" />
           </label>
           <label>
             Konfirmasi kata sandi
-            <input type="password" autoComplete="new-password" name="confirmation"
+            <input
+              placeholder="Ulangi kata sandi baru"
+              type="password" autoComplete="new-password" name="confirmation"
               required minLength={8} maxLength={128} />
           </label>
         </div>

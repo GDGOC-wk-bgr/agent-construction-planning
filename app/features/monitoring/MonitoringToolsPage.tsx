@@ -284,6 +284,7 @@ export function MonitoringToolsPage() {
               Idempotency Key (BR-08)
             </label>
             <input
+              placeholder="Contoh: RFQ-2027-001"
               id="tm-tool-idem"
               className="tm-input tm-tabular"
               value={idempotencyKey}
@@ -298,6 +299,7 @@ export function MonitoringToolsPage() {
                 Pemasok
               </label>
               <input
+                placeholder="PT Karya Mandiri"
                 id="tm-tool-sup"
                 className="tm-input"
                 value={supplierName}
@@ -309,6 +311,7 @@ export function MonitoringToolsPage() {
                 Material
               </label>
               <input
+                placeholder="Semen PCC"
                 id="tm-tool-mat"
                 className="tm-input"
                 value={materialName}
@@ -323,6 +326,7 @@ export function MonitoringToolsPage() {
                 Kuantitas
               </label>
               <input
+                placeholder="100"
                 id="tm-tool-qty"
                 type="number"
                 min={1}
@@ -336,6 +340,7 @@ export function MonitoringToolsPage() {
                 Estimasi Nilai
               </label>
               <CurrencyInput
+                placeholder="5.950.000"
                 id="tm-tool-total"
                 value={totalEstimate}
                 onChange={setTotalEstimate}
@@ -348,6 +353,7 @@ export function MonitoringToolsPage() {
               Catatan Draf
             </label>
             <textarea
+              placeholder="Contoh: Konfirmasi stok sebelum dikirim"
               id="tm-tool-notes"
               className="tm-textarea"
               rows={2}

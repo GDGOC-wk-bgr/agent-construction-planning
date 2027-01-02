@@ -67,7 +67,10 @@ export function ActivityLog() {
       <div className="plan-line">
         <label>
           Cari ID, pemicu, pelaku, atau alat
-          <input type="search" value={q} onChange={(e) => search(e.target.value)} />
+          <input
+            placeholder="Cari ID atau nama alat"
+            type="search" value={q} onChange={(e) => search(e.target.value)}
+          />
         </label>
         <label>
           Hasil

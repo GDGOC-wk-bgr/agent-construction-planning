@@ -98,15 +98,15 @@ export function Budget() {
                 <h2>Tambah pos</h2>
                 <label>
                   Nama pos
-                  <input name="item_name" required />
+                  <input placeholder="Contoh: Pembelian semen" name="item_name" required />
                 </label>
                 <label>
                   Kategori
-                  <input name="category" required />
+                  <input placeholder="Contoh: Material" name="category" required />
                 </label>
                 <label>
                   Anggaran (Rp)
-                  <input required name="baseline_amount" type="number" min={0} />
+                  <input placeholder="Contoh: 225000000" required name="baseline_amount" type="number" min={0} />
                 </label>
                 <button className="tm-btn tm-btn-secondary" disabled={a.busy}>
                   Simpan pos
@@ -170,11 +170,11 @@ export function Budget() {
                   <div className="plan-two">
                     <label>
                       Jumlah (Rp)
-                      <input required type="number" min={1} name="amount" />
+                      <input placeholder="Contoh: 1500000" required type="number" min={1} name="amount" />
                     </label>
                     <label>
                       Referensi
-                      <input name="ref" maxLength={120} />
+                      <input placeholder="Contoh: INV-025" name="ref" maxLength={120} />
                     </label>
                   </div>
                   <button className="tm-btn tm-btn-primary" disabled={a.busy || !!overview.status}>
