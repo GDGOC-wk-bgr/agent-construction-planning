@@ -19,6 +19,7 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router";
+import { SidebarProvider } from "./components/layout/AppShell";
 import { ToastProvider } from "./components";
 import { BackendSessionProvider } from "./lib/api/BackendSessionContext";
 import { SupplierComparisonPage } from "./features/comparison/SupplierComparisonPage";
@@ -37,7 +38,9 @@ const root = createRootRoute({
   component: () => (
     <ToastProvider>
       <BackendSessionProvider>
-        <Outlet />
+        <SidebarProvider>
+          <Outlet />
+        </SidebarProvider>
       </BackendSessionProvider>
     </ToastProvider>
   ),

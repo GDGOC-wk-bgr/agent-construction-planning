@@ -382,6 +382,51 @@ try {
   await page.getByText(/Ruang kerja pribadi · Pemilik rumah/).waitFor();
   await visible("Buat proyek pertama untuk mulai menyusun kebutuhan.");
   for (const width of [375, 1280]) await checkLayout(width);
+  // A short viewport forces the bottom navigation groups to scroll, even on desktop.
+  await page.setViewportSize({ width: 1366, height: 600 });
+  const sidebar = page.locator("aside.tm-sidebar");
+  const link = (path) => sidebar.locator('a[href="#/' + path + '"]');
+  const scrollDown = () =>
+    sidebar.evaluate(async (el) => {
+      // Let the sidebar finish resizing or sliding in before positioning the menu.
+      await Promise.all(el.getAnimations().map((animation) => animation.finished));
+      el.scrollTop = el.scrollHeight - el.clientHeight - 24;
+      return el.scrollTop;
+    });
+  const checkPosition = async (path, expected) => {
+    await sidebar.locator('a[href="#/' + path + '"][aria-current="page"]').waitFor();
+    const actual = await sidebar.evaluate(async (el) => {
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return el.scrollTop;
+    });
+    assert.equal(actual, expected, "Posisi sidebar berubah di " + path);
+  };
+  const position = await scrollDown();
+  assert.ok(position > 0);
+  for (const path of ["approvals", "comparison", "approvals", "monitoring/settings"]) {
+    await link(path).click();
+    await checkPosition(path, position);
+  }
+  await page.goBack();
+  await checkPosition("approvals", position);
+  await button("Ciutkan sidebar").click();
+  await button("Perluas sidebar").waitFor();
+  const compactPosition = await scrollDown();
+  assert.ok(compactPosition > 0);
+  await link("activity").click();
+  await checkPosition("activity", compactPosition);
+  assert.equal(await sidebar.getAttribute("data-collapsed"), "true");
+  await button("Perluas sidebar").click();
+  await page.setViewportSize({ width: 390, height: 600 });
+  await button("Buka menu navigasi").click();
+  const mobilePosition = await scrollDown();
+  assert.ok(mobilePosition > 0);
+  await link("approvals").click();
+  await sidebar.locator('a[href="#/approvals"][aria-current="page"]').waitFor();
+  assert.equal(await sidebar.getAttribute("data-open"), "false");
+  await button("Buka menu navigasi").click();
+  await checkPosition("approvals", mobilePosition);
+  console.log("UJI sidebar desktop, kembali, mode ringkas dan seluler OK");
   assert.deepEqual(errors, []);
   console.log("UJI-04 tampilan, keputusan dan login OK");
 } finally {
