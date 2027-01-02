@@ -147,7 +147,7 @@ export function SupplierComparisonPage() {
                 showToast({
                   tone: "success",
                   title: "Draf rencana pengadaan dibuat",
-                  message: `Draf untuk ${recommended.supplierName} siap diteruskan ke persetujuan manusia (FR-18).`,
+                  message: `Draf untuk ${recommended.supplierName} siap diteruskan ke persetujuan manusia.`,
                 });
               }}
             >
@@ -186,7 +186,7 @@ export function SupplierComparisonPage() {
 
           <p style={{ margin: 0, fontSize: 12.5, color: "var(--tm-text-secondary)" }}>
             Catatan: Penerbitan Purchase Order (PO) atau komitmen eksternal memerlukan persetujuan
-            manusia pada Pusat Persetujuan (FR-18).
+            manusia pada Pusat Persetujuan.
           </p>
         </div>
       </Modal>
