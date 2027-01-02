@@ -171,7 +171,7 @@ export const DEFAULT_SIDEBAR_FOOTER_ITEMS: NavItem[] = [
     id: "settings",
     label: "Pengaturan",
     icon: <Settings size={16} strokeWidth={1.75} aria-hidden="true" />,
-    comingSoon: true,
+    href: "#/settings",
   },
 ];
 

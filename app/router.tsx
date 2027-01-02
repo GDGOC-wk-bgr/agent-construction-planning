@@ -1,3 +1,4 @@
+import { AccountSettings } from "./features/planning/AccountSettings";
 import { Reports } from "./features/planning/Reports";
 import { ActivityLog } from "./features/planning/ActivityLog";
 import { Approvals } from "./features/planning/Approvals";
@@ -191,9 +192,16 @@ const routeReports = createRoute({
   component: Reports,
 });
 
+const routeSettings = createRoute({
+  getParentRoute: () => root,
+  path: "/settings",
+  component: AccountSettings,
+});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
+    routeSettings,
     routeReports,
     routeActivityLog,
     routeApprovals,

@@ -101,6 +101,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   page.setDefaultTimeout(8000);
   page.on("pageerror", (e) => errors.push(e.message));
+  let activeToken = "simulated";
   let projects = [project, viewer],
     confirmed = 0,
     transaction,
@@ -125,9 +126,25 @@ try {
       if (path === "/auth/register") user.persona = req.postDataJSON().persona;
       return ok({ access_token: "simulated", user });
     }
-    if (req.headers().authorization !== "Bearer simulated")
+    if (req.headers().authorization !== "Bearer " + activeToken)
       return route.fulfill({ status: 401, json: { detail: "Sesi tidak sah" } });
-    if (path === "/auth/me") return ok({ user, workspaces: [] });
+    if (path === "/auth/me" && method === "PATCH") {
+      const data = req.postDataJSON();
+      assert.deepEqual(data, { full_name: "Rani Putri" });
+      user.full_name = data.full_name;
+      return ok(user);
+    }
+    if (path === "/auth/me/password" && method === "POST") {
+      const data = req.postDataJSON();
+      assert.deepEqual(Object.keys(data).sort(), ["current_password", "new_password"]);
+      if (data.current_password !== "simulasi123") {
+        return route.fulfill({ status: 400, json: { detail: "Kata sandi saat ini salah." } });
+      }
+      assert.equal(data.new_password, "sandi baru 123");
+      activeToken = "rotated";
+      return ok({ access_token: activeToken, user });
+    }
+    if (path === "/auth/me" && method === "GET") return ok({ user, workspaces: [] });
     if (path === "/projects" && method === "POST") {
       const added = { ...project, ...req.postDataJSON(), id: "new" };
       projects.push(added);
@@ -427,6 +444,37 @@ try {
   await button("Buka menu navigasi").click();
   await checkPosition("approvals", mobilePosition);
   console.log("UJI sidebar desktop, kembali, mode ringkas dan seluler OK");
+  await link("settings").click();
+  await page.getByRole("heading", { name: "Pengaturan", exact: true }).waitFor();
+  await visible("Akun ini belum tergabung dalam organisasi.");
+  await page.locator('aside[data-open="false"] a[href="#/settings"][aria-current="page"]').waitFor();
+  for (const width of [320, 390, 768, 1024, 1440]) await checkLayout(width);
+  const profile = label("Nama lengkap");
+  await profile.fill("   ");
+  assert.ok(await button("Simpan profil").isDisabled());
+  await button("Batal").click();
+  assert.equal(await profile.inputValue(), "Rani");
+  await profile.fill("  Rani Putri  ");
+  await button("Simpan profil").click();
+  await visible("Nama lengkap berhasil disimpan.");
+  assert.equal(await page.locator(".plan-avatar").innerText(), "RP");
+  await label("Kata sandi saat ini").fill("salah123");
+  await label("Kata sandi baru").fill("sandi baru 123");
+  await label("Konfirmasi kata sandi").fill("tidak sama");
+  await button("Ubah kata sandi").click();
+  await visible("Konfirmasi kata sandi tidak cocok.");
+  await label("Konfirmasi kata sandi").fill("sandi baru 123");
+  await button("Ubah kata sandi").click();
+  await visible("Kata sandi saat ini salah.");
+  await label("Kata sandi saat ini").fill("simulasi123");
+  await button("Ubah kata sandi").click();
+  await visible("Kata sandi berhasil diubah. Sesi di perangkat lain telah berakhir.");
+  assert.equal(await label("Kata sandi saat ini").inputValue(), "");
+  await page.reload();
+  await profile.waitFor();
+  assert.equal(await profile.inputValue(), "Rani Putri");
+  assert.equal(activeToken, "rotated");
+  console.log("UJI Pengaturan tanpa proyek, profil, kata sandi, dan sesi baru OK");
   assert.deepEqual(errors, []);
   console.log("UJI-04 tampilan, keputusan dan login OK");
 } finally {
