@@ -108,8 +108,9 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
   const { body, token, headers, ...rest } = options;
   const authToken = token !== undefined ? token : getStoredToken();
 
+  const multipart = body instanceof FormData;
   const requestHeaders = new Headers(headers);
-  if (body !== undefined && !requestHeaders.has("Content-Type")) {
+  if (!multipart && body !== undefined && !requestHeaders.has("Content-Type")) {
     requestHeaders.set("Content-Type", "application/json");
   }
   if (authToken) {
@@ -121,7 +122,7 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
     response = await fetch(`${API_BASE_URL}${path}`, {
       ...rest,
       headers: requestHeaders,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: multipart ? body : body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
     throw new ApiError(

@@ -1,3 +1,4 @@
+import { ImportRab } from "./features/planning/ImportRab";
 import { Materials } from "./features/planning/Materials";
 import { Geography } from "./features/planning/Geography";
 import { Overview } from "./features/planning/Projects";
@@ -120,9 +121,12 @@ const routeGeography = createRoute({getParentRoute:()=>root,path:"/geo",componen
 
 const routeMaterials = createRoute({getParentRoute:()=>root,path:"/materials",component:Materials});
 
+const routeImportRab = createRoute({getParentRoute:()=>root,path:"/rab",component:ImportRab});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
+    routeImportRab,
     routeMaterials,
     routeGeography,
     routeProjects,

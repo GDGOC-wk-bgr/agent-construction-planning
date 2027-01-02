@@ -9,7 +9,7 @@ export function Materials(){
  const [editing,edit]=useState<Requirement|null|undefined>(undefined),[q,search]=useState('')
  const items=list.data?.filter(m=>(m.name+' '+m.category).toLowerCase().includes(q.toLowerCase()))
  return <Screen id="materials" title="Kebutuhan material" subtitle="Catat kebutuhan, spesifikasi teknis, dan estimasi biaya." actions={canWrite&&<button className="tm-btn tm-btn-primary" onClick={()=>edit(null)}>Tambah material</button>}>
- <div className="plan-line"><label>Cari material atau kategori<input type="search" value={q} onChange={e=>search(e.target.value)}/></label></div>
+ <div className="plan-line"><a href="#/rab">Impor RAB / templat CSV</a><label>Cari material atau kategori<input type="search" value={q} onChange={e=>search(e.target.value)}/></label></div>
  {list.status}{editing===undefined&&a.feedback}
  {items?.length===0&&<p className="plan-info">{q?'Tidak ada material yang sesuai.':'Belum ada kebutuhan material.'}</p>}
  {items?.map(m=><article className="plan-panel plan-stack" key={m.id}><div className="plan-head"><div><h2>{m.name}</h2><small>{m.category} · {m.function_purpose||'Fungsi belum diisi'}</small></div><TrustLabel status={toFeTrustState(m.trust_label)}/></div>

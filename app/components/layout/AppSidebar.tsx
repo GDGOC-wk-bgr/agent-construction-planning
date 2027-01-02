@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import {
   Activity,
+  FileUp,
   MapPin,
   Building2,
   CheckCircle2,
@@ -90,6 +91,7 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         href: "#/materials",
       },
       {id:"geo",label:"Profil geografis",href:"#/geo",icon:<MapPin size={16} strokeWidth={1.75} aria-hidden="true"/>},
+      {id:"rab",label:"Impor RAB",href:"#/rab",icon:<FileUp size={16} strokeWidth={1.75} aria-hidden="true"/>},
     ],
   },
   {
