@@ -18,6 +18,7 @@ import {
   getStoredProjectId,
   setStoredProjectId,
 } from "./client";
+import { LogOut } from "lucide-react";
 import { SignIn } from "../../features/planning/SignIn";
 export interface BackendUser {
   id: string;
@@ -192,13 +193,17 @@ export function SessionControls() {
           ))}
         </select>
       )}
+      <span className="plan-avatar" aria-hidden="true">
+        {user.full_name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
+      </span>
       <button
         type="button"
-        className="tm-btn tm-btn-secondary tm-btn-sm"
+        aria-label="Keluar"
+        className="tm-btn tm-btn-ghost tm-btn-sm session-exit"
         title={user.email}
         onClick={logout}
       >
-        Keluar
+        <LogOut size={16} aria-hidden="true" /> <span>Keluar</span>
       </button>
     </div>
   );

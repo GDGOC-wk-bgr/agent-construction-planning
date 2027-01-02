@@ -1,5 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { Plus, ArrowRight, MapPin } from "lucide-react";
+import {
+  Plus, ArrowRight, MapPin, ArrowUpRight, Clock3, Wallet,
+  FolderKanban, Search, TriangleAlert, ClipboardCheck, ReceiptText,
+} from "lucide-react";
 import { apiRequest } from "../../lib/api/client";
 import type { BackendProject } from "../../lib/api/BackendSessionContext";
 import { formatDateTimeWIB } from "../../lib/format";
@@ -189,10 +192,10 @@ function ProjectCard({ project: p }: { project: BackendProject }) {
   const { select, activeProjectId } = useProject(),
     { data: s, status } = useData<Summary>("/projects/" + p.id + "/summary");
   return (
-    <article className={"plan-panel plan-stack " + (p.id === activeProjectId ? "selected" : "")}>
+    <article className={"plan-panel plan-stack project-card " + (p.id === activeProjectId ? "selected" : "")}>
       <div className="plan-head">
-        <h3>{p.name}</h3>
-        <span className="plan-pill">{statuses[p.status] || p.status}</span>
+        <h3><FolderKanban size={18} aria-hidden="true" /> {p.name}</h3>
+        <span className="plan-pill" data-state={p.status}>{statuses[p.status] || p.status}</span>
       </div>
       <p className="plan-muted">
         <MapPin size={14} /> {p.location?.address || "Lokasi belum diisi"} · {p.project_type}
@@ -254,6 +257,22 @@ export function Projects({ home = false }: { home?: boolean }) {
         " · " +
         new Date().toLocaleDateString("id-ID", { dateStyle: "long" })
       }
+      overview={home && (
+        <div className="workspace-totals">
+          <div>
+            <span><FolderKanban size={16} aria-hidden="true" /> Proyek aktif</span>
+            <strong>{active.length}</strong>
+          </div>
+          <div>
+            <span><Wallet size={16} aria-hidden="true" /> Anggaran proyek aktif</span>
+            <strong>
+              {active.length && active.every((p) => p.total_budget != null)
+                ? money(active.reduce((a, p) => a + Number(p.total_budget), 0))
+                : "—"}
+            </strong>
+          </div>
+        </div>
+      )}
       actions={
         !create && (
           <button className="tm-btn tm-btn-primary" onClick={() => setCreate(true)}>
@@ -264,48 +283,50 @@ export function Projects({ home = false }: { home?: boolean }) {
       }
     >
       {create && <Wizard close={() => setCreate(false)} />}
-      {home && (
-        <>
-          <Metrics
-            items={{
-              "Proyek aktif": active.length,
-              "Anggaran proyek aktif":
-                active.length && active.every((p) => p.total_budget != null)
-                  ? money(active.reduce((a, p) => a + Number(p.total_budget), 0))
-                  : "—",
-            }}
-          />
-          {project && (
-            <section className="plan-panel plan-stack">
-              <div className="plan-head">
-                <h2>{project.name}</h2>
-                <a href="#/project">Ringkasan proyek</a>
+      {home && project && (
+        <div className="workspace-focus">
+          <section className="plan-panel focus-project">
+            <div className="plan-head">
+              <span className="plan-pill" data-state={project.status}>
+                {statuses[project.status] || project.status}
+              </span>
+              <a href="#/project">Ringkasan proyek <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
+            <h2>{project.name}</h2>
+            <p className="plan-muted">
+              <MapPin size={14} aria-hidden="true" /> {project.location?.address || "Lokasi belum diisi"} · {project.project_type}
+            </p>
+            {summary.status}
+            <dl className="plan-details focus-facts">
+              <div>
+                <dt><ReceiptText size={16} aria-hidden="true" /> Realisasi</dt>
+                <dd>{money(summary.data?.actual_amount)}</dd>
               </div>
-              {summary.status}
-              <Details
-                data={{
-                  Realisasi: money(summary.data?.actual_amount),
-                  "Risiko terbuka": summary.data?.open_risk_alerts_count,
-                  "Menunggu persetujuan": summary.data?.pending_approvals_count,
-                }}
-              />
-              <h3>Aktivitas terbaru</h3>
-              {recent.status}
-              {recent.data?.map((log) => (
-                <div className="plan-head" key={log.id}>
-                  <span>
-                    {log.action} · {log.outcome}
-                  </span>
-                  <small>{formatDateTimeWIB(log.created_at)}</small>
-                </div>
-              ))}
-              {recent.data?.length === 0 && <p>Belum ada aktivitas.</p>}
-            </section>
-          )}
-        </>
+              <div>
+                <dt><TriangleAlert size={16} aria-hidden="true" /> Risiko terbuka</dt>
+                <dd>{summary.data?.open_risk_alerts_count ?? "Belum tersedia"}</dd>
+              </div>
+              <div>
+                <dt><ClipboardCheck size={16} aria-hidden="true" /> Menunggu persetujuan</dt>
+                <dd>{summary.data?.pending_approvals_count ?? "Belum tersedia"}</dd>
+              </div>
+            </dl>
+          </section>
+          <section className="plan-panel focus-activity">
+            <h2><Clock3 size={18} aria-hidden="true" /> Aktivitas terbaru</h2>
+            {recent.status}
+            {recent.data?.map((log) => (
+              <div className="workspace-event" key={log.id}>
+                <span>{log.action} · {log.outcome}</span>
+                <small>{formatDateTimeWIB(log.created_at)}</small>
+              </div>
+            ))}
+            {recent.data?.length === 0 && <p className="plan-muted">Belum ada aktivitas.</p>}
+          </section>
+        </div>
       )}
-      <div className="plan-head">
-        <h2>Daftar proyek ({list.length})</h2>
+      <div className="plan-head project-list-heading">
+        <h2>Daftar proyek <span>({list.length})</span></h2>
         <details>
           <summary>Buat ruang kerja</summary>
           <form
@@ -333,10 +354,13 @@ export function Projects({ home = false }: { home?: boolean }) {
           </form>
         </details>
       </div>
-      <div className="plan-line">
+      <div className="project-filters">
         <label>
           Cari proyek
-          <input type="search" value={q} onChange={(e) => filter(e.target.value)} />
+          <span className="project-search">
+            <Search size={16} aria-hidden="true" />
+            <input type="search" placeholder="Nama proyek" value={q} onChange={(e) => filter(e.target.value)} />
+          </span>
         </label>
         <label>
           Status
@@ -360,11 +384,11 @@ export function Projects({ home = false }: { home?: boolean }) {
         </label>
         <label>
           Min. anggaran
-          <input type="number" min="0" value={min} onChange={(e) => setMin(e.target.value)} />
+          <input type="number" min="0" placeholder="Rp" value={min} onChange={(e) => setMin(e.target.value)} />
         </label>
         <label>
           Maks. anggaran
-          <input type="number" min="0" value={max} onChange={(e) => setMax(e.target.value)} />
+          <input type="number" min="0" placeholder="Rp" value={max} onChange={(e) => setMax(e.target.value)} />
         </label>
       </div>
       <div className="plan-grid">
@@ -373,7 +397,8 @@ export function Projects({ home = false }: { home?: boolean }) {
         ))}
       </div>
       {!list.length && (
-        <p className="plan-info">
+        <p className="project-empty">
+          <FolderKanban size={26} aria-hidden="true" />
           {projects.length
             ? "Tidak ada hasil. Ubah filter proyek."
             : "Buat proyek pertama untuk mulai menyusun kebutuhan."}

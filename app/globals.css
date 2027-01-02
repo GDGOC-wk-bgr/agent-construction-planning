@@ -1,25 +1,23 @@
 :root {
-  /* Brand & Accent */
-  --tm-brand-900: #14283f;
-  --tm-brand-700: #1d4f91;
-  --tm-primary-600: #2056ce;
-  --tm-primary-hover: #1949ad;
-  --tm-primary-50: #eaf2ff;
-  --tm-teal-700: #0f766e;
-
-  /* Surfaces & Borders (WCAG verified) */
-  --tm-app-bg: #f3f6fa;
-  --tm-surface: #ffffff;
-  --tm-surface-muted: #f8fafc;
-  --tm-border: #dce5ef;
-  --tm-border-control: #7e8fa3; /* 3.31:1 on #ffffff (WCAG 1.4.11 PASS) */
-  --tm-border-strong: #5b6d82;
-
-  /* Typography (WCAG AA >= 4.5:1 verified on white, app-bg, primary-50) */
-  --tm-text-primary: #0f172a;
-  --tm-text-body: #1e293b;
-  --tm-text-secondary: #475569; /* 6.73:1 on #eaf2ff, 6.99:1 on #f3f6fa */
-  --tm-text-muted: #475569;
+  /* Shared palette for procurement, planning and monitoring */
+  --tm-brand-900: #172326;
+  --tm-brand-700: #99401d;
+  --tm-primary-600: #b84212;
+  --tm-primary-hover: #96320a;
+  --tm-primary-50: #fff2e9;
+  --tm-teal-700: #126b60;
+  --tm-accent: #ff8049;
+  --tm-canvas: #f6f2e9;
+  --tm-app-bg: #f6f7f5;
+  --tm-surface: #fff;
+  --tm-surface-muted: #f5f6f4;
+  --tm-border: #dfe3df;
+  --tm-border-control: #929c99;
+  --tm-border-strong: #5e6a6b;
+  --tm-text-primary: #182326;
+  --tm-text-body: #273439;
+  --tm-text-secondary: #566364;
+  --tm-text-muted: #5d696b;
 
   /* Fluid Typography Scale */
   --tm-text-h1: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
@@ -39,9 +37,9 @@
   --tm-danger-text: #b91c1c; /* 5.91:1 on #fef2f2 */
   --tm-danger-border: #f87171;
 
-  --tm-info-bg: #eff6ff;
-  --tm-info-text: #1d4ed8; /* 6.16:1 on #eff6ff */
-  --tm-info-border: #93c5fd;
+  --tm-info-bg: #eef4f4;
+  --tm-info-text: #285354;
+  --tm-info-border: #93baba;
 
   --tm-neutral-bg: #f1f5f9;
   --tm-neutral-text: #334155;
@@ -70,7 +68,7 @@
   --tm-duration-base: 200ms;
 
   /* Layout */
-  --tm-sidebar-width: 256px;
+  --tm-sidebar-width: 242px;
   --tm-sidebar-collapsed-width: 72px;
   --tm-topbar-height: 64px;
 }
@@ -87,7 +85,7 @@ body {
   padding: 0;
   background-color: var(--tm-app-bg);
   color: var(--tm-text-body);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -332,16 +330,7 @@ textarea:focus-visible {
   font-weight: 600;
 }
 
-.tm-nav-link[data-active="true"]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 7px;
-  bottom: 7px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background-color: var(--tm-primary-600);
-}
+
 
 .tm-nav-link[aria-disabled="true"] {
   opacity: 0.68;
@@ -391,8 +380,9 @@ textarea:focus-visible {
   justify-content: center;
   gap: 6px;
   border-radius: 9px;
+  font-family: inherit;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 20px;
   border: 1px solid transparent;
   transition: background-color var(--tm-duration-fast) var(--tm-ease),
@@ -428,12 +418,12 @@ textarea:focus-visible {
 }
 
 .tm-btn-primary {
-  background-color: var(--tm-primary-600);
-  color: #ffffff;
+  background-color: var(--tm-accent);
+  color: #261b14;
 }
 
 .tm-btn-primary:hover:not(:disabled) {
-  background-color: var(--tm-primary-hover);
+  background-color: #ff985f;
 }
 
 .tm-btn-secondary {
@@ -487,7 +477,7 @@ textarea:focus-visible {
 
 .tm-card[data-interactive="true"]:hover {
   border-color: var(--tm-border-control);
-  background-color: #fcfdff;
+  background-color: #fcfcf9;
 }
 
 .tm-card[data-selected="true"] {

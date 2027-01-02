@@ -74,9 +74,10 @@
   font-weight: 400;
   color: var(--tm-text-primary);
   background: white;
-  border: 1px solid var(--tm-border-control);
-  border-radius: 8px;
-  padding: 9px 10px;
+  border: 1px solid #c1c9c6;
+  border-radius: 9px;
+  padding: 9px 12px;
+  transition: border-color 150ms, box-shadow 150ms;
   min-height: 40px;
 }
 .plan input[type="radio"],
@@ -127,89 +128,22 @@
   margin: 10vh auto;
   max-width: 520px;
 }
-.tm-auth {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) 1.05fr;
-  min-height: 100dvh;
-  background: #fff;
-}
-.auth-brand {
-  background: var(--tm-brand-900);
-  color: white;
-  padding: clamp(28px, 6vw, 112px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 36px;
-}
-.auth-brand strong {
-  font-size: 23px;
-}
-.auth-brand svg:last-child {
-  max-height: 24vh;
-  color: #8ababf;
-}
-.auth-brand h1 {
-  max-width: 18ch;
-  font-size: clamp(28px, 3.4vw, 56px);
-  margin-bottom: 22px;
-}
-.auth-brand p {
-  color: #c7d7ea;
-  font-size: 16px;
-  max-width: 46ch;
-}
-.plan-kicker,
-.auth-brand .plan-kicker {
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #79e4cf;
-  margin-bottom: 12px;
-}
-.auth-body {
-  display: grid;
-  place-items: center;
-  padding: 32px 20px;
-}
-.auth-body form {
-  width: min(100%, 410px);
-}
-.auth-body .tm-btn {
-  min-height: 44px;
-}
 @media (max-width: 760px) {
-  .tm-auth {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-  }
-  .auth-brand {
-    padding: 18px 24px;
-  }
-  .auth-brand > div,
-  .auth-brand > svg {
-    display: none;
-  }
-  .auth-body {
-    align-items: start;
-  }
   .plan-session select {
     width: 106px;
-  }
-  .tm-topbar:has(.plan-session) > div:first-child {
-    flex-shrink: 1;
   }
   .tm-topbar:has(.plan-session) .tm-mobile-menu-btn span {
     display: none;
   }
 }
+
 .plan-panel {
   min-width: 0;
   padding: clamp(15px, 2vw, 24px);
   background: white;
   border: 1px solid var(--tm-border);
-  border-radius: 14px;
+  border-radius: 16px;
+  box-shadow: 0 2px 3px rgb(23 35 38 / 3%);
 }
 .plan-grid,
 .plan-metrics,
@@ -324,12 +258,5 @@
   }
   .tm-topbar:has(.plan-session) > div:first-child > span {
     display: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .tm-auth {
-    height: 100dvh;
-    overflow-y: auto;
   }
 }

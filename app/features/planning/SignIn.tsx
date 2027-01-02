@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { Building2, HardHat, House, ArrowRight } from "lucide-react";
+import { Wordmark } from "../../components/layout/Wordmark";
+import { HardHat, House, ArrowRight } from "lucide-react";
 import { apiRequest, setStoredToken, getApiErrorMessage } from "../../lib/api/client";
 
 export function SignIn({ onSuccess }: { onSuccess: () => void }) {
@@ -41,28 +42,27 @@ export function SignIn({ onSuccess }: { onSuccess: () => void }) {
   return (
     <main className="tm-auth plan">
       <section className="auth-brand">
-        <strong className="plan-line">
-          <Building2 /> TenderMate
-        </strong>
-        <div>
+        <Wordmark />
+        <div className="auth-intro">
           <p className="plan-kicker">Pengadaan konstruksi</p>
           <h1>Dari kebutuhan material hingga keputusan pembelian.</h1>
-          <p>
-            Bandingkan penawaran, telusuri bukti, dan pantau anggaran proyek dalam satu ruang kerja.
-          </p>
+          <p>Bandingkan penawaran, telusuri bukti, dan pantau anggaran proyek dalam satu ruang kerja.</p>
         </div>
-        <svg viewBox="0 0 400 155" aria-hidden="true" stroke="currentColor" fill="none">
-          <path d="M0 150H400M32 150V78L126 19L219 78V150M126 19H258L362 78V150M219 78H362M95 150V93H152V150M239 98H338V130H239ZM288 98V130M15 88L126 16H260L380 88M126 0V155M0 78H400M48 64V150M204 64V150" />
-        </svg>
+        <div className="site-art" aria-hidden="true" />
       </section>
       <section className="auth-body">
         <form className="plan-stack" onSubmit={submit}>
-          <h1>{register ? "Buat akun" : "Masuk ke TenderMate"}</h1>
+          <header>
+            <h1>{register ? "Buat akun" : "Masuk ke TenderMate"}</h1>
+            <p className="plan-muted">
+              {register ? "Isi data untuk membuat ruang kerja Anda." : "Gunakan email dan kata sandi akun Anda."}
+            </p>
+          </header>
           {register && (
             <>
               <label>
                 Nama lengkap
-                <input required name="name" maxLength={255} autoComplete="name" />
+                <input required name="name" maxLength={255} autoComplete="name" placeholder="Nama lengkap Anda" />
               </label>
               <fieldset>
                 <legend>Bagaimana Anda menggunakan TenderMate?</legend>
@@ -83,12 +83,13 @@ export function SignIn({ onSuccess }: { onSuccess: () => void }) {
           )}
           <label>
             Email
-            <input name="email" type="email" required autoComplete="email" maxLength={255} />
+            <input name="email" type="email" required autoComplete="email" placeholder="nama@contoh.com" maxLength={255} />
           </label>
           <label>
             Kata sandi
             <input
               name="password"
+              placeholder="Masukkan kata sandi"
               type="password"
               required
               minLength={register ? 6 : 1}
