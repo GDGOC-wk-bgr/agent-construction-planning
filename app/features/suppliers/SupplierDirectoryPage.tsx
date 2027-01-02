@@ -89,7 +89,7 @@ export function SupplierDirectoryPage() {
                 </Button>
               </div>
               <p className="tm-action-note">
-                Menampilkan tautan sumber &amp; waktu ambil (FR-23), dengan fallback otomatis ke direktori internal bila penyedia gagal.
+                Menampilkan tautan sumber &amp; waktu ambil, dengan fallback otomatis ke direktori internal bila penyedia gagal.
               </p>
             </div>
           ) : undefined

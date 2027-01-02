@@ -219,7 +219,7 @@ export function SupplierFormDrawer({
           <SectionHeading
             step="3"
             title="Kontak & Alamat"
-            note="Disarankan agar bisa langsung dipilih saat pengiriman RFQ (FR-24)."
+            note="Disarankan agar bisa langsung dipilih saat pengiriman RFQ."
           />
 
           <div className="tm-field">
