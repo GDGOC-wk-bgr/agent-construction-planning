@@ -47,7 +47,7 @@ export function AppTopbar({
           </button>
         )}
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, overflow: "hidden" }}>
+        <div className="topbar-path">
           {breadcrumbs && breadcrumbs.length > 0 ? (
             <nav aria-label="Breadcrumb" style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13 }}>
               {breadcrumbs.map((crumb, index) => {
@@ -71,6 +71,7 @@ export function AppTopbar({
             </nav>
           ) : (
             <span
+              className="topbar-title"
               style={{
                 color: "var(--tm-brand-900)",
                 fontSize: 13.5,
