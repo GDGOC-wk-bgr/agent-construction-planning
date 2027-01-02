@@ -1,5 +1,5 @@
 "use client"
-import {createContext,useContext,useState,useEffect,useCallback,useRef,type ReactNode} from 'react'
+import {Fragment,createContext,useContext,useState,useEffect,useCallback,useRef,type ReactNode} from 'react'
 import {apiRequest,ApiError,getApiErrorMessage,getStoredToken,setStoredToken,getStoredProjectId,setStoredProjectId} from './client'
 import {SignIn} from '../../features/planning/SignIn'
 export interface BackendUser { id:string; email:string; full_name:string; persona:'HOMEOWNER'|'CONTRACTOR' }
@@ -33,7 +33,7 @@ export function BackendSessionProvider({children}:{children:ReactNode}){
  if(error)return <div className="plan-state"><p role="alert">{error}</p><button className="tm-btn tm-btn-primary" onClick={()=>reload()}>Coba lagi</button> <button className="tm-btn tm-btn-secondary" onClick={logout}>Keluar</button></div>
  if(!data)return <SignIn onSuccess={()=>{setLoading(true);void reload()}}/>
  function select(next:string){if(data?.projects.some(p=>p.id===next)){setStoredProjectId(next);setId(next)}}
- return <Context.Provider value={{...data,activeProjectId:id,isConnected:true,isConnecting:false,select,reload,logout}}><div key={data.user.id+id}>{children}</div></Context.Provider>
+ return <Context.Provider value={{...data,activeProjectId:id,isConnected:true,isConnecting:false,select,reload,logout}}><Fragment key={data.user.id+id}>{children}</Fragment></Context.Provider>
 }
 export function SessionControls(){
  const {user,projects,activeProjectId,select,logout}=useBackendSession()

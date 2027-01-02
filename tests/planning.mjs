@@ -1,0 +1,154 @@
+// Browser tests use simulated API responses only. Run against a production build.
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome', headless:true})
+const origin='http://127.0.0.1:3000'
+const date='2026-12-30T01:02:00Z'
+const user={id:'user',full_name:'Rani',persona:'CONTRACTOR',email:'rani@example.test'}
+const project={id:'p',name:'Renovasi simulasi',project_type:'Renovasi',status:'ACTIVE',total_budget:'1000000',current_user_role:'OWNER',location:{address:'Bogor'},updated_at:date}
+const viewer={...project,id:'viewer',name:'Proyek baca',current_user_role:'VIEWER'}
+const material={id:'m',name:'Semen PCC',category:'Semen',unit:'sak',quantity:200,estimated_unit_price:'58000',required_specs:{summary:'PCC'},constraints:{},trust_label:'USER_PROVIDED',updated_at:date}
+const candidate={...material,id:'c',standards:['SNI'],tests:[],missing_critical_fields:['material_tests'],specifications:{},source_ref:'Dokumen contoh',trust_label:'SUPPLIER_CLAIM'}
+const approval={id:'approval',agent_action_id:'a',required_role:'OWNER',action_type:'Draf RFQ',data_version:4,status:'PENDING',reason:'Tinjau simulasi',expires_at:'2090-01-01T00:00:00Z',cost_impact:'800000',payload:{jumlah:200}}
+const offer={item_id:'one',supplier_name:'Simulasi Utara',unit:'sak',eligible:true,subtotal:11600000,delivery_cost:200000,additional_cost:0,total_landed_cost:11800000,delivery_days:4,warranty_months:0,comparable_unit:true,disqualification_reasons:[],unknown_cost_components:[],trust_label:'SUPPLIER_CLAIM'}
+const recommendations=['Lolos','Gagal','Kurang'].map((label,i)=>({id:label,material_requirement_id:'m',evaluation_id:label,status:i===2?'NEEDS_REVIEW':'GENERATED',rationale:'Penilaian '+label,evidence_refs:['Bukti simulasi'],created_at:date,risks:[],data_version:1,evaluation:{material_id:'c',is_eligible:i!==1,eligibility_failures:i===1?['Standar tidak sesuai']:[],unknown_fields:i===2?['soil_condition']:[],total_score:90-i,score_quality:90,score_cost:90,score_geo:90,score_availability:90,score_warranty:90,weights_used:{quality:0.35,geo:0.25,cost:0.2,availability:0.1,warranty:0.1}}}))
+const errors=[]
+try{
+const page=await browser.newPage({viewport:{width:1440,height:900}})
+page.setDefaultTimeout(8000)
+page.on('pageerror',e=>errors.push(e.message))
+let projects=[project,viewer], confirmed=0, decision, geo, rev=0
+await page.route('**/api/v1/**',async route=>{
+ const req=route.request(),path=new URL(req.url()).pathname.split('/api/v1')[1],method=req.method()
+ const ok=json=>route.fulfill({json})
+ if(method==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':origin,'access-control-allow-headers':'*','access-control-allow-methods':'*'}})
+ if(path==='/auth/register'||path==='/auth/login'){
+  if(path==='/auth/register')user.persona=req.postDataJSON().persona
+  return ok({access_token:'simulated',user})
+ }
+ if(req.headers().authorization!=='Bearer simulated')return route.fulfill({status:401,json:{detail:'Sesi tidak sah'}})
+ if(path==='/auth/me')return ok({user,workspaces:[]})
+ if(path==='/projects'&&method==='POST'){
+ const added={...project,...req.postDataJSON(),id:'new'};projects.push(added);return ok(added)
+ }
+ if(path==='/projects')return ok(projects)
+ if(path==='/materials/catalog')return ok([candidate])
+ const resource=path.split('/').slice(3).join('/')
+ if(resource==='summary')return ok({actual_amount:0,remaining_budget:1000000,committed_amount:0,open_risk_alerts_count:1,pending_approvals_count:1,material_requirements_count:1})
+ if(resource==='rab/preview-csv'){
+ if(!req.postData()?.includes('Semen'))errors.push('missing CSV')
+ return ok({valid_count:1,total_rows:1,valid_rows:[{...material,row_number:1}],errors:[]})
+ }
+ if(resource==='rab/confirm'){confirmed++;return ok({created_count:1})}
+ if(resource==='materials')return ok([material])
+ if(resource==='geo/profile'){geo={...req.postDataJSON(),id:'v'+(++rev),retrieved_at:date};return ok(geo)}
+ if(resource==='geo')return ok({location:project.location,profile:geo||null,missing_attributes:geo?[]:['soil_condition']})
+ if(resource==='recommendations')return ok(recommendations)
+ if(resource==='budget')return ok({total_baseline:1000000,total_actual:200000,total_committed:0,remaining_budget:800000,forecast_total:200000,variance_total:-800000,items:[{id:'b',item_name:'Semen',category:'Semen'}]})
+ if(resource==='approvals')return ok([approval])
+ if(resource==='approvals/approval/decision'){decision=req.postDataJSON();approval.status=decision.decision;return ok(approval)}
+ if(resource==='audit-logs')return ok([{id:'log',action:'SIMULASI',trigger:'USER',entity_id:'a',outcome:'OK',details:{},created_at:date}])
+ if(resource==='reports/export')return ok({project:projects.find(p=>p.id===path.split('/')[2]),exported_at:date,recommendations,geo_profile:geo})
+ if(resource==='comparisons/suppliers')return ok({eligible_offers:[offer,{...offer,item_id:'two',supplier_name:'Simulasi Selatan'}],ineligible_offers:[],notes:[]})
+ if(['members','agent/actions','documents','transactions'].includes(resource))return ok([])
+ errors.push(method+' '+path);return route.fulfill({status:404,json:{detail:'Unexpected request'}})
+})
+const button=name=>page.getByRole('button',{name,exact:true})
+const label=name=>page.getByLabel(name,{exact:true})
+const visible=async t=>page.getByText(t,{exact:true}).first().waitFor()
+const go=async path=>{await page.goto(origin+'/#/'+path);await page.waitForURL('**/#/'+path)}
+await page.goto(origin)
+await button('Belum punya akun? Daftar').click()
+await label('Nama lengkap').fill('Rani')
+await page.getByRole('radio',{name:'Kontraktor'}).check()
+await page.locator('input[name=password]').fill('simulasi123')
+await button('Daftar').click()
+assert.equal(await page.locator('input[name=email]').evaluate(el=>el.validity.valueMissing),true)
+await label('Email').fill(user.email)
+await button('Daftar').click()
+await visible('Halo, Rani')
+assert.equal(user.persona,'CONTRACTOR')
+await label('Proyek aktif').selectOption('viewer')
+await go('materials')
+await visible('Mode baca. Hubungi pemilik proyek untuk mengubah data.')
+assert.equal(await button('Tambah material').count(),0)
+await label('Proyek aktif').selectOption('p')
+await button('Tambah material').click()
+await page.locator('input[name=quantity]').fill('-1')
+assert.equal(await page.locator('input[name=quantity]').evaluate(el=>el.validity.rangeUnderflow),true)
+await page.keyboard.press('Escape')
+await go('projects')
+await button('Buat proyek').click()
+await label('Nama proyek').fill('Rumah data simulasi')
+await button('Lanjut').click()
+await label('Alamat').fill('Bogor')
+await button('Simpan draf & tutup').click()
+await page.reload()
+await button('Lanjutkan draf').click()
+assert.equal(await label('Alamat').inputValue(),'Bogor')
+await button('Lanjut').click()
+await label('Total anggaran (Rp)').fill('1000000')
+await button('Lanjut').click()
+await page.locator('form').filter({hasText:'Tinjau proyek'}).getByRole('button',{name:'Buat proyek'}).click()
+await visible('Anggota proyek')
+console.log('UJI-01 role, validasi, switcher dan draf OK')
+await go('rab')
+await page.locator('input[type=file]').setInputFiles({name:'data.csv',mimeType:'text/csv',buffer:Buffer.from('Nama,Kategori,Jumlah,Satuan\nSemen,Semen,200,sak')})
+await button('Periksa & pratinjau').click()
+await visible('3. Pratinjau · 1 dari 1 baris valid')
+assert.equal(confirmed,0)
+await button('Konfirmasi impor 1 material').click()
+await visible('Lihat material')
+assert.equal(confirmed,1)
+await go('geo')
+await visible('Perbarui data lingkungan')
+await page.getByText('Perbarui data lingkungan').click()
+await label('Sumber koreksi').fill('Survei simulasi')
+await label('Kondisi tanah').fill('Lempung')
+await button('Simpan profil').click()
+await visible('Lempung')
+await go('catalog')
+await visible('Klaim Supplier')
+await go('eligibility')
+await visible('Gagal');await visible('Kurang bukti');await visible('Lolos')
+await go('recommendations')
+await visible('90 / 100');await visible('Skor belum tersedia')
+assert.equal(await page.getByText('Penilaian Gagal').count(),0)
+assert.equal(await page.getByText('88 / 100').count(),0)
+console.log('UJI-02 bukti, koreksi, status dan skor OK')
+await go('comparison')
+await visible('Simulasi Selatan')
+await button('Buat Rencana Pengadaan').click()
+await page.getByRole('dialog').first().waitFor()
+await page.keyboard.press('Escape')
+await go('budget')
+await visible('Riwayat transaksi')
+await go('reports')
+const download=page.waitForEvent('download')
+await button('Unduh laporan').click()
+assert.match((await download).suggestedFilename(),/recommendations.*csv/)
+console.log('UJI-03 impor, dua penawaran, rencana, biaya dan ekspor OK')
+await go('approvals')
+await visible('Draf RFQ')
+for(const width of [375,768,1440]){
+ await page.setViewportSize({width,height:900})
+ await button('Tolak').waitFor()
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Layout melebihi viewport '+width)
+}
+await button('Tolak').click()
+await page.getByRole('dialog').locator('textarea').fill('Periksa kembali harga')
+await button('Konfirmasi keputusan').click()
+await visible('Keputusan dicatat.')
+assert.equal(decision.current_data_version,4)
+assert.equal(decision.decision,'REJECTED')
+await go('activity')
+await visible('SIMULASI')
+await button('Keluar').click()
+await visible('Masuk ke TenderMate')
+await label('Email').fill(user.email)
+await page.locator('input[name=password]').fill('simulasi123')
+await button('Masuk').click()
+await visible('Halo, Rani')
+assert.deepEqual(errors,[])
+console.log('UJI-04 tampilan, keputusan dan login OK')
+} finally {await browser.close()}
