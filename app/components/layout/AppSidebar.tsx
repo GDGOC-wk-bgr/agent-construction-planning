@@ -121,7 +121,7 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         id: "activity",
         label: "Aktivitas Agent",
         icon: <ListChecks size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/activity",
       },
     ],
   },
