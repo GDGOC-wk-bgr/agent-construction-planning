@@ -1,5 +1,7 @@
 "use client";
 
+import { revealActiveTab } from "../../../components/ui/revealActiveTab";
+
 export interface SubNavTab {
   id: string;
   label: string;
@@ -38,6 +40,7 @@ export function ProjectSubNav({ activeId }: { activeId: string }) {
         return (
           <a
             key={tab.id}
+            ref={isActive ? revealActiveTab : undefined}
             href={tab.href}
             className="tm-subnav-link"
             data-active={isActive ? "true" : "false"}

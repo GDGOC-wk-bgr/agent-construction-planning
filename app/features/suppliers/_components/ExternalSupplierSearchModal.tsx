@@ -110,7 +110,7 @@ export function ExternalSupplierSearchModal({
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <form onSubmit={handleSearch} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="tm-form-pair">
             <div className="tm-field">
               <label htmlFor="tm-ext-query" className="tm-label">
                 Kata Kunci Material / Supplier

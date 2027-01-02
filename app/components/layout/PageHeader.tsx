@@ -38,18 +38,7 @@ export function PageHeader({ title, subtitle, actions }: PageHeaderProps) {
       </div>
 
       {actions && (
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "flex-end",
-            gap: 8,
-            flexShrink: 0,
-          }}
-        >
-          {actions}
-        </div>
+        <div className="tm-header-actions">{actions}</div>
       )}
     </div>
   );

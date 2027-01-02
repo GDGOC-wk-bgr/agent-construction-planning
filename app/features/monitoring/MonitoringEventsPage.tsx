@@ -163,7 +163,7 @@ export function MonitoringEventsPage() {
         searchValue={search}
         onSearchChange={setSearch}
         searchLabel="Cari Peristiwa"
-        searchPlaceholder="Cari ID peristiwa, objek, sumber, atau aturan..."
+        searchPlaceholder="ID, objek, atau sumber"
       >
         <div className="tm-field" style={{ minWidth: 240 }}>
           <label htmlFor="tm-event-type-filter" className="tm-label">

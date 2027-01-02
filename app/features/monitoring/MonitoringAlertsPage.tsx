@@ -200,7 +200,7 @@ export function MonitoringAlertsPage() {
         searchValue={search}
         onSearchChange={setSearch}
         searchLabel="Cari Peringatan"
-        searchPlaceholder="Cari judul, dampak, proyek, atau bukti..."
+        searchPlaceholder="Judul, proyek, bukti"
       >
         <div className="tm-field" style={{ minWidth: 170 }}>
           <label htmlFor="tm-alert-severity" className="tm-label">

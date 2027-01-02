@@ -293,7 +293,7 @@ export function MonitoringToolsPage() {
             />
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="tm-form-pair">
             <div className="tm-field">
               <label htmlFor="tm-tool-sup" className="tm-label">
                 Pemasok
@@ -320,7 +320,7 @@ export function MonitoringToolsPage() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="tm-form-pair">
             <div className="tm-field">
               <label htmlFor="tm-tool-qty" className="tm-label">
                 Kuantitas

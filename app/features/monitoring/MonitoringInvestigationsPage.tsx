@@ -172,7 +172,7 @@ export function MonitoringInvestigationsPage() {
             />
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="tm-form-pair">
             <div className="tm-field">
               <label htmlFor="tm-inv-qty" className="tm-label">
                 Jumlah Kebutuhan
@@ -201,7 +201,7 @@ export function MonitoringInvestigationsPage() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="tm-form-pair">
             <div className="tm-field">
               <label htmlFor="tm-inv-old" className="tm-label">
                 Harga Satuan Lama
