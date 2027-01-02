@@ -4,7 +4,6 @@ import { useState } from "react";
 import { AlertTriangle, ExternalLink, Search } from "lucide-react";
 import {
   Button,
-  Checkbox,
   CustomSelect,
   Modal,
   StatusBadge,
@@ -26,7 +25,7 @@ export interface ExternalSupplierSearchModalProps {
 const PROVIDER_OPTIONS = [
   {
     value: "katalog-bina-konstruksi",
-    label: "Katalog Bina Konstruksi (Simulasi Berizin)",
+    label: "Katalog Bina Konstruksi",
   },
   {
     value: "",
@@ -42,7 +41,6 @@ export function ExternalSupplierSearchModal({
   const [query, setQuery] = useState("Semen");
   const [area, setArea] = useState("Bogor");
   const [providerId, setProviderId] = useState("katalog-bina-konstruksi");
-  const [simulateDown, setSimulateDown] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,7 +62,7 @@ export function ExternalSupplierSearchModal({
         query,
         area: area.trim() || null,
         provider_id: providerId || null,
-        simulate_provider_down: simulateDown,
+        simulate_provider_down: false,
       });
       setResults(res.results);
       setFallbackUsed(res.fallbackUsed);
@@ -86,7 +84,7 @@ export function ExternalSupplierSearchModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Pencarian Supplier Eksternal (FR-23)"
+      title="Pencarian Supplier Eksternal"
       description="Menampilkan tautan sumber dan waktu pengambilan data. Bila penyedia eksternal gagal, sistem otomatis fallback ke direktori internal."
       maxWidth={640}
       footer={
@@ -149,14 +147,6 @@ export function ExternalSupplierSearchModal({
               options={PROVIDER_OPTIONS}
             />
           </div>
-
-          <Checkbox
-            id="tm-ext-sim-down"
-            checked={simulateDown}
-            onChange={setSimulateDown}
-            label="Simulasikan penyedia eksternal sedang mati"
-            description="Menguji fallback otomatis ke hasil internal tanpa menghambat input manual."
-          />
 
           <div style={{ display: "flex", justifyContent: "flex-end" }}>
             <Button
