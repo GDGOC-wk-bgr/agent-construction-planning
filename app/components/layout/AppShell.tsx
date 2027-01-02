@@ -20,7 +20,7 @@ import {
 import { AppTopbar, type BreadcrumbItem } from "./AppTopbar";
 
 interface SidebarState {
-  sidebarRef: RefCallback<HTMLElement>;
+  attachSidebar: RefCallback<HTMLElement>;
   collapsed: boolean;
   toggleCollapse: () => void;
 }
@@ -33,7 +33,7 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
 
   // Each route mounts its own shell. React detaches the old ref before attaching
   // the next one, so we can restore the scroll position before the browser paints.
-  const sidebarRef = useCallback<RefCallback<HTMLElement>>((node) => {
+  const attachSidebar = useCallback<RefCallback<HTMLElement>>((node) => {
     if (!node) return;
     node.scrollTop = scrollTop.current;
     return () => {
@@ -52,7 +52,7 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
 
   return (
     <SidebarContext.Provider
-      value={{ sidebarRef, collapsed, toggleCollapse: () => setCollapsed((c) => !c) }}
+      value={{ attachSidebar, collapsed, toggleCollapse: () => setCollapsed((c) => !c) }}
     >
       {children}
     </SidebarContext.Provider>
@@ -123,7 +123,7 @@ export function AppShell({
         onNavigate={onNavigate}
         isOpen={mobileMenuOpen}
         onClose={closeMobileMenu}
-        ref={sidebar.sidebarRef}
+        onAttach={sidebar.attachSidebar}
         collapsed={sidebar.collapsed}
         onToggleCollapse={sidebar.toggleCollapse}
       />

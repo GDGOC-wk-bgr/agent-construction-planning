@@ -1,7 +1,7 @@
 "use client";
 
 import { Wordmark } from "./Wordmark";
-import type { ReactNode, Ref } from "react";
+import type { ReactNode, RefCallback } from "react";
 import {
   Activity,
   Download,
@@ -41,7 +41,7 @@ export interface NavGroup {
 }
 
 export interface AppSidebarProps {
-  ref?: Ref<HTMLElement>;
+  onAttach?: RefCallback<HTMLElement>;
   groups?: NavGroup[];
   activeId: string;
   onNavigate?: (item: NavItem) => void;
@@ -176,7 +176,7 @@ export const DEFAULT_SIDEBAR_FOOTER_ITEMS: NavItem[] = [
 ];
 
 export function AppSidebar({
-  ref,
+  onAttach,
   groups = DEFAULT_SIDEBAR_GROUPS,
   activeId,
   onNavigate,
@@ -263,7 +263,7 @@ export function AppSidebar({
         aria-hidden="true"
       />
       <aside
-        ref={ref}
+        ref={onAttach}
         className="tm-sidebar tm-scroll-pane"
         data-open={isOpen ? "true" : "false"}
         data-collapsed={collapsed ? "true" : "false"}
