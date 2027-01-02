@@ -1,5 +1,6 @@
 "use client";
 
+import { Wordmark } from "./Wordmark";
 import type { ReactNode } from "react";
 import {
   Activity,
@@ -51,29 +52,6 @@ export interface AppSidebarProps {
 }
 
 export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
-  {
-    label: "Pengadaan",
-    items: [
-      {
-        id: "suppliers",
-        label: "Direktori Supplier",
-        href: "#/suppliers",
-        icon: <Building2 size={16} strokeWidth={1.75} aria-hidden="true" />,
-      },
-      {
-        id: "quotations",
-        label: "Penawaran Masuk",
-        href: "#/quotations",
-        icon: <FileSpreadsheet size={16} strokeWidth={1.75} aria-hidden="true" />,
-      },
-      {
-        id: "comparison",
-        label: "Perbandingan",
-        href: "#/comparison",
-        icon: <Scale size={16} strokeWidth={1.75} aria-hidden="true" />,
-      },
-    ],
-  },
   {
     label: "Ruang Kerja",
     items: [
@@ -136,6 +114,29 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         label: "Laporan",
         href: "#/reports",
         icon: <Download size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+    ],
+  },
+  {
+    label: "Pengadaan",
+    items: [
+      {
+        id: "suppliers",
+        label: "Direktori Supplier",
+        href: "#/suppliers",
+        icon: <Building2 size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "quotations",
+        label: "Penawaran Masuk",
+        href: "#/quotations",
+        icon: <FileSpreadsheet size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "comparison",
+        label: "Perbandingan",
+        href: "#/comparison",
+        icon: <Scale size={16} strokeWidth={1.75} aria-hidden="true" />,
       },
     ],
   },
@@ -292,37 +293,7 @@ export function AppSidebar({
                 textDecoration: "none",
               }}
             >
-              <span
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: 8,
-                  backgroundColor: "var(--tm-brand-900)",
-                  color: "#ffffff",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: 700,
-                  fontSize: 14,
-                  flexShrink: 0,
-                }}
-                aria-hidden="true"
-              >
-                T
-              </span>
-              {!collapsed && (
-                <span
-                  style={{
-                    color: "var(--tm-brand-900)",
-                    fontSize: 18,
-                    fontWeight: 600,
-                    letterSpacing: "-0.15px",
-                    lineHeight: "24px",
-                  }}
-                >
-                  TenderMate
-                </span>
-              )}
+              <Wordmark compact={collapsed} />
             </a>
 
             {onToggleCollapse && !collapsed && (

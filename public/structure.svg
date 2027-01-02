@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 370" fill="none">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ff9156"/><stop offset="1" stop-color="#ffd19c"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2=".15">
+      <stop stop-color="#5c7779"/><stop offset=".42" stop-color="#99adac"/>
+      <stop offset=".43" stop-color="#cad1c8"/><stop offset="1" stop-color="#849c9b"/>
+    </linearGradient>
+    <pattern id="mesh" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#77624d" opacity=".17"/>
+    </pattern>
+    <pattern id="windows" width="13" height="14" patternUnits="userSpaceOnUse">
+      <rect width="12" height="13" fill="#b5b8af"/><path d="M2 3h8v7H2z" fill="#e4e1d6"/>
+    </pattern>
+    <pattern id="boom" width="26" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 14 13 0l13 14M0 0v14" stroke="#da5924" stroke-width="2"/>
+    </pattern>
+    <pattern id="mast" width="22" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0 22 24H0L22 0" stroke="#bd4a1a" stroke-width="2"/>
+    </pattern>
+    <pattern id="columns" width="44" height="36" patternUnits="userSpaceOnUse">
+      <path fill="#c7c4b6" d="M0 0h8v36H0z"/><path fill="#fff9e8" d="M0 0h5v36H0z"/>
+      <path fill="#344548" d="M8 0h36v6H8z"/>
+    </pattern>
+    <pattern id="facade" width="22" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 0v34M10 0v34M0 1h22" stroke="#2a3b40" stroke-width="2"/>
+      <path d="M2 0v34" stroke="#e4e0d6" stroke-width="2"/>
+    </pattern>
+    <g id="floor">
+      <g transform="skewY(11)">
+        <path fill="#35454a" d="M0 0h132v36H0z"/>
+        <path fill="#637376" d="M0 6h132L38 36H0z"/>
+        <path fill="url(#columns)" d="M0 0h132v36H0z"/>
+        <path fill="#b9b7a8" d="M125 0h7v36h-7z"/>
+        <path fill="#e7e3d6" d="M-5 -4h137v9H-5z"/>
+      </g>
+      <g transform="skewY(-12)">
+        <path fill="#516367" d="M-220 0H0v36h-220z"/>
+        <path fill="#344448" d="M-185 6h130l-68 30h-97z"/>
+        <path fill="#d0c7b4" d="M-116 0h51v36h-51z"/>
+        <path fill="url(#columns)" d="M-220 0H0v36h-220z"/>
+        <path fill="#fffcf2" d="M-224 -4H0v9h-224z"/>
+        <path d="M-224 5H0" stroke="#a8a89e"/>
+      </g>
+    </g>
+    <g id="tree">
+      <path d="M0 0v-44" stroke="#374640" stroke-width="3"/>
+      <path fill="#7a8d74" d="M-2-14Q-29-19-14-42Q-15-62-1-63Q14-62 13-46Q30-18-2-14"/>
+      <path fill="#485e54" d="M-4-14Q18-39 1-59Q13-57 13-45Q29-16-4-14"/>
+      <path stroke="#30433c" d="M0-8v-37m0 14-8-9m8 17 9-13"/>
+    </g>
+  </defs>
+  <path d="M0 0h760v370H0z" fill="url(#mesh)"/>
+  <circle cx="391" cy="198" r="152" fill="url(#sun)"/>
+  <g fill="#fffcf4" opacity=".86">
+    <path d="M43 131h109l-11-4h-21q-9-20-31-7-13-4-23 7H55z"/>
+    <path d="M491 108h176l-26-5h-40q-9-14-25-11-27-24-50 5h-17z"/>
+    <path d="M287 117h118l-16-4h-16q-8-9-19-5-18-13-34 4h-15z"/>
+  </g>
+  <g stroke="#334247" stroke-width="1.6" stroke-linecap="round">
+    <path d="M82 181q5-2 9 3 2-6 8-6m1-11q7 0 10 5 3-6 11-7m563-44q5-1 8 4 4-6 10-6"/>
+  </g>
+  <path fill="#d4d2c7" d="M0 370v-66h49v-38h53v23h29v-70h36v-14h32v50h23v-75h48v51h98v43h120v-65h51v23h45v-68h69v83h40v-53h38v64h29v112z"/>
+  <path fill="url(#windows)" d="M59 278h37v64H59zm80-48h24v65h-24zm92-47h29v91h-29zm363-12h51v140h-51zm105 34h28v73h-28z"/>
+  <g stroke="#afaa99" stroke-width="1">
+    <path d="M24 320l254-58m265 36 217-51M244 184v-24m373 6v-34m5 34v-21m-465 77v-21M73 310V171m-43 22h160M430 370V67m-255 85h553" stroke-dasharray="5 4"/>
+  </g>
+  <!-- Lattice crane and suspended steel beam -->
+  <g transform="translate(567 0)">
+    <path d="M-410 71-3 12l129 59M-237 71-3 12 91 71" stroke="#424843" stroke-width="1.7"/>
+    <path fill="#ff9a40" d="M-12 70-5 9h6l11 61h-6L-2 25l-5 45z"/>
+    <rect x="-11" y="87" width="23" height="283" fill="url(#mast)" stroke="#f46b22" stroke-width="4"/>
+    <path d="M12 90h8v280h-8z" fill="#a5421c"/>
+    <path d="M-427 70h563v14h-563z" fill="url(#boom)" stroke="#ff7626" stroke-width="3"/>
+    <path d="M-429 85h567M-20 91h44" stroke="#903c21" stroke-width="3"/>
+    <path d="M-38 87h21v22h-21l-5-9z" fill="#f77729"/>
+    <path d="M-39 89h14v12h-12l-3-4zM91 71h34v25H91z" fill="#374549"/>
+    <path d="M96 75h28m-28 6h28m-28 6h28" stroke="#7d8481"/>
+    <path d="M-378 85v46h5V85m-2 46v10m-39 21 39-22 39 22" stroke="#394443" stroke-width="1.5"/>
+    <path fill="#28393b" d="M-386 82h20v8h-20zm5 43h11l-3 10h-5zM-427 161h103v8h-103z"/>
+    <path d="M-427 162h103" stroke="#9ea79f" stroke-width="2"/>
+  </g>
+  <!-- Poured slabs, stair core, unfinished upper levels and glazing -->
+  <g transform="translate(428 152)">
+    <path d="m-224 44 133-39 223 17L0-4z" fill="#b4b9ae"/>
+    <path fill="#e9e5d9" d="m-136 28 80-17v-48l-80 17z"/>
+    <path fill="#84938f" d="m-56 11 44 8v-46l-44-10z"/>
+    <path d="m-136-20 80-17 44 10-82 17z" fill="#fffcf0"/>
+    <path d="M-132-20v-16m6 15v-19m14 14v-18m9 16v-17m43 9v-18m5 17v-13m36 22v-17m-7 16v-11" stroke="#505957"/>
+    <use xlink:href="#floor" y="180"/>
+    <use xlink:href="#floor" y="144"/>
+    <use xlink:href="#floor" y="108"/>
+    <use xlink:href="#floor" y="72"/>
+    <use xlink:href="#floor" y="36"/>
+    <use xlink:href="#floor"/>
+    <g transform="skewY(-12)">
+      <path d="M-219-5v-15M-177-5v-15M-133-5v-15M-89-5v-15M-45-5v-15M0-5v-15M-220-18H0m-220 7H0" stroke="#c35224" stroke-width="1.5"/>
+      <path fill="url(#glass)" d="M-220 76H0v144h-220z"/>
+      <path fill="url(#facade)" d="M-220 76H0v144h-220z"/>
+      <path d="M-224 76H0m-224 36H0m-224 36H0m-224 36H0" stroke="#fff9ed" stroke-width="6"/>
+      <path d="M-174 76v144m92-144v144M-5 76v144" stroke="#e4dfd2" stroke-width="9"/>
+      <path d="M-159 77h27v137h-27z" fill="#ee6625"/>
+      <path d="M-150 77v136m9-136v136" stroke="#994225" stroke-width="1.8"/>
+    </g>
+    <g transform="skewY(11)">
+      <path d="M0-18h132M0-11h132M0-20v15m44-15v15m44-15v15m44-15v15" stroke="#aa4823" stroke-width="1.6"/>
+      <path d="M0 78h132v144H0z" fill="#3f5459"/>
+      <path d="M0 78h132v144H0z" fill="url(#facade)"/>
+      <path d="M0 76h132M0 112h132M0 148h132M0 184h132" stroke="#c4c3b9" stroke-width="6"/>
+      <path d="M4 75v145m82-145v145m43-145v145" stroke="#bfbdaf" stroke-width="7"/>
+    </g>
+  </g>
+  <g transform="translate(714 231) scale(.62)">
+    <use xlink:href="#floor" y="216"/><use xlink:href="#floor" y="180"/>
+    <use xlink:href="#floor" y="144"/><use xlink:href="#floor" y="108"/>
+    <use xlink:href="#floor" y="72"/><use xlink:href="#floor" y="36"/><use xlink:href="#floor"/>
+  </g>
+  <path d="m39 331 205-34 155 29 47 44H39z" fill="#fff9ec"/>
+  <path d="m39 331 205-34v73H39z" fill="#b4b8af"/>
+  <path d="m61 340 166-27v57H61zm216-20 110 21v29H277z" fill="#35484b"/>
+  <path d="m61 340 166-27v57H61zm216-20 110 21v29H277z" fill="url(#facade)"/>
+  <path d="m36 329 208-34 153 30" stroke="#fffcf4" stroke-width="7"/>
+  <path d="M401 370v-11l359-22v33z" fill="#314447"/>
+  <use xlink:href="#tree" transform="translate(106 385) scale(1.85)"/>
+  <use xlink:href="#tree" transform="translate(145 386) scale(1.29)"/>
+  <use xlink:href="#tree" transform="translate(247 385) scale(.92)"/>
+  <use xlink:href="#tree" transform="translate(540 386) scale(1.5)"/>
+  <use xlink:href="#tree" transform="translate(591 387) scale(2.15)"/>
+  <use xlink:href="#tree" transform="translate(627 393) scale(1.55)"/>
+  <use xlink:href="#tree" transform="translate(750 397) scale(1.97)"/>
+</svg>

@@ -99,6 +99,7 @@ export function Screen({
   subtitle,
   children,
   actions,
+  overview,
   global = false,
 }: {
   id: string;
@@ -106,6 +107,7 @@ export function Screen({
   subtitle?: string;
   children: ReactNode;
   actions?: ReactNode;
+  overview?: ReactNode;
   global?: boolean;
 }) {
   const { project, canWrite } = useProject();
@@ -118,16 +120,18 @@ export function Screen({
       }}
     >
       <div className="plan plan-stack">
-        <header className="plan-head">
-          <div>
+        <header className={overview ? "workspace-hero" : "plan-head page-heading"}>
+          {overview && <div className="site-art" aria-hidden="true" />}
+          <div className="heading-copy">
             <h1>{title}</h1>
             {subtitle && <p className="plan-muted">{subtitle}</p>}
           </div>
           {(global || project) && actions}
+          {overview}
         </header>
         {!global && !project ? (
-          <div className="plan-panel plan-stack">
-            <FolderOpen />
+          <div className="plan-panel plan-stack project-required">
+            <FolderOpen size={32} aria-hidden="true" />
             <h2>Belum ada proyek aktif</h2>
             <a href="#/projects">Pilih atau buat proyek</a>
           </div>

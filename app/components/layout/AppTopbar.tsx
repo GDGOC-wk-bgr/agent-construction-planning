@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode, RefObject } from "react";
-import { Bell, Menu } from "lucide-react";
+import { Bell, Menu, PanelsTopLeft } from "lucide-react";
 
 export interface BreadcrumbItem {
   label: string;
@@ -31,7 +31,8 @@ export function AppTopbar({
 }: AppTopbarProps) {
   return (
     <header className="tm-topbar">
-      <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+      <div className="topbar-location">
+        <PanelsTopLeft size={18} aria-hidden="true" />
         {onOpenMobileMenu && (
           <button
             ref={menuTriggerRef}
@@ -89,11 +90,11 @@ export function AppTopbar({
         {onNotificationsClick && (
           <button
             type="button"
-            className="tm-btn tm-btn-secondary tm-btn-sm"
+            className="tm-btn tm-btn-ghost tm-btn-sm topbar-bell"
             onClick={onNotificationsClick}
             aria-label={`Notifikasi${unreadNotifications > 0 ? ` (${unreadNotifications} belum dibaca)` : ""}`}
           >
-            <Bell size={16} aria-hidden="true" />
+            <Bell size={18} aria-hidden="true" />
             {unreadNotifications > 0 && (
               <span
                 className="tm-tabular"

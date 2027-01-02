@@ -220,7 +220,26 @@ try {
     await page.goto(origin + "/#/" + path);
     await page.waitForURL("**/#/" + path);
   };
+  const snapshot = async (name, width, height) => {
+    await page.setViewportSize({width, height});
+    await page.evaluate(async () => {
+      const img = new Image();
+      img.src = "/structure.svg";
+      await img.decode();
+      await document.fonts.ready;
+    });
+    const jpg = await page.screenshot({type:"jpeg", quality:72, animations:"disabled"});
+    for (const chunk of jpg.toString("base64").match(/.{1,6000}/g)) console.log("VIEW_"+name+" "+chunk);
+    const overflow = await page.evaluate(() => {
+      const boxes = [document.documentElement, ...document.querySelectorAll(".tm-content, .tm-auth, .tm-topbar, .tm-content-scroll, .workspace-hero, .auth-body")];
+      return boxes.filter(el => el.scrollWidth > el.clientWidth+1).map(el => [el.className,el.scrollWidth,el.clientWidth]);
+    });
+    console.log("OVERFLOW",name,JSON.stringify(overflow));
+    assert.deepEqual(overflow, []);
+  };
   await page.goto(origin);
+  await visible("Masuk ke TenderMate");
+  await snapshot("login",1280,800);
   await button("Belum punya akun? Daftar").click();
   await label("Nama lengkap").fill("Rani");
   await page.getByRole("radio", { name: "Kontraktor" }).check();
@@ -234,6 +253,10 @@ try {
   await button("Daftar").click();
   await visible("Halo, Rani");
   assert.equal(user.persona, "CONTRACTOR");
+  await visible("Aktivitas terbaru");
+  await snapshot("home",1440,960);
+  await snapshot("phone",375,850);
+  await page.setViewportSize({width:1440,height:900});
   await label("Proyek aktif").selectOption("viewer");
   await go("materials");
   await visible("Mode baca. Hubungi pemilik proyek untuk mengubah data.");
@@ -344,11 +367,13 @@ try {
   await button("Keluar").click();
   await visible("Masuk ke TenderMate");
   user.persona = "HOMEOWNER";
+  projects = [];
   await label("Email").fill(user.email);
   await page.locator("input[name=password]").fill("simulasi123");
   await button("Masuk").click();
   await visible("Halo, Rani");
   await page.getByText(/Ruang kerja pribadi · Pemilik rumah/).waitFor();
+  await snapshot("empty",1280,800);
   assert.deepEqual(errors, []);
   console.log("UJI-04 tampilan, keputusan dan login OK");
 } finally {
