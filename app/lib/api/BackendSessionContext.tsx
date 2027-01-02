@@ -56,6 +56,7 @@ type Session = Profile & {
   isConnecting: boolean;
   select: (id: string) => void;
   reload: (id?: string) => Promise<void>;
+  updateUser: (user: BackendUser) => void;
   logout: () => void;
 };
 const Context = createContext<Session | null>(null);
@@ -168,6 +169,9 @@ export function BackendSessionProvider({ children }: { children: ReactNode }) {
         isConnected: true,
         isConnecting: false,
         select,
+        updateUser(user) {
+          setData((session) => session?.user.id === user.id ? { ...session, user } : session);
+        },
         reload,
         logout,
       }}
