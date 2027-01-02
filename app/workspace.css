@@ -74,6 +74,12 @@
   min-width: 0;
   overflow: hidden;
 }
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
 .topbar-bell {
   padding: 8px;
   position: relative;
@@ -693,18 +699,21 @@
   .tm-topbar:has(.plan-session select) .topbar-location {
     gap: 0;
   }
-  .tm-topbar:has(.plan-session select) > div:last-child {
-    flex: 1 1 auto;
+  .tm-topbar:has(.plan-session select) .topbar-actions {
+    flex: 1 1 0;
     min-width: 0;
+    gap: 6px;
     justify-content: flex-end;
   }
   .tm-topbar:has(.plan-session select) .plan-session {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-width: 0;
     justify-content: flex-end;
   }
   .plan-session select {
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
     max-width: 242px;
     min-height: 40px;
   }

@@ -236,7 +236,7 @@ try {
         ),
       ]
         .filter((el) => el.scrollWidth > el.clientWidth + 1)
-        .map((el) => el.className || el.tagName),
+        .map((el) => (el.className || el.tagName) + " " + el.scrollWidth + "/" + el.clientWidth),
     );
     assert.deepEqual(overflow, [], "Konten melebihi lebar " + width + "px: " + overflow.join(", "));
   }

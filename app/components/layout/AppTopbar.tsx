@@ -87,7 +87,7 @@ export function AppTopbar({
         </div>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+      <div className="topbar-actions">
         {onNotificationsClick && (
           <button
             type="button"
