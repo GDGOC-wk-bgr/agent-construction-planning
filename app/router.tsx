@@ -1,3 +1,4 @@
+import { Geography } from "./features/planning/Geography";
 import { Overview } from "./features/planning/Projects";
 import { Projects } from "./features/planning/Projects";
 import { Dashboard } from "./features/planning/Projects";
@@ -114,9 +115,12 @@ const monitoringRfq = createRoute({
 const routeProjects = createRoute({getParentRoute:()=>root,path:"/projects",component:Projects});
 const routeOverview = createRoute({getParentRoute:()=>root,path:"/project",component:Overview});
 
+const routeGeography = createRoute({getParentRoute:()=>root,path:"/geo",component:Geography});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
+    routeGeography,
     routeProjects,
     routeOverview,
     suppliers,

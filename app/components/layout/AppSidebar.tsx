@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import {
   Activity,
+  MapPin,
   Building2,
   CheckCircle2,
   FileSpreadsheet,
@@ -88,6 +89,7 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         icon: <Package size={16} strokeWidth={1.75} aria-hidden="true" />,
         comingSoon: true,
       },
+      {id:"geo",label:"Profil geografis",href:"#/geo",icon:<MapPin size={16} strokeWidth={1.75} aria-hidden="true"/>},
     ],
   },
   {
