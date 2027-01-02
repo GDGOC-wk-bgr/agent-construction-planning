@@ -1,3 +1,6 @@
+import { Overview } from "./features/planning/Projects";
+import { Projects } from "./features/planning/Projects";
+import { Dashboard } from "./features/planning/Projects";
 import {
   createHashHistory,
   createRootRoute,
@@ -33,7 +36,7 @@ const root = createRootRoute({
 const home = createRoute({
   getParentRoute: () => root,
   path: "/",
-  component: SupplierDirectoryPage,
+  component: Dashboard,
 });
 
 const suppliers = createRoute({
@@ -108,9 +111,14 @@ const monitoringRfq = createRoute({
   component: MonitoringRfqPage,
 });
 
+const routeProjects = createRoute({getParentRoute:()=>root,path:"/projects",component:Projects});
+const routeOverview = createRoute({getParentRoute:()=>root,path:"/project",component:Overview});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
+    routeProjects,
+    routeOverview,
     suppliers,
     quotations,
     comparison,

@@ -74,13 +74,13 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         id: "home",
         label: "Beranda",
         icon: <Home size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/",
       },
       {
         id: "projects",
         label: "Proyek",
         icon: <FolderKanban size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/projects",
       },
       {
         id: "materials",
@@ -227,7 +227,7 @@ export function AppSidebar({
             }}
           >
             <a
-              href="#/suppliers"
+              href="#/"
               aria-label="TenderMate Beranda Pengadaan"
               style={{
                 display: "inline-flex",
