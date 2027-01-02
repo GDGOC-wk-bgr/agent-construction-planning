@@ -153,7 +153,7 @@ export function RiskAlertDetailDrawer({
 
           <p style={{ margin: 0, fontSize: 12.5, color: "var(--tm-text-secondary)" }}>
             Tindak lanjut: {sevMeta.definition} Penutupan permanen (`RESOLVED`) hanya dilakukan
-            setelah hasil verifikasi tindakan terkonfirmasi (FR-19).
+            setelah hasil verifikasi tindakan terkonfirmasi.
           </p>
         </div>
       )}

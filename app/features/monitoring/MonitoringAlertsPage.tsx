@@ -188,7 +188,7 @@ export function MonitoringAlertsPage() {
   ];
 
   return (
-    <AppShell activeNavId="monitoring" topbarTitle="Peringatan Risiko Proyek (FR-15)">
+    <AppShell activeNavId="monitoring" topbarTitle="Peringatan Risiko Proyek">
       <MonitoringSubNav activeId="alerts" />
 
       <PageHeader
@@ -288,7 +288,7 @@ export function MonitoringAlertsPage() {
         title="Tutup / Bisukan Peringatan Risiko"
         description={
           dismissTarget
-            ? `Anda akan menutup peringatan "${dismissTarget.title}". Sertakan alasan penutupan untuk jejak audit (FR-15 / BR-08).`
+            ? `Anda akan menutup peringatan "${dismissTarget.title}". Sertakan alasan penutupan untuk jejak audit.`
             : ""
         }
         confirmLabel="Tutup Peringatan"
