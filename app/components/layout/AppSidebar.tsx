@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import {
   Activity,
+  ClipboardCheck,
   Library,
   FileUp,
   MapPin,
@@ -94,6 +95,7 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
       {id:"geo",label:"Profil geografis",href:"#/geo",icon:<MapPin size={16} strokeWidth={1.75} aria-hidden="true"/>},
       {id:"rab",label:"Impor RAB",href:"#/rab",icon:<FileUp size={16} strokeWidth={1.75} aria-hidden="true"/>},
       {id:"catalog",label:"Katalog & bukti",href:"#/catalog",icon:<Library size={16} strokeWidth={1.75} aria-hidden="true"/>},
+      {id:"eligibility",label:"Kelayakan teknis",href:"#/eligibility",icon:<ClipboardCheck size={16} strokeWidth={1.75} aria-hidden="true"/>},
     ],
   },
   {
