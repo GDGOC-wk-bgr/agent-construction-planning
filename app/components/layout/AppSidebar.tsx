@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import {
   Activity,
+  Wallet,
   Award,
   ClipboardCheck,
   Library,
@@ -98,6 +99,7 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
       {id:"catalog",label:"Katalog & bukti",href:"#/catalog",icon:<Library size={16} strokeWidth={1.75} aria-hidden="true"/>},
       {id:"eligibility",label:"Kelayakan teknis",href:"#/eligibility",icon:<ClipboardCheck size={16} strokeWidth={1.75} aria-hidden="true"/>},
       {id:"recommendations",label:"Rekomendasi",href:"#/recommendations",icon:<Award size={16} strokeWidth={1.75} aria-hidden="true"/>},
+      {id:"budget",label:"Anggaran",href:"#/budget",icon:<Wallet size={16} strokeWidth={1.75} aria-hidden="true"/>},
     ],
   },
   {

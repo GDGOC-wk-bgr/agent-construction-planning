@@ -1,3 +1,4 @@
+import { Budget } from "./features/planning/Budget";
 import { Recommendations } from "./features/planning/Recommendations";
 import { Eligibility } from "./features/planning/Eligibility";
 import { Catalog } from "./features/planning/Catalog";
@@ -132,9 +133,12 @@ const routeEligibility = createRoute({getParentRoute:()=>root,path:"/eligibility
 
 const routeRecommendations = createRoute({getParentRoute:()=>root,path:"/recommendations",component:Recommendations});
 
+const routeBudget = createRoute({getParentRoute:()=>root,path:"/budget",component:Budget});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
+    routeBudget,
     routeRecommendations,
     routeEligibility,
     routeCatalog,
