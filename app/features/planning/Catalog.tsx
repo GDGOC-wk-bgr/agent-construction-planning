@@ -32,6 +32,15 @@ const labels: Record<string, string> = {
   material_tests: "Hasil uji",
   test_evidence_document: "Dokumen uji",
 };
+const catalogExamples: Record<string, string> = {
+  name: "Contoh: Semen PCC",
+  category: "Contoh: Semen",
+  unit: "Contoh: sak",
+  summary: "Contoh: Kemasan 50 kg",
+  standards: "Contoh: SNI 7064",
+  source: "Contoh: Katalog pemasok",
+};
+
 export function Catalog() {
   const { canWrite, base } = useProject(),
     items = useData<Material[]>(base ? "/materials/catalog" : null),
@@ -52,7 +61,7 @@ export function Catalog() {
       <div className="plan-line">
         <label>
           Cari kategori atau material
-          <input type="search" value={q} onChange={(e) => filter(e.target.value)} />
+          <input placeholder="Contoh: Semen PCC" type="search" value={q} onChange={(e) => filter(e.target.value)} />
         </label>
         <label>
           Material
@@ -110,6 +119,7 @@ export function Catalog() {
                 {l}
                 <input
                   name={k}
+                  placeholder={catalogExamples[k]}
                   required={k !== "source" && k !== "standards"}
                   minLength={k === "unit" ? 1 : 2}
                 />
@@ -192,15 +202,15 @@ export function Catalog() {
               >
                 <label>
                   Nama uji
-                  <input required minLength={2} name="test_name" />
+                  <input placeholder="Contoh: Uji kuat tekan" required minLength={2} name="test_name" />
                 </label>
                 <label>
                   Kode standar
-                  <input name="standard_code" />
+                  <input placeholder="Contoh: SNI 1974" name="standard_code" />
                 </label>
                 <label>
                   Ringkasan
-                  <input name="result_summary" />
+                  <input placeholder="Contoh: Kuat tekan 25 MPa" name="result_summary" />
                 </label>
                 <label>
                   Hasil

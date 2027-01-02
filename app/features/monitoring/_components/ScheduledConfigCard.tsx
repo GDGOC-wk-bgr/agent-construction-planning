@@ -91,6 +91,7 @@ export function ScheduledConfigCard({
               Pengingat Masa Berlaku Penawaran (Hari)
             </label>
             <input
+              placeholder="7"
               id="mon-expiry-days"
               type="number"
               min={1}
@@ -135,6 +136,7 @@ export function ScheduledConfigCard({
               Ambang Peringatan (%)
             </label>
             <input
+              placeholder="80"
               id="mon-warn-pct"
               type="number"
               min={1}
@@ -152,6 +154,7 @@ export function ScheduledConfigCard({
               Ambang Kritis (%)
             </label>
             <input
+              placeholder="95"
               id="mon-crit-pct"
               type="number"
               min={1}

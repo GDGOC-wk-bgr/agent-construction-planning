@@ -149,7 +149,7 @@ export function Recommendations() {
               >
                 <label>
                   Catatan keputusan
-                  <input name="note" />
+                  <input placeholder="Contoh: Sesuai spesifikasi proyek" name="note" />
                 </label>
                 <button
                   className="tm-btn tm-btn-primary"

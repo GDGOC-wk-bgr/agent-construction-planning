@@ -186,6 +186,7 @@ export function MonitoringRfqPage() {
                 Subjek RFQ
               </label>
               <input
+                placeholder="Permintaan harga semen PCC"
                 id="tm-rfq-subject"
                 className="tm-input"
                 value={subject}
@@ -199,6 +200,7 @@ export function MonitoringRfqPage() {
                 Isi Permintaan Penawaran
               </label>
               <textarea
+                placeholder="Cantumkan spesifikasi, jumlah, lokasi, dan jadwal pengiriman"
                 id="tm-rfq-body"
                 className="tm-textarea"
                 rows={3}

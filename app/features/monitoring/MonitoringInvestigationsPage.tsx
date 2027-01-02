@@ -163,6 +163,7 @@ export function MonitoringInvestigationsPage() {
               Nama Material
             </label>
             <input
+              placeholder="Contoh: Semen PCC"
               id="tm-inv-material"
               className="tm-input"
               value={materialName}
@@ -177,6 +178,7 @@ export function MonitoringInvestigationsPage() {
                 Jumlah Kebutuhan
               </label>
               <input
+                placeholder="100"
                 id="tm-inv-qty"
                 type="number"
                 min={1}
@@ -191,6 +193,7 @@ export function MonitoringInvestigationsPage() {
                 Baseline Anggaran Proyek
               </label>
               <CurrencyInput
+                placeholder="225.000.000"
                 id="tm-inv-budget"
                 value={budgetBaseline}
                 onChange={setBudgetBaseline}
@@ -203,13 +206,13 @@ export function MonitoringInvestigationsPage() {
               <label htmlFor="tm-inv-old" className="tm-label">
                 Harga Satuan Lama
               </label>
-              <CurrencyInput id="tm-inv-old" value={oldUnitPrice} onChange={setOldUnitPrice} />
+              <CurrencyInput placeholder="59.500" id="tm-inv-old" value={oldUnitPrice} onChange={setOldUnitPrice} />
             </div>
             <div className="tm-field">
               <label htmlFor="tm-inv-new" className="tm-label">
                 Harga Satuan Baru
               </label>
-              <CurrencyInput id="tm-inv-new" value={newUnitPrice} onChange={setNewUnitPrice} />
+              <CurrencyInput placeholder="62.000" id="tm-inv-new" value={newUnitPrice} onChange={setNewUnitPrice} />
             </div>
           </div>
 
@@ -218,6 +221,7 @@ export function MonitoringInvestigationsPage() {
               Sumber / Rujukan
             </label>
             <input
+              placeholder="Contoh: Penawaran INV-025"
               id="tm-inv-source"
               className="tm-input"
               value={sourceRef}

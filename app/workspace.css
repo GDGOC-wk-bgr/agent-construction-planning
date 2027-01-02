@@ -180,8 +180,12 @@
   padding-top: 16px;
   border-top: 1px solid var(--tm-border);
 }
-.plan :is(input, textarea)::placeholder {
-  color: #747e7b;
+.plan :is(input, textarea)::placeholder,
+.tm-input::placeholder,
+.tm-textarea::placeholder,
+.tm-currency-field-input::placeholder {
+  color: #64716e;
+  opacity: 1;
 }
 .plan progress {
   height: 8px;

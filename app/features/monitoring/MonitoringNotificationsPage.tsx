@@ -303,6 +303,7 @@ export function MonitoringNotificationsPage() {
               Judul Notifikasi
             </label>
             <input
+              placeholder="Contoh: Penawaran segera berakhir"
               id="tm-notif-title"
               className="tm-input"
               value={title}
@@ -316,6 +317,7 @@ export function MonitoringNotificationsPage() {
               Pesan
             </label>
             <textarea
+              placeholder="Tulis informasi dan tindak lanjut yang diperlukan"
               id="tm-notif-msg"
               className="tm-textarea"
               rows={3}

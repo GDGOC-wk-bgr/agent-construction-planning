@@ -154,6 +154,7 @@ export function QuotationReviewForm({
               Jumlah ({form.unit || "unit"})
             </label>
             <input
+              placeholder="100"
               id="qt-qty"
               type="number"
               min={1}
@@ -201,6 +202,7 @@ export function QuotationReviewForm({
               Pajak (PPN)
             </label>
             <input
+              placeholder="Contoh: Termasuk PPN"
               id="qt-tax"
               className="tm-input"
               value={form.taxNote}
@@ -213,6 +215,7 @@ export function QuotationReviewForm({
               Termin Pembayaran
             </label>
             <input
+              placeholder="Contoh: DP 30%"
               id="qt-terms"
               className="tm-input"
               value={form.paymentTerms}
@@ -231,6 +234,7 @@ export function QuotationReviewForm({
               Garansi
             </label>
             <input
+              placeholder="Contoh: 12 bulan"
               id="qt-warranty"
               className="tm-input"
               value={form.warranty}
@@ -243,6 +247,7 @@ export function QuotationReviewForm({
               Estimasi Pengiriman
             </label>
             <input
+              placeholder="Contoh: 3 hari kerja"
               id="qt-delivery"
               className="tm-input"
               value={form.deliveryEstimate}

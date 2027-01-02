@@ -232,6 +232,7 @@ export function MonitoringEventsPage() {
               ID Peristiwa Unik (external_event_id)
             </label>
             <input
+              placeholder="Contoh: EVT-001"
               id="tm-ev-ext-id"
               className="tm-input"
               value={externalEventId}
@@ -244,6 +245,7 @@ export function MonitoringEventsPage() {
               Objek yang Berubah
             </label>
             <input
+              placeholder="Contoh: Harga semen PCC"
               id="tm-ev-item"
               className="tm-input"
               value={item}
@@ -256,6 +258,7 @@ export function MonitoringEventsPage() {
               Sumber
             </label>
             <input
+              placeholder="Contoh: Katalog pemasok"
               id="tm-ev-source"
               className="tm-input"
               value={source}
@@ -268,6 +271,7 @@ export function MonitoringEventsPage() {
               Ringkasan Perubahan
             </label>
             <textarea
+              placeholder="Jelaskan perubahan dan dampaknya pada proyek"
               id="tm-ev-summary"
               className="tm-textarea"
               rows={2}

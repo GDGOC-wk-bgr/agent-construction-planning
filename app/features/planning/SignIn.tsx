@@ -89,7 +89,7 @@ export function SignIn({ onSuccess }: { onSuccess: () => void }) {
             Kata sandi
             <input
               name="password"
-              placeholder="Masukkan kata sandi"
+              placeholder={register ? "Minimal 6 karakter" : "Masukkan kata sandi"}
               type="password"
               required
               minLength={register ? 6 : 1}

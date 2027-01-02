@@ -27,6 +27,16 @@ const attrs: Record<string, string> = {
   flood_risk: "Risiko banjir",
   soil_condition: "Kondisi tanah",
 };
+const geoExamples: Record<string, string> = {
+  elevation_mdpl: "Contoh: 265",
+  climate_zone: "Contoh: Tropis basah",
+  annual_rainfall_mm: "Contoh: 3200",
+  relative_humidity_pct: "Contoh: 80",
+  avg_temperature_c: "Contoh: 26",
+  salinity_risk: "Contoh: Rendah",
+  flood_risk: "Contoh: Sedang",
+  soil_condition: "Contoh: Tanah lempung",
+};
 export function Geography() {
   const { base, canWrite, reload } = useProject(),
     geo = useData<Geo>(base && base + "/geo"),
@@ -81,19 +91,23 @@ export function Geography() {
                 >
                   <label>
                     Alamat
-                    <input required name="address" minLength={3} defaultValue={loc?.address} />
+                    <input
+                      placeholder="Jl. Pajajaran No. 45"
+                      required name="address" minLength={3} defaultValue={loc?.address}
+                    />
                   </label>
                   <label>
                     Kota
-                    <input name="city" defaultValue={loc?.city ?? ""} />
+                    <input placeholder="Bogor" name="city" defaultValue={loc?.city ?? ""} />
                   </label>
                   <label>
                     Provinsi
-                    <input name="province" defaultValue={loc?.province ?? ""} />
+                    <input placeholder="Jawa Barat" name="province" defaultValue={loc?.province ?? ""} />
                   </label>
                   <label>
                     Lintang
                     <input
+                      placeholder="Contoh: -6.5971"
                       type="number"
                       step="any"
                       min="-90"
@@ -105,6 +119,7 @@ export function Geography() {
                   <label>
                     Bujur
                     <input
+                      placeholder="Contoh: 106.8060"
                       type="number"
                       step="any"
                       min="-180"
@@ -170,13 +185,14 @@ export function Geography() {
                 >
                   <label className="wide">
                     Sumber koreksi
-                    <input name="provider" required maxLength={120} />
+                    <input placeholder="Contoh: Survei lapangan" name="provider" required maxLength={120} />
                   </label>
                   {Object.entries(attrs).map(([k, v]) => (
                     <label key={k}>
                       {v}
                       <input
                         name={k}
+                        placeholder={geoExamples[k]}
                         defaultValue={String(p?.attributes[k] ?? "")}
                         type={/mdpl|_mm|_pct|_c$/.test(k) ? "number" : "text"}
                         step="any"
