@@ -33,7 +33,6 @@ export function MonitoringRfqPage() {
   );
   const [approved, setApproved] = useState(false);
   const [channelEnabled, setChannelEnabled] = useState(true);
-  const [simulateMissingReceipt, setSimulateMissingReceipt] = useState(false);
 
   const effectiveSupplierId = selectedSupplierId || suppliers[0]?.id || "";
   const effectiveSupplier = suppliers.find((s) => s.id === effectiveSupplierId);
@@ -60,7 +59,7 @@ export function MonitoringRfqPage() {
       body,
       approved,
       channelEnabled,
-      simulateMissingReceipt,
+      simulateMissingReceipt: false,
     });
   };
 
@@ -127,7 +126,7 @@ export function MonitoringRfqPage() {
   ];
 
   return (
-    <AppShell activeNavId="monitoring" topbarTitle="Pengiriman RFQ (FR-24)">
+    <AppShell activeNavId="monitoring" topbarTitle="Pengiriman RFQ">
       <MonitoringSubNav activeId="rfq" />
 
       <PageHeader
@@ -234,13 +233,6 @@ export function MonitoringRfqPage() {
                 onChange={setChannelEnabled}
                 label="Kanal pengiriman aktif"
                 description="Jika nonaktif, sistem mengembalikan draf RFQ untuk diunduh (DRAFT_ONLY)."
-              />
-              <Checkbox
-                id="tm-rfq-miss"
-                checked={simulateMissingReceipt}
-                onChange={setSimulateMissingReceipt}
-                label="Simulasikan bukti kirim hilang"
-                description="Menghasilkan status SENT_UNCONFIRMED tanpa ID bukti penyedia."
               />
             </div>
 
