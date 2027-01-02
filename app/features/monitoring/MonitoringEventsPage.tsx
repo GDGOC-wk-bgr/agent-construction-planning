@@ -141,7 +141,7 @@ export function MonitoringEventsPage() {
   };
 
   return (
-    <AppShell activeNavId="monitoring" topbarTitle="Pemantauan Berbasis Peristiwa (FR-14)">
+    <AppShell activeNavId="monitoring" topbarTitle="Pemantauan Berbasis Peristiwa">
       <MonitoringSubNav activeId="events" />
 
       <PageHeader
@@ -211,7 +211,7 @@ export function MonitoringEventsPage() {
       <Modal
         open={triggerModalOpen}
         onClose={() => setTriggerModalOpen(false)}
-        title="Catat / Uji Pemicu Peristiwa (FR-14)"
+        title="Catat / Uji Pemicu Peristiwa"
         description="Gunakan ID Peristiwa Unik yang sama untuk menguji deduplikasi tanpa duplikat (BR-08)."
         maxWidth={520}
       >
