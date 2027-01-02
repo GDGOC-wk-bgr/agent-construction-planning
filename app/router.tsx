@@ -1,3 +1,4 @@
+import { Materials } from "./features/planning/Materials";
 import { Geography } from "./features/planning/Geography";
 import { Overview } from "./features/planning/Projects";
 import { Projects } from "./features/planning/Projects";
@@ -117,9 +118,12 @@ const routeOverview = createRoute({getParentRoute:()=>root,path:"/project",compo
 
 const routeGeography = createRoute({getParentRoute:()=>root,path:"/geo",component:Geography});
 
+const routeMaterials = createRoute({getParentRoute:()=>root,path:"/materials",component:Materials});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
+    routeMaterials,
     routeGeography,
     routeProjects,
     routeOverview,

@@ -87,7 +87,7 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         id: "materials",
         label: "Material",
         icon: <Package size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/materials",
       },
       {id:"geo",label:"Profil geografis",href:"#/geo",icon:<MapPin size={16} strokeWidth={1.75} aria-hidden="true"/>},
     ],
