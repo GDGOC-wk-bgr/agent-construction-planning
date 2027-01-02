@@ -115,7 +115,7 @@ export function VerificationEvidenceDrawer({
               color: "var(--tm-text-primary)",
             }}
           >
-            <strong>Aturan Pemisahan Status (FR-19):</strong> Status <em>Dijalankan</em> tidak
+            <strong>Aturan Pemisahan Status:</strong> Status <em>Dijalankan</em> tidak
             sama dengan <em>Terverifikasi</em>. Risiko hanya ditutup (<code>RESOLVED</code>)
             setelah bukti konfirmasi tercatat dan cocok.
           </div>

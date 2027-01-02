@@ -161,7 +161,7 @@ export function MonitoringVerificationPage() {
   ];
 
   return (
-    <AppShell activeNavId="monitoring" topbarTitle="Verifikasi Hasil Tindakan (FR-19)">
+    <AppShell activeNavId="monitoring" topbarTitle="Verifikasi Hasil Tindakan">
       <MonitoringSubNav activeId="verification" />
 
       <PageHeader
@@ -217,7 +217,7 @@ export function MonitoringVerificationPage() {
       ) : filteredActions.length === 0 ? (
         <EmptyState
           title="Belum ada tindakan untuk diverifikasi"
-          description="Jalankan alat agen terlebih dahulu pada tab Draf & Alat Agen (FR-17) untuk memverifikasi hasilnya."
+          description="Jalankan alat agen terlebih dahulu pada tab Draf & Alat Agen untuk memverifikasi hasilnya."
           action={
             <Button
               variant="primary"
@@ -249,7 +249,7 @@ export function MonitoringVerificationPage() {
       <Modal
         open={Boolean(verifyTarget)}
         onClose={() => setVerifyTarget(null)}
-        title="Catat & Verifikasi Bukti Hasil (FR-19)"
+        title="Catat & Verifikasi Bukti Hasil"
         description="Kosongkan bukti/hasil teramati untuk menahan status Menunggu Bukti. Hasil yang tidak cocok akan ditandai Gagal."
         maxWidth={540}
       >
