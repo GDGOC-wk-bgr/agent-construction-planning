@@ -6,7 +6,6 @@ import {
   AppShell,
   Button,
   Card,
-  Checkbox,
   CustomSelect,
   DataTable,
   EmptyState,
@@ -67,11 +66,10 @@ export function MonitoringNotificationsPage() {
     "Harga semen naik dari Rp58.000 menjadi Rp62.000/sak. Periksa dampak biaya dan opsi alternatif."
   );
   const [severity, setSeverity] = useState<RiskSeverity>("CRITICAL");
-  const [simulateFailure, setSimulateFailure] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await sendNotification({ title, message, severity, simulateFailure });
+    await sendNotification({ title, message, severity, simulateFailure: false });
   };
 
   const columns: DataTableColumn<NotificationRecord>[] = [
@@ -141,7 +139,7 @@ export function MonitoringNotificationsPage() {
   ];
 
   return (
-    <AppShell activeNavId="monitoring" topbarTitle="Notifikasi Aplikasi (FR-21)">
+    <AppShell activeNavId="monitoring" topbarTitle="Notifikasi Aplikasi">
       <MonitoringSubNav activeId="notifications" />
 
       <PageHeader
@@ -275,7 +273,7 @@ export function MonitoringNotificationsPage() {
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title="Kirim Notifikasi Uji (FR-21)"
+        title="Kirim Notifikasi Uji"
         description="Notifikasi hanya dikirim ke anggota proyek yang berwenang dan tercatat di log audit Backend."
         maxWidth={520}
       >
@@ -326,14 +324,6 @@ export function MonitoringNotificationsPage() {
               required
             />
           </div>
-
-          <Checkbox
-            id="tm-notif-sim-fail"
-            checked={simulateFailure}
-            onChange={setSimulateFailure}
-            label="Simulasikan kegagalan pengiriman"
-            description="Menandai notifikasi sebagai FAILED untuk menguji penanganan kegagalan."
-          />
 
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 4 }}>
             <Button
