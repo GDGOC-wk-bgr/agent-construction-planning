@@ -305,14 +305,19 @@ try {
   await page.keyboard.press("Escape");
   await go("budget");
   await visible("Riwayat transaksi");
-  await label("Jenis").selectOption("ACTUAL");
+  const metric = (label) =>
+    page.locator(".plan-metrics > div").filter({ hasText: label }).locator("strong");
+  await metric("Komitmen").filter({ hasText: /200\.000/ }).waitFor();
+  await page.getByRole("combobox", { name: "Jenis" }).selectOption("ACTUAL");
   await label("Jumlah (Rp)").fill("200000");
   await button("Simpan transaksi").click();
   await visible("Transaksi tercatat.");
   assert.equal(transaction.convert_from_committed, true);
   assert.ok(transaction.idempotency_key);
   assert.equal(transaction.budget_item_id, "b");
-  assert.match(await page.locator(".plan-metrics").innerText(), /800\.000/);
+  await metric("Realisasi").filter({ hasText: /200\.000/ }).waitFor();
+  assert.match(await metric("Komitmen").innerText(), /^Rp\s*0$/);
+  assert.match(await metric("Sisa").innerText(), /800\.000/);
   await go("reports");
   const download = page.waitForEvent("download");
   await button("Unduh laporan").click();
