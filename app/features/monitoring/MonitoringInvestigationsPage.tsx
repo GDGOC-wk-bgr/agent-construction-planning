@@ -55,7 +55,7 @@ export function MonitoringInvestigationsPage() {
   };
 
   return (
-    <AppShell activeNavId="monitoring" topbarTitle="Investigasi & Rencana Agen (FR-16)">
+    <AppShell activeNavId="monitoring" topbarTitle="Investigasi & Rencana Agen">
       <MonitoringSubNav activeId="investigations" />
 
       <PageHeader
@@ -147,7 +147,7 @@ export function MonitoringInvestigationsPage() {
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title="Jalankan Investigasi Agen (FR-16)"
+        title="Jalankan Investigasi Agen"
         description="Server Backend menghitung selisih biaya secara deterministik dan menahan komitmen hingga ada persetujuan."
         maxWidth={540}
       >

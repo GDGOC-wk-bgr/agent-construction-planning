@@ -121,7 +121,7 @@ export function InvestigationTimelineCard({ run }: InvestigationTimelineCardProp
               {run.uncertainties.length > 0 ? (
                 run.uncertainties.map((item, idx) => <li key={idx}>{item}</li>)
               ) : (
-                <li>Bandingkan pemasok setara di Perbandingan (FR-11) sebelum komitmen.</li>
+                <li>Bandingkan pemasok setara di Perbandingan sebelum komitmen.</li>
               )}
             </ul>
           </div>

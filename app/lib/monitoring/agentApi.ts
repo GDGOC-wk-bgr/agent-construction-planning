@@ -141,7 +141,7 @@ export function mapBeRunToRecord(run: AgentRunOut): AgentRunRecord {
           : AGENT_RUN_STATUS_META[run.status].label,
       statusTone: isWaiting ? "warning" : isSucceeded ? "success" : "neutral",
       timestamp: run.finished_at ?? run.created_at,
-      reference: "Pusat Persetujuan (FR-18)",
+      reference: "Pusat Persetujuan",
       outcome: isWaiting
         ? "Tindakan komitmen eksternal ditahan sampai approver menyetujui payload & versi data."
         : isSucceeded
@@ -154,7 +154,7 @@ export function mapBeRunToRecord(run: AgentRunOut): AgentRunRecord {
       statusLabel: isSucceeded ? "Menunggu Bukti" : "Belum Dimulai",
       statusTone: isSucceeded ? "warning" : "neutral",
       timestamp: isSucceeded ? run.finished_at : null,
-      reference: "Verifikasi Aksi (FR-19)",
+      reference: "Verifikasi Aksi",
       outcome:
         "Risiko hanya dapat ditutup (RESOLVED) setelah bukti hasil terkonfirmasi.",
     },
