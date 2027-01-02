@@ -1,125 +1,205 @@
 "use client";
-
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import {
-  ApiError,
+  Fragment,
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  type ReactNode,
+} from "react";
+import {
   apiRequest,
-  getStoredProjectId,
+  ApiError,
+  getApiErrorMessage,
   getStoredToken,
-  setStoredProjectId,
   setStoredToken,
+  getStoredProjectId,
+  setStoredProjectId,
 } from "./client";
-
+import { SignIn } from "../../features/planning/SignIn";
 export interface BackendUser {
   id: string;
   email: string;
   full_name: string;
   persona: "HOMEOWNER" | "CONTRACTOR";
 }
-
+export interface LocationInfo {
+  address: string;
+  city?: string;
+  province?: string;
+  latitude?: string;
+  longitude?: string;
+  source?: string;
+  captured_at?: string;
+}
 export interface BackendProject {
   id: string;
   name: string;
   status: string;
-  location?: string | null;
-  current_user_role?: string | null;
+  project_type: string;
+  organization_id: string | null;
+  current_user_role: string | null;
+  location?: LocationInfo | null;
+  total_budget: string | null;
+  updated_at: string;
+  start_date: string | null;
+  target_end_date: string | null;
 }
-
-interface BackendSessionContextValue {
-  user: BackendUser | null;
+type Profile = { user: BackendUser; workspaces: { id: string; name: string; role: string }[] };
+type Session = Profile & {
   projects: BackendProject[];
   activeProjectId: string | null;
   isConnected: boolean;
   isConnecting: boolean;
-}
-
-const DEFAULT_SESSION: BackendSessionContextValue = {
-  user: null,
-  projects: [],
-  activeProjectId: null,
-  isConnected: false,
-  isConnecting: false,
+  select: (id: string) => void;
+  reload: (id?: string) => Promise<void>;
+  logout: () => void;
 };
-
-const BackendSessionContext = createContext<BackendSessionContextValue>(DEFAULT_SESSION);
-
-async function loginDemo(): Promise<string> {
-  const email = process.env.NEXT_PUBLIC_API_DEMO_EMAIL || "daffa@tendermate.id";
-  const password = process.env.NEXT_PUBLIC_API_DEMO_PASSWORD || "TenderMate123!";
-  const res = await apiRequest<{ access_token: string }>("/auth/login", {
-    method: "POST",
-    token: null,
-    body: { email, password },
-  });
-  setStoredToken(res.access_token);
-  return res.access_token;
+const Context = createContext<Session | null>(null);
+export function useBackendSession() {
+  const data = useContext(Context);
+  if (!data) throw Error("Session unavailable");
+  return data;
 }
-
-function fetchSession(token: string) {
-  return Promise.all([
-    apiRequest<BackendUser>("/auth/me", { token }),
-    apiRequest<BackendProject[]>("/projects", { token }),
-  ]);
-}
-
 export function BackendSessionProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<BackendUser | null>(null);
-  const [projects, setProjects] = useState<BackendProject[]>([]);
-  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
-  const [isConnecting, setIsConnecting] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    (async () => {
-      try {
-        let authToken = getStoredToken() ?? (await loginDemo());
-        let session: [BackendUser, BackendProject[]];
-        try {
-          session = await fetchSession(authToken);
-        } catch (err) {
-          if (!(err instanceof ApiError && err.status === 401)) throw err;
-          setStoredToken(null);
-          authToken = await loginDemo();
-          session = await fetchSession(authToken);
-        }
-        if (cancelled) return;
-        const [me, projectList] = session;
-        const savedPid = getStoredProjectId();
-        const nextPid = (projectList.find((p) => p.id === savedPid) ?? projectList[0])?.id ?? null;
-        setUser(me);
-        setProjects(projectList);
-        setActiveProjectId(nextPid);
-        setStoredProjectId(nextPid);
-      } catch (err) {
-        if (!cancelled && err instanceof ApiError && err.status === 401) {
-          setStoredToken(null);
-        }
-      } finally {
-        if (!cancelled) setIsConnecting(false);
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
+  const [data, setData] = useState<(Profile & { projects: BackendProject[] }) | null>(null);
+  const [id, setId] = useState<string | null>(null),
+    [error, setError] = useState(""),
+    [loading, setLoading] = useState(true);
+  const serial = useRef(0);
+  const logout = useCallback(() => {
+    serial.current++;
+    setStoredToken(null);
+    setStoredProjectId(null);
+    setId(null);
+    setData(null);
+    setError("");
+    setLoading(false);
+    window.location.hash = "/";
   }, []);
-
+  const reload = useCallback(
+    async (preferred?: string) => {
+      const request = ++serial.current,
+        token = getStoredToken();
+      if (!token) {
+        setLoading(false);
+        return;
+      }
+      try {
+        const [profile, projects] = await Promise.all([
+          apiRequest<Profile>("/auth/me", { token }),
+          apiRequest<BackendProject[]>("/projects", { token }),
+        ]);
+        if (serial.current !== request) return;
+        const saved = preferred ?? getStoredProjectId(),
+          next = projects.find((p) => p.id === saved)?.id ?? projects[0]?.id ?? null;
+        setStoredProjectId(next);
+        setId(next);
+        setData({ ...profile, projects });
+        setError("");
+      } catch (err) {
+        if (request !== serial.current) return;
+        if (err instanceof ApiError && err.status === 401) logout();
+        else setError(getApiErrorMessage(err));
+      } finally {
+        if (serial.current === request) setLoading(false);
+      }
+    },
+    [logout],
+  );
+  useEffect(() => {
+    let live = true;
+    const expired = () => logout();
+    window.addEventListener("tm:expired", expired);
+    const changed = (e: StorageEvent) => {
+      if (e.key === "tm_access_token" || e.key === null) window.location.reload();
+    };
+    window.addEventListener("storage", changed);
+    void Promise.resolve().then(() => {
+      if (live) void reload();
+    });
+    return () => {
+      live = false;
+      window.removeEventListener("tm:expired", expired);
+      window.removeEventListener("storage", changed);
+    };
+  }, [reload, logout]);
+  if (loading)
+    return (
+      <p className="plan-state" role="status">
+        Membuka ruang kerja…
+      </p>
+    );
+  if (error)
+    return (
+      <div className="plan-state">
+        <p role="alert">{error}</p>
+        <button className="tm-btn tm-btn-primary" onClick={() => reload()}>
+          Coba lagi
+        </button>{" "}
+        <button className="tm-btn tm-btn-secondary" onClick={logout}>
+          Keluar
+        </button>
+      </div>
+    );
+  if (!data)
+    return (
+      <SignIn
+        onSuccess={() => {
+          setLoading(true);
+          void reload();
+        }}
+      />
+    );
+  function select(next: string) {
+    if (data?.projects.some((p) => p.id === next)) {
+      setStoredProjectId(next);
+      setId(next);
+    }
+  }
   return (
-    <BackendSessionContext.Provider
+    <Context.Provider
       value={{
-        user,
-        projects,
-        activeProjectId,
-        isConnected: Boolean(user),
-        isConnecting,
+        ...data,
+        activeProjectId: id,
+        isConnected: true,
+        isConnecting: false,
+        select,
+        reload,
+        logout,
       }}
     >
-      {children}
-    </BackendSessionContext.Provider>
+      <Fragment key={data.user.id + id}>{children}</Fragment>
+    </Context.Provider>
   );
 }
-
-export function useBackendSession(): BackendSessionContextValue {
-  return useContext(BackendSessionContext);
+export function SessionControls() {
+  const { user, projects, activeProjectId, select, logout } = useBackendSession();
+  return (
+    <div className="plan-session">
+      {projects.length > 0 && (
+        <select
+          aria-label="Proyek aktif"
+          value={activeProjectId ?? ""}
+          onChange={(e) => select(e.target.value)}
+        >
+          {projects.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+      )}
+      <button
+        type="button"
+        className="tm-btn tm-btn-secondary tm-btn-sm"
+        title={user.email}
+        onClick={logout}
+      >
+        Keluar
+      </button>
+    </div>
+  );
 }

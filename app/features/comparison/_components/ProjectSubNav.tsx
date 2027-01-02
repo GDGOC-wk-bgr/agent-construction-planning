@@ -11,9 +11,9 @@ const PROJECT_TABS: SubNavTab[] = [
   { id: "suppliers", label: "Direktori Supplier", href: "#/suppliers" },
   { id: "quotations", label: "Penawaran Masuk", href: "#/quotations" },
   { id: "comparison", label: "Perbandingan Penawaran", href: "#/comparison" },
-  { id: "overview", label: "Ringkasan Proyek", comingSoon: true },
-  { id: "materials", label: "Kebutuhan & RAB", comingSoon: true },
-  { id: "procurement", label: "Pengadaan & Anggaran", comingSoon: true },
+  { id: "overview", label: "Ringkasan Proyek", href: "#/project" },
+  { id: "materials", label: "Kebutuhan & RAB", href: "#/materials" },
+  { id: "procurement", label: "Pengadaan & Anggaran", href: "#/budget" },
 ];
 
 export function ProjectSubNav({ activeId }: { activeId: string }) {

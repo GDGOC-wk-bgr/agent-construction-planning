@@ -3,6 +3,13 @@
 import type { ReactNode } from "react";
 import {
   Activity,
+  Download,
+  Wallet,
+  Award,
+  ClipboardCheck,
+  Library,
+  FileUp,
+  MapPin,
   Building2,
   CheckCircle2,
   FileSpreadsheet,
@@ -74,19 +81,61 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         id: "home",
         label: "Beranda",
         icon: <Home size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/",
       },
       {
         id: "projects",
         label: "Proyek",
         icon: <FolderKanban size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/projects",
       },
       {
         id: "materials",
         label: "Material",
         icon: <Package size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/materials",
+      },
+      {
+        id: "geo",
+        label: "Profil geografis",
+        href: "#/geo",
+        icon: <MapPin size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "rab",
+        label: "Impor RAB",
+        href: "#/rab",
+        icon: <FileUp size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "catalog",
+        label: "Katalog & bukti",
+        href: "#/catalog",
+        icon: <Library size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "eligibility",
+        label: "Kelayakan teknis",
+        href: "#/eligibility",
+        icon: <ClipboardCheck size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "recommendations",
+        label: "Rekomendasi",
+        href: "#/recommendations",
+        icon: <Award size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "budget",
+        label: "Anggaran",
+        href: "#/budget",
+        icon: <Wallet size={16} strokeWidth={1.75} aria-hidden="true" />,
+      },
+      {
+        id: "reports",
+        label: "Laporan",
+        href: "#/reports",
+        icon: <Download size={16} strokeWidth={1.75} aria-hidden="true" />,
       },
     ],
   },
@@ -103,13 +152,13 @@ export const DEFAULT_SIDEBAR_GROUPS: NavGroup[] = [
         id: "approvals",
         label: "Persetujuan",
         icon: <CheckCircle2 size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/approvals",
       },
       {
         id: "activity",
         label: "Aktivitas Agent",
         icon: <ListChecks size={16} strokeWidth={1.75} aria-hidden="true" />,
-        comingSoon: true,
+        href: "#/activity",
       },
     ],
   },
@@ -216,7 +265,14 @@ export function AppSidebar({
         data-collapsed={collapsed ? "true" : "false"}
         aria-label="Navigasi utama"
       >
-        <div style={{ padding: collapsed ? "16px 12px" : 16, display: "flex", flexDirection: "column", gap: 20 }}>
+        <div
+          style={{
+            padding: collapsed ? "16px 12px" : 16,
+            display: "flex",
+            flexDirection: "column",
+            gap: 20,
+          }}
+        >
           <div
             style={{
               display: "flex",
@@ -227,7 +283,7 @@ export function AppSidebar({
             }}
           >
             <a
-              href="#/suppliers"
+              href="#/"
               aria-label="TenderMate Beranda Pengadaan"
               style={{
                 display: "inline-flex",
@@ -318,7 +374,9 @@ export function AppSidebar({
         </div>
 
         {footerItems.length > 0 && (
-          <div style={{ borderTop: "1px solid var(--tm-border)", padding: collapsed ? "12px" : 16 }}>
+          <div
+            style={{ borderTop: "1px solid var(--tm-border)", padding: collapsed ? "12px" : 16 }}
+          >
             <div className="tm-nav-group">{footerItems.map(renderNavItem)}</div>
           </div>
         )}
