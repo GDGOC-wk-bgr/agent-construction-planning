@@ -1,3 +1,4 @@
+import { Reports } from "./features/planning/Reports";
 import { ActivityLog } from "./features/planning/ActivityLog";
 import { Approvals } from "./features/planning/Approvals";
 import { Budget } from "./features/planning/Budget";
@@ -141,9 +142,12 @@ const routeApprovals = createRoute({getParentRoute:()=>root,path:"/approvals",co
 
 const routeActivityLog = createRoute({getParentRoute:()=>root,path:"/activity",component:ActivityLog});
 
+const routeReports = createRoute({getParentRoute:()=>root,path:"/reports",component:Reports});
+
 const router = createRouter({
   routeTree: root.addChildren([
     home,
+    routeReports,
     routeActivityLog,
     routeApprovals,
     routeBudget,
