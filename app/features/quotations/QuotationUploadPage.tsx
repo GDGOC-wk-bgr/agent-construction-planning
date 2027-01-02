@@ -57,7 +57,7 @@ export function QuotationUploadPage() {
               showToast({
                 tone: "info",
                 title: "Minta Penawaran (RFQ)",
-                message: "Pengiriman RFQ keluar (FR-24, P1) akan tersedia setelah kanal aktif.",
+                message: "Pengiriman RFQ keluar akan tersedia setelah kanal aktif.",
               })
             }
           >

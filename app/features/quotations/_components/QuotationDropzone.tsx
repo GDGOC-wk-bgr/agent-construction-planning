@@ -78,11 +78,8 @@ export function QuotationDropzone({
           marginTop: 6,
         }}
       >
-        <Button variant="primary" size="md" onClick={() => onSimulateUpload()}>
-          Simulasikan Unggah &amp; Ekstrak AI
-        </Button>
         <Button
-          variant="secondary"
+          variant="primary"
           size="md"
           onClick={() => fileInputRef.current?.click()}
         >
